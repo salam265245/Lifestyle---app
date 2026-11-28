@@ -3577,7 +3577,7 @@ area.innerHTML = incList.length ?'<div class="grid grid-cols-3 gap-2">' + incLis
 '<div class="cat-btn ' + (selCat === x.i ?'sel' :'' ) +'" onclick="pickIncome(' + x.i +')">' + x.c.icon +' ' + (lang ==='en' ? x.c.en : x.c.bn) +'</div>' ).join('') +'</div>'
 :'<div class="text-center text-[13px] text-[#8B7355] py-3">' + t('noMatch') +'</div>' ;
 } else {
-const expList = EXPENSE_FLAT.map((it,j) => ({ it: it, j: j })).filter(x => selSub !== null ? x.j === selSub : catMatches(x.it.en, x.it.bn)).sort((a,b) => catScore(a.it.en, a.it.bn) - catScore(b.it.en, b.it.bn));
+const expList = EXPENSE_FLAT.map((it,j) => ({ it: it, j: j })).filter(x => (selSub !== null && !editingTxId) ? x.j === selSub : catMatches(x.it.en, x.it.bn)).sort((a,b) => catScore(a.it.en, a.it.bn) - catScore(b.it.en, b.it.bn));
 area.innerHTML = expList.length ?'<div class="grid grid-cols-2 gap-2">' + expList.map(x =>
 '<div class="cat-btn ' + (selSub === x.j ?'sel' :'' ) +'" onclick="pickSub(' + x.j +')">' + x.it.icon +' ' + (lang ==='en' ? x.it.en : x.it.bn) +'</div>' ).join('') +'</div>'
 :'<div class="text-center text-[13px] text-[#8B7355] py-3">' + t('noMatch') +'</div>' ;
