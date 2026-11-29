@@ -200,7 +200,7 @@
 <label class="text-[12px] font-bold text-[#8B7355]" data-t="emiEndLbl">EMI End Date (auto)</label>
 <input id="leEmiEnd" type="date" readonly class="w-full bg-[#F5EEDD] border border-[#F3E8D3] rounded-[14px] px-3 py-3 text-[14px] mt-1 mb-3">
 <label class="text-[12px] font-bold text-[#8B7355]">EMI Amount (auto)</label>
-<input id="leEmiAmountAuto" type="text" readonly class="w-full bg-[#F5EEDD] border border-[#F3E8D3] rounded-[14px] px-3 py-3 text-[14px] mt-1 mb-3">
+<input id="leEmiAmountAuto" type="text" readonly class="w-full bg-[#F5EEDD] border border-[#F3E8D3] rounded-[14px] px-3 py-3 text-[14px] mt-1 mb-3"> <label class="text-[12px] font-bold text-[#8B7355]" data-t="note">Note</label> <textarea id="leBankNote" rows="3" maxlength="500" class="w-full bg-white border border-[#F3E8D3] rounded-[14px] px-4 py-3 text-[14px] mt-1 mb-3"></textarea>
 <div class="border-t border-[#F3E8D3] pt-3 mt-1">
 <div class="text-[14px] font-bold mb-2">লোন ব্যবহারকারী</div>
 <div class="flex gap-2 mb-3">
@@ -642,7 +642,7 @@ Object.keys(lp || {}).forEach(k => { if(lp[k] !=='' && lp[k] != null) out[k] = l
 return out;
 }
 function mergeCloudState(local, cloud){
-if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {} };
+if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {}, profilePhoto: local.profilePhoto || null, signatureImg: local.signatureImg || null };
 const del = new Set([...(local.deleted || []).map(d => d.id), ...(cloud.deleted || []).map(d => d.id)]);
 getRestoreIds().forEach(id => del.delete(id));
 const dropDeleted = arr => (arr || []).filter(it => it && it.id && !del.has(it.id));
@@ -657,7 +657,7 @@ budgets: Object.assign({}, cloud.budgets || {}, local.budgets || {}),
 dailyTasks: dropDeleted(mergeById(local.dailyTasks || [], cloud.dailyTasks || [])),
 travelList: dropDeleted(mergeById(local.travelList || [], cloud.travelList || [])),
 reminders: dropDeleted(mergeById(local.reminders || [], cloud.reminders || [])),
-deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() }))
+deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() })), profilePhoto: local.profilePhoto || cloud.profilePhoto || null, signatureImg: local.signatureImg || cloud.signatureImg || null
 };
 [merged.peopleGiven, merged.peopleTaken].forEach(list => list.forEach(pr => {
 pr.loans = (pr.loans || []).filter(e => e && (!e.id || !del.has(e.id)));
@@ -681,6 +681,8 @@ state.deleted = m.deleted || [];
 state.budgets = m.budgets || {};
 ensureIds(false);
 persist();
+try{ if(m.profilePhoto) saveLS('lifestyle_profile_photo', m.profilePhoto); }catch(e){}
+try{ if(m.signatureImg){ var _sk='lifestyle_signature_' + ((m.profile||{}).name||''); localStorage.setItem(_sk, JSON.stringify({img:m.signatureImg})); } }catch(e){}
 render();
 }
 const DEFAULT_FIREBASE_CONFIG = { apiKey:'AIzaSyDn4xc_Z2etlIEVzuNtHcR-2-3B81D2kaU', authDomain:'lifestyle-app-d4bc0.firebaseapp.com', projectId:'lifestyle-app-d4bc0', storageBucket:'lifestyle-app-d4bc0.firebasestorage.app', messagingSenderId:'494296989508', appId:'1:494296989508:web:aa6b3aa501e3f65fcd2111' };
@@ -688,7 +690,7 @@ function cloudCfg(){ try{ const saved = JSON.parse(localStorage.getItem('lifesty
 let cloudBusy = false, firebaseReady = null, cloudRetryScheduled = false;
 function loadFirebaseSDK(){
 if(firebaseReady) return firebaseReady;
-firebaseReady = new Promise((resolve, reject) => { if(typeof navigator!=='undefined' && !navigator.onLine){ reject(new Error('offline')); return; }
+firebaseReady = new Promise((resolve, reject) => {
 if(typeof firebase !=='undefined' && firebase.firestore){ resolve(); return; }
 const urls = [
 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js',
@@ -727,6 +729,7 @@ cloudBusy = true;
 try{
 if(!quiet) showToast(t('cloudSyncing'));
 const ref = await cloudConnect();
+if(mode ==='upload'){ await ref.set(Object.assign({}, cloudDocData(), { updatedAt: new Date().toISOString() })); localStorage.setItem('lifestyle_cloud_lastSync', new Date().toISOString()); try{localStorage.removeItem('lifestyle_pending_sync');}catch(e){} try{updateOfflineUI();}catch(e){} if(!quiet) showToast(t('cloudUploadDone')); cloudBusy = false; return; }
 const snap = await ref.get();
 const cloudData = (snap && snap.exists) ? snap.data() : null;
 const hadRestore = (typeof getRestoreIds ==='function' ? getRestoreIds().length : 0) > 0;
@@ -741,19 +744,19 @@ localStorage.removeItem('lifestyle_restore_ids');
 if(!quiet) showToast(mode ==='upload' ? t('cloudUploadDone') : mode ==='download' ? t('cloudDownloadDone') : t('cloudSyncDone'));
 }catch(e){
 if(!quiet) showToast(t(e && e.message ==='nologin' ?'loginToSync' :'cloudSyncFail' ));
-if(e && e.message ==='nologin' ) navGo('profile');
+if(e && e.message ==='nologin' && typeof navigator!=='undefined' && navigator.onLine) navGo('profile');
 }
 cloudBusy = false;
 }
 function readRoutineLS(key){ try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
 function routineLocal(){ return { dailyTasks: readRoutineLS('lifestyle_daily_tasks'), travelList: readRoutineLS('lifestyle_travel_list') }; }
 function queueRoutineCloudUpload(){ if(!applyingCloud) queueCloudUpload(); }
-function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem }; }
+function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} var sigImg=null; try{ var _sv=JSON.parse(localStorage.getItem(sigKey())||'null'); sigImg=_sv&&_sv.img||null; }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem, profilePhoto: loadLS('lifestyle_profile_photo', null), signatureImg: sigImg }; }
 function queueCloudUpload(){
 try{localStorage.setItem('lifestyle_pending_sync','1');}catch(e){} try{updateOfflineUI();}catch(e){} if(!cloudUser) return;
 if(typeof navigator!=='undefined' && !navigator.onLine) return;
 if(cloudUploadTimer) clearTimeout(cloudUploadTimer);
-cloudUploadTimer = setTimeout(() => { cloudSync('upload', true); }, 1500);
+cloudUploadTimer = setTimeout(() => { cloudSync('upload', true); }, 500);
 }
 function onCloudSnapshot(snap){
 if(!snap || !snap.exists) return;
@@ -785,7 +788,7 @@ setAuthEmail(u.email ||'' );
 startCloudListener();
 cloudSync('sync', true);
 });
-}catch(e){}
+}catch(e){ enterOfflineIfLoggedIn(); }
 }
 ensureIds();
 const DEV_PHONE ='+8801737265245' ;
@@ -850,7 +853,7 @@ function changeProfilePhoto(input){
 const f = input && input.files && input.files[0];
 if(!f) return;
 const rd = new FileReader();
-rd.onload = function(){ try{ saveLS('lifestyle_profile_photo', rd.result); }catch(e){} render(); };
+rd.onload = function(){ try{ var img = new Image(); img.onload = function(){ try{ var max = 320, w = img.width || max, h = img.height || max, sc = Math.min(1, max / Math.max(w, h)); var cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(w * sc)); cv.height = Math.max(1, Math.round(h * sc)); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); saveLS('lifestyle_profile_photo', cv.toDataURL('image/jpeg', 0.7)); }catch(e){ saveLS('lifestyle_profile_photo', rd.result); } render(); }; img.onerror = function(){ try{ saveLS('lifestyle_profile_photo', rd.result); }catch(e){} render(); }; img.src = rd.result; }catch(e){ try{ saveLS('lifestyle_profile_photo', rd.result); }catch(e2){} render(); } };
 rd.readAsDataURL(f);
 }
 function getRestoreIds(){ try{ return JSON.parse(localStorage.getItem('lifestyle_restore_ids') ||'[]' ); }catch(e){ return []; } }
@@ -1444,27 +1447,27 @@ function agePickCol(which, part){
 var arrow = function(sym, delta){ return'<div onclick="agePickStep(\'' + which +'\',\'' + part +'\',' + delta +')" style="padding:2px 0;text-align:center;font-size:14px;color:#2F7CF6;font-weight:800;cursor:pointer">' + sym +'</div>' ; };
 var st = ageCalcLoad(); var dt = ageParseYMD(which ==='dob' ? st.dob : st.calc);
 var y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate();
-var rowSt ='height:32px;line-height:32px;text-align:center;font-size:16px;color:#222;font-weight:600;scroll-snap-align:center' ;
+var rowSt ='height:56px;line-height:56px;text-align:center;font-size:16px;color:#222;font-weight:600;scroll-snap-align:center' ;
 var rows ='' ;
 if(part ==='m' ){ for(var i = 0; i < 36; i++){ rows +='<div onclick="ageWheelTap(\'' + which +'\',\'m\',' + i +')" style="' + rowSt +'">' + AGE_PICK_MONTHS[i % 12] +'</div>' ; } }
 else if(part ==='d' ){ var dim = ageDaysInMonth(y, m); for(var j = 0; j < dim * 3; j++){ rows +='<div onclick="ageWheelTap(\'' + which +'\',\'d\',' + j +')" style="' + rowSt +'">' + (j % dim + 1) +'</div>' ; } }
 else { for(var yy = 1900; yy <= 2120; yy++){ rows +='<div onclick="ageWheelTap(\'' + which +'\',\'y\',' + (yy - 1900) +')" style="' + rowSt +'">' + yy +'</div>' ; } }
 return'<div style="flex:1">' +
 '<div style="position:relative">' +
-'<div id="ageWheel-' + which +'-' + part +'" onscroll="ageWheelScroll(this,\'' + which +'\',\'' + part +'\')" style="height:96px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scroll-snap-type:y mandatory;scrollbar-width:none">' +
-'<div style="height:32px"></div>' + rows +'<div style="height:32px"></div></div>' +
-'<div style="position:absolute;left:0;right:0;top:32px;height:32px;border-top:1px solid #2F7CF6;border-bottom:1px solid #2F7CF6;pointer-events:none"></div>' +
-'<div style="position:absolute;left:0;right:0;top:0;height:32px;background:linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(255,255,255,0.25));pointer-events:none"></div>' +
-'<div style="position:absolute;left:0;right:0;top:64px;height:32px;background:linear-gradient(to top, rgba(255,255,255,0.98), rgba(255,255,255,0.25));pointer-events:none"></div>' +
+'<div id="ageWheel-' + which +'-' + part +'" onscroll="ageWheelScroll(this,\'' + which +'\',\'' + part +'\')" style="height:168px;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;scroll-snap-type:y mandatory;scrollbar-width:none">' +
+'<div style="height:56px"></div>' + rows +'<div style="height:56px"></div></div>' +
+'<div style="position:absolute;left:0;right:0;top:56px;height:56px;border-top:1px solid #2F7CF6;border-bottom:1px solid #2F7CF6;pointer-events:none"></div>' +
+'<div style="position:absolute;left:0;right:0;top:0;height:56px;background:linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(255,255,255,0.25));pointer-events:none"></div>' +
+'<div style="position:absolute;left:0;right:0;top:112px;height:56px;background:linear-gradient(to top, rgba(255,255,255,0.98), rgba(255,255,255,0.25));pointer-events:none"></div>' +
 '</div>' +'</div>' ;
 }
 var __ageWheelSync = false, __ageWheelTimer = null;
 function ageWheelCenterIdx(which, part){ var st = ageCalcLoad(); var dt = ageParseYMD(which ==='dob' ? st.dob : st.calc); if(part ==='m' ) return 12 + dt.getMonth(); if(part ==='d' ) return ageDaysInMonth(dt.getFullYear(), dt.getMonth()) + (dt.getDate() - 1); return dt.getFullYear() - 1900; }
-function ageWheelScroll(el, which, part){ if(__ageWheelSync) return; if(__ageWheelTimer) clearTimeout(__ageWheelTimer); __ageWheelTimer = setTimeout(function(){ var idx = Math.round(el.scrollTop / 32); if(idx === ageWheelCenterIdx(which, part)) return; ageWheelCommit(which, part, idx); }, 150); }
-function ageWheelTap(which, part, idx){ var el = document.getElementById('ageWheel-' + which +'-' + part); if(!el) return; if(idx === ageWheelCenterIdx(which, part)){ agePickOpen(which); return; } el.scrollTo({top: idx * 32, behavior:'smooth' }); }
+function ageWheelScroll(el, which, part){ if(__ageWheelSync) return; if(__ageWheelTimer) clearTimeout(__ageWheelTimer); __ageWheelTimer = setTimeout(function(){ var idx = Math.round(el.scrollTop / 56); if(idx === ageWheelCenterIdx(which, part)) return; ageWheelCommit(which, part, idx); }, 150); }
+function ageWheelTap(which, part, idx){ var el = document.getElementById('ageWheel-' + which +'-' + part); if(!el) return; if(idx === ageWheelCenterIdx(which, part)){ agePickOpen(which); return; } el.scrollTo({top: idx * 56, behavior:'smooth' }); }
 function ageWheelCommit(which, part, idx){ var st = ageCalcLoad(); var dt = ageParseYMD(which ==='dob' ? st.dob : st.calc); var y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate(); if(part ==='m' ){ var nm = ((idx % 36) + 36) % 36 % 12; d = Math.min(d, ageDaysInMonth(y, nm)); dt = new Date(y, nm, d); } else if(part ==='d' ){ var dim = ageDaysInMonth(y, m); var nd = ((idx % (dim * 3)) + dim * 3) % (dim * 3) % dim + 1; dt = new Date(y, m, nd); } else { var ny = Math.min(2120, Math.max(1900, 1900 + idx)); d = Math.min(d, ageDaysInMonth(ny, m)); dt = new Date(ny, m, d); } if(which ==='dob' ) st.dob = ageYMD(dt); else st.calc = ageYMD(dt); ageCalcSaveSt(st); render(); }
 function ageWheelHighlightAll(){ [['dob'], ['calc']].forEach(function(pair){ var which = pair[0]; ['d','m','y'].forEach(function(part){ var el = document.getElementById('ageWheel-' + which +'-' + part); if(!el) return; var ci = ageWheelCenterIdx(which, part); var kids = el.children; for(var k = 1; k < kids.length - 1; k++){ var isC = (k - 1 === ci); kids[k].style.fontSize = isC ?'20px' :'16px' ; kids[k].style.fontWeight = isC ?'800' :'600' ; kids[k].style.color = isC ?'#111' :'#222' ; } }); }); }
-function ageWheelCenterAll(){ if(currentView !=='ageCalc' ) return; __ageWheelSync = true; [['dob'], ['calc']].forEach(function(pair){ var which = pair[0]; ['m','d' ,'y' ].forEach(function(part){ var el = document.getElementById('ageWheel-' + which +'-' + part); if(el){ var sb = el.style.scrollBehavior; el.style.scrollBehavior ='auto' ; el.scrollTop = ageWheelCenterIdx(which, part) * 32; el.style.scrollBehavior = sb ||'smooth' ; } }); }); ageWheelHighlightAll(); setTimeout(function(){ __ageWheelSync = false; }, 80); }
+function ageWheelCenterAll(){ if(currentView !=='ageCalc' ) return; __ageWheelSync = true; [['dob'], ['calc']].forEach(function(pair){ var which = pair[0]; ['m','d' ,'y' ].forEach(function(part){ var el = document.getElementById('ageWheel-' + which +'-' + part); if(el){ var sb = el.style.scrollBehavior; el.style.scrollBehavior ='auto' ; el.scrollTop = ageWheelCenterIdx(which, part) * 56; el.style.scrollBehavior = sb ||'smooth' ; } }); }); ageWheelHighlightAll(); setTimeout(function(){ __ageWheelSync = false; }, 80); }
 function agePickOpen(which){ var el = document.getElementById('ageDate-' + which); if(!el) return; if(el.showPicker){ try{ el.showPicker(); }catch(e){ el.click(); } } else el.click(); }
 function agePickNative(which, val){ if(!val) return; var st = ageCalcLoad(); if(which ==='dob' ) st.dob = val; else st.calc = val; ageCalcSaveSt(st); render(); }
 function agePickCard(which, label){ var st = ageCalcLoad(); var dt = ageParseYMD(which ==='dob' ? st.dob : st.calc); var m = dt.getMonth(), d = dt.getDate(), y = dt.getFullYear(); var pd = new Date(y, m, d - 1), nd2 = new Date(y, m, d + 1); return'<div class="card p-3 mb-2" style="display:flex;align-items:stretch;position:relative"><input type="date" id="ageDate-' + which +'" value="' + ageYMD(dt) +'" onchange="agePickNative(\'' + which +'\', this.value)" style="position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none" /><div style="width:32%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:19px;font-weight:700;line-height:1.35;color:#222">' + label +'</div><div style="width:1px;background:#C9C9C9;margin:2px 0"></div><div style="flex:1;display:flex;flex-direction:column;padding-left:6px"><div style="display:flex"><span style="flex:1;text-align:center;font-size:18px;font-weight:800;color:#8B7355">Day</span><span style="flex:1;text-align:center;font-size:18px;font-weight:800;color:#8B7355">Month</span><span style="flex:1;text-align:center;font-size:18px;font-weight:800;color:#8B7355">Year</span></div><div style="display:flex">' + agePickCol(which,'d' ) + agePickCol(which,'m' ) + agePickCol(which,'y' ) +'</div></div></div>' ; }
@@ -1502,7 +1505,7 @@ for(var i = 0; i < 11; i++){ var yy = nb.date.getFullYear() + i; var ud = new Da
 resHtml +='<div class="card p-4 mb-3"><div style="color:#1E88E5;font-size:16px;font-weight:700;margin-bottom:8px">' + (L ?'Upcoming Birthdays' :'আসন্ন জন্মদিন সমূহ' ) +'</div>' + upRows +'</div>' ;
 }
 document.getElementById('app').innerHTML ='<div class="px-4 pt-4">' +
-'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' + '<button onclick="goBackStep()" class="text-[26px] font-extrabold leading-none px-1">' + t('backBtn') +'</button>' + '<h2 class="font-extrabold text-[18px] mb-0" style="text-align:right">🎂 ' + (L ?'Age Calculator' :'বয়স ক্যালকুলেটর' ) +'</h2></div>' +
+'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' + '<button onclick="goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap">' + (L ?'← Go Back' :'← ফিরে যান') +'</button>' + '<h2 class="font-extrabold text-[18px] mb-0" style="text-align:right">🎂 ' + (L ?'Age Calculator' :'বয়স ক্যালকুলেটর' ) +'</h2></div>' +
 agePickCard('calc', L ?'Select Calculation Date' :'হিসাবের দিন নির্বাচন করুন' ) +
 agePickCard('dob', L ?'Select Birthday' :'জন্মদিন নির্বাচন করুন' ) +
 '<div class="flex gap-3 my-4"><button onclick="ageCalcDo()" class="flex-1 py-3 rounded-full font-extrabold text-[16px]" style="background:#2F7CF6;color:#fff">Calculate</button>' +
@@ -1651,8 +1654,7 @@ var tabBar ='<div style="position:sticky;bottom:0;z-index:50;display:flex;margin
 tabBtn('home','🏠' ,'Home' ) +
 tabBtn('amort','📊' ,'Amortization' ) +'</div>' ;
 document.getElementById('app').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
-'<h2 class="font-extrabold text-[18px] mb-3">🏦 ' + (L ?'EMI Calculator' :'EMI ক্যালকুলেটর' ) +'</h2>' +
+'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">' + '<button onclick="goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap">' + (L ?'← Go Back' :'← ফিরে যান') +'</button>' + '<div class="font-extrabold text-[18px]">🏦 ' + (L ?'EMI Calculator' :'EMI ক্যালকুলেটর' ) +'</div></div>' +
 (emiTab ==='amort' ? amortHtml : homeHtml) + tabBar +'</div>' ;
 }
 function openIslamic(){ navPush(); currentView ='islamic' ; setNavActive(''); render(); }
@@ -1731,7 +1733,7 @@ return'<button onclick="isl_tasbihSetTarget(' + n +')" class="px-3 py-1.5 rounde
 var pct = Math.min(100, Math.round(tasbihCount / tasbihTarget * 100));
 var left = Math.max(0, tasbihTarget - tasbihCount);
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📿 ' + (L ?'Tasbih Counter' :'তাসবিহ কাউন্টার' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Tap the circle to count. Count is saved on this phone.' :'বড় বৃত্তে ট্যাপ করে গুনুন। গোনা এই ফোনে সেভ হয়ে থাকবে।' ) +'</div>' +
 '<div class="flex flex-wrap gap-1 mb-3">' + chips +'</div>' +
@@ -1802,7 +1804,7 @@ var folders = [
 ];
 var cards = folders.map(function(f, idx){ return folderCard(f.ic, f.t1, f.t2,"openDuasFolder('" + f.k +"')" , idx + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🤲 বিভিন্ন দোয়া</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — নামাজের দোয়াগুলো প্রথমে, তারপর সারাদিনের সব দোয়া একটানা ক্রমিক অনুসারে।</div>' +
 cards +'</div>' ;
@@ -1820,7 +1822,7 @@ var arr = duasFolderArr(), title ='নামাজের দোয়া' , sub 
 if(duasFolderKey ==='daily' ){ title ='সারাদিনের দোয়া' ; sub ='ঘুম থেকে উঠে ঘুমাতে যাওয়া পর্যন্ত — তারপর সব দোয়া একটানা ক্রমিক অনুসারে।' ; }
 var cards = arr.map(function(d, i){ return folderCard('🤲', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openDuaItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + title +' (' + arr.length +'টি)</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + sub +' নামে ট্যাপ করলে শুধু ওই দোয়াটা খুলবে।</div>' +
 cards +'</div>' ;
@@ -1829,7 +1831,7 @@ function openDuaItem(i){ navPush(); duaIdx = i; currentView ='duaItem' ; setNavA
 function renderDuaItemView(){
 var arr = duasFolderArr(), d = arr[duaIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('dua:' + duasFolderKey +':' + duaIdx) + audioPlayerHtml('dua:' + duasFolderKey +':' + duaIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 var HADITH_IMAN = [{"t":"আমল নিয়তের উপর নির্ভরশীল" ,"ar" :"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ" ,"bn" :"সব আমল নিয়তের উপর নির্ভরশীল। মানুষ যা নিয়ত করবে, সে তা-ই পাবে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১" }, {"t":"ইসলামের পাঁচ স্তম্ভ" ,"ar" :"" ,"bn" :"ইসলাম পাঁচটি স্তম্ভের উপর প্রতিষ্ঠিত: আল্লাহ ছাড়া কোনো ইলাহ নেই এবং মুহাম্মদ (সা.) আল্লাহর রাসূল — এই সাক্ষ্য দেওয়া, নামাজ কায়েম করা, জাকাত দেওয়া, রমজানের রোজা রাখা এবং হজ করা।" ,"ref" :"সহিহ বুখারি, হাদিস নং ৮" }, {"t":"ভাইয়ের জন্য তা-ই পছন্দ করো" ,"ar" :"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ" ,"bn" :"তোমাদের কেউ ততক্ষণ পর্যন্ত (পূর্ণ) মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তা-ই পছন্দ করে যা সে নিজের জন্য পছন্দ করে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১৩" }, {"t":"লজ্জা ঈমানের অংশ" ,"ar" :"الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ" ,"bn" :"লজ্জা ঈমানের একটি অংশ।" ,"ref" :"সহিহ বুখারি, হাদিস নং ২৪" }, {"t":"প্রকৃত মুসলিম কে?" ,"ar" :"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ" ,"bn" :"প্রকৃত মুসলিম সে-ই, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১০" }, {"t":"পবিত্রতা ঈমানের অর্ধেক" ,"ar" :"الطُّهُورُ شَطْرُ الْإِيمَانِ" ,"bn" :"পবিত্রতা ঈমানের অর্ধেক।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২২৩" }, {"t":"আল্লাহ অন্তর ও আমল দেখেন" ,"ar" :"" ,"bn" :"আল্লাহ তোমাদের চেহারা ও সম্পদের দিকে তাকান না; তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২৫৬৪" }, {"t":"আল্লাহর উপর ভরসা" ,"ar" :"لَوْ أَنَّكُمْ تَتَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ" ,"bn" :"তোমরা যদি আল্লাহর উপর সত্যিকার ভরসা করতে, তাহলে পাখিকে যেভাবে রিজিক দেওয়া হয়, তোমাদেরও সেভাবে রিজিক দেওয়া হতো — পাখি সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে।" ,"ref" :"জামে তিরমিজি, হাদিস নং ২৩৪৪" }, {"t":"ঈমানের স্বাদ" ,"ar" :"ذَاقَ طَعْمَ الْإِيمَانِ مَنْ رَضِيَ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ رَسُولًا" ,"bn" :"যে ব্যক্তি আল্লাহকে রব, ইসলামকে দ্বীন এবং মুহাম্মদ (সা.)-কে রাসূল হিসেবে মেনে নিল, সে ঈমানের স্বাদ পেয়ে গেল।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ৩৪" }, {"t":"তিন গুণে ঈমানের স্বাদ" ,"ar" :"ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ حَلَاوَةَ الْإِيمَانِ" ,"bn" :"তিনটি গুণ যার মধ্যে আছে, সে ঈমানের স্বাদ পাবে: আল্লাহ ও তাঁর রাসূল তার কাছে সবকিছুর চেয়ে বেশি প্রিয় হওয়া, কাউকে ভালোবাসলে শুধু আল্লাহর জন্য ভালোবাসা, আর কুফরে ফিরে যাওয়াকে আগুনে নিক্ষিপ্ত হওয়ার মতো অপছন্দ করা।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১৬" }, {"t":"মুনাফিকের আলামত তিনটি" ,"ar" :"آيَةُ الْمُنَافِقِ ثَلَاثٌ" ,"bn" :"মুনাফিকের আলামত তিনটি: কথা বললে মিথ্যা বলে, ওয়াদা করলে ভঙ্গ করে, আর আমানত রাখলে খিয়ানত করে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ৩৩" }, {"t":"খারাপ কাজ দেখলে বদলে দাও" ,"ar" :"مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ" ,"bn" :"তোমাদের কেউ যখন কোনো খারাপ কাজ দেখবে, সে যেন তা হাত দিয়ে বদলে দেয়। তা না পারলে মুখ দিয়ে, তা-ও না পারলে অন্তর দিয়ে (ঘৃণা করবে) — আর এটা ঈমানের সবচেয়ে দুর্বল স্তর।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ৪৯" }, {"t":"আল্লাহর ৯৯টি নাম" ,"ar" :"إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا" ,"bn" :"আল্লাহর নিরানব্বইটি নাম আছে। যে ব্যক্তি সেগুলো মুখস্থ করবে (ও মনে রাখবে), সে জান্নাতে প্রবেশ করবে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ২৭৩৬" }, {"t":"আল্লাহকে মানো, আল্লাহ তোমাকে রাখবেন" ,"ar" :"احْفَظِ اللَّهَ يَحْفَظْكَ" ,"bn" :"আল্লাহকে হেফাজত করো (তাঁর আদেশ-নিষেধ মেনে চলো), আল্লাহ তোমাকে হেফাজত করবেন।" ,"ref" :"জামে তিরমিজি, হাদিস নং ২৫১৬" }, {"t":"বান্দার তাওবায় আল্লাহর খুশি" ,"ar" :"لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ" ,"bn" :"বান্দা যখন তাওবা করে, আল্লাহ তাতে এত খুশি হন — যেমন মরুভূমিতে হারিয়ে যাওয়া উট ফিরে পেয়ে মানুষ খুশি হয়।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২৭৪৭" }];
@@ -1862,7 +1864,7 @@ var folders = [
 ];
 var cards = folders.map(function(f, idx){ return folderCard(f.ic, f.t1, f.t2,"openHadithFolder('" + f.k +"')" , idx + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📜 ' + (L ?'Hadith' :'হাদিস' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Authentic Hadith with Bengali meaning and source — open a folder, then tap one Hadith.' :'সহিহ হাদিস — বাংলা অর্থ ও রেফারেন্সসহ। ফোল্ডার খুলে একটা একটা করে পড়ুন।' ) +'</div>' +
 cards +'</div>' ;
@@ -1878,7 +1880,7 @@ if(hadithFolderKey ==='paribar' ){ title ='পরিবার ও প্রত�
 if(hadithFolderKey ==='akhirat' ){ title ='আখিরাত, জ্ঞান ও দরূদ' ; sub ='আখিরাত, জ্ঞান আর দরূদ নিয়ে হাদিস।' ; }
 var cards = arr.map(function(h, i){ return folderCard('📜', h.t, h.ref,'openHadithItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + title +' (' + arr.length +'টি)</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + sub +' নামে ট্যাপ করলে শুধু ওই হাদিসটা খুলবে।</div>' +
 cards +'</div>' ;
@@ -1887,7 +1889,7 @@ function openHadithItem(i){ navPush(); hadithIdx = i; currentView ='hadithItem' 
 function renderHadithItemView(){
 var arr = hadithFolderArr(), h = arr[hadithIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + h.t +'</h2>' +
 bookmarkBtnHtml('hadith:' + hadithFolderKey +':' + hadithIdx) +
 hadithCard(h) +'</div>' ;
@@ -1904,7 +1906,7 @@ function openVariousNamaz(){ navPush(); currentView ='variousNamaz' ; setNavActi
 function renderVariousNamazView(){
 var cards = VARIOUS_NAMAZ.map(function(h, i){ return folderCard('📖', h.n, h.rakat,'openVariousNamazItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📖 বিভিন্ন নামাজের নিয়ম</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — যার যেটা দরকার, শুধু সেটাই খুলবে। নব মুসলিমের জন্য সহজ ভাষায় লেখা।</div>' +
 cards +'</div>' ;
@@ -1913,7 +1915,7 @@ function openVariousNamazItem(i){ navPush(); variousNamazIdx = i; currentView ='
 function renderVariousNamazItemView(){
 var h = VARIOUS_NAMAZ[variousNamazIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + h.n +'</h2>' +
 bookmarkBtnHtml('namaz:' + variousNamazIdx) + guideCard(h) +'</div>' ;
 }
@@ -1922,7 +1924,7 @@ function renderFivePrayersView(){
 var first = folderCard('📖','২ রাকাত নামাজ — ধাপে ধাপে (মূল নিয়ম)' ,'১২টি ধাপ • এটাই শিখলে বাকি সব নামাজ পারবেন' ,'openFivePrayersItem(0)' , 1);
 var rest = FIVE_PRAYERS.map(function(h, i){ return folderCard('🕋', h.n, h.rakat,'openFivePrayersItem(' + (i + 1) +')' , i + 2); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🕋 ৫ ওয়াক্ত নামাজের নিয়ম</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — প্রথমে ২ রাকাতের নিয়মটা শিখুন, তারপর একটা একটা ওয়াক্ত। শুরুতে শুধু ফরজ পড়লেও হবে।</div>' +
 first + rest +'</div>' ;
@@ -1933,7 +1935,7 @@ var head ='' , body ='' ;
 if(fivePrayersIdx === 0){ head ='📁 ২ রাকাত নামাজ — ধাপে ধাপে' ; body = HOW_TO_PRAY.map(guideCard).join(''); }
 else { var h = FIVE_PRAYERS[fivePrayersIdx - 1]; head ='📁 ' + h.n; body = guideCard(h); }
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">' + head +'</h2>' + bookmarkBtnHtml('prayer:' + fivePrayersIdx) + body +'</div>' ;
 }
 var audioCache = {};
@@ -2159,7 +2161,7 @@ var dua ='<div class="card p-3.5 mb-2">' +
 '<div class="text-[12px] text-[#8B7355] mt-1">' + AZAN_AFTER_DUA.mn +'</div>' +
 '<div class="text-[12px] mt-2 p-2" style="background:#FFFBF7;border-radius:10px">💡 <b>' + (L ?'For new Muslims:' :'নব মুসলিমের জন্য:' ) +'</b> ' + (L ?'Dua between the Azan and the Iqamah is accepted — ask Allah for what you need in that time.' :'আজান ও ইকামতের মাঝের দোয়া কবুল হয় — এই সময়ে আল্লাহর কাছে নিজের প্রয়োজন চেয়ে নিন।' ) +'</div></div>' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📢 ' + (L ?'Azan' :'আজান' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'The call to prayer — read it, reply to it, and listen to it.' :'নামাজের ডাক — পড়ুন, জবাব দিন, আর শুনুন।' ) +'</div>' +
 bookmarkBtnHtml('azan') + player + lines + fajr + jawab + dua +'</div>' ;
@@ -2168,7 +2170,7 @@ function openSurahs(){ navPush(); currentView ='surahs' ; setNavActive(''); rend
 function renderSurahsView(){
 var cards = SHORT_SURAHS.map(function(d, i){ return folderCard('📗', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openSurahItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📗 ছোট ছোট সূরা</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — সূরা ফাতিহা সবার আগে, তারপর একটা একটা করে ছোট সূরা।</div>' +
 cards +'</div>' ;
@@ -2177,7 +2179,7 @@ function openSurahItem(i){ navPush(); surahIdx = i; currentView ='surahItem' ; s
 function renderSurahItemView(){
 var d = SHORT_SURAHS[surahIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('surah:' + surahIdx) + audioPlayerHtml('surah:' + surahIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + surahCard(d) +'</div>' ;
 }
 var munajatIdx = 0;
@@ -2186,7 +2188,7 @@ function openMunajat(){ navPush(); currentView ='munajat' ; setNavActive(''); re
 function renderMunajatView(){
 var cards = MUNAJAT.map(function(d, i){ return folderCard('🤲', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openMunajatItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🤲 ' + (lang ==='en' ?'Munajat' :'মুনাজাত' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (lang ==='en' ?'Short heartfelt duas to ask Allah for forgiveness, help and Jannah.' :'ক্ষমা, সাহায্য আর জান্নাত চেয়ে ছোট ছোট মুনাজাতের দোয়া।' ) +'</div>' +
 cards +'</div>' ;
@@ -2195,7 +2197,7 @@ function openMunajatItem(i){ navPush(); munajatIdx = i; currentView ='munajatIte
 function renderMunajatItemView(){
 var d = MUNAJAT[munajatIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('munajat:' + munajatIdx) + audioPlayerHtml('munajat:' + munajatIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 var naatIdx = 0;
@@ -2204,7 +2206,7 @@ function openNaat(){ navPush(); currentView ='naat' ; setNavActive(''); render()
 function renderNaatView(){
 var cards = NAAT.map(function(d, i){ return folderCard('🌙', d.t,'নাত • অর্থসহ' ,'openNaatItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (lang ==='en' ?'Naat-e-Rasul' :'নাতে রাসূল' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (lang ==='en' ?'Naat in praise of Prophet Muhammad ﷺ.' :'নবী (সা.)-এর প্রশংসায় লেখা নাত।' ) +'</div>' +
 cards +'</div>' ;
@@ -2213,7 +2215,7 @@ function openNaatItem(i){ navPush(); naatIdx = i; currentView ='naatItem' ; setN
 function renderNaatItemView(){
 var d = NAAT[naatIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('naat:' + naatIdx) + audioPlayerHtml('naat:' + naatIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 function showToast(msg){ const box = document.getElementById('toastBox'); box.innerHTML ='<div class="toast">' + msg +'</div>' ; const dur = String(msg).length > 80 ? 6000 : 2000; setTimeout(()=>{ box.innerHTML ='' ; }, dur); }
@@ -2317,7 +2319,7 @@ var r = bmResolve(key); if(!r) return;
 rows += folderCard('🔖', r.title, r.section,"openBookmark('" + key +"')" , i + 1);
 });
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🔖 ' + (L ?'Bookmarks' :'বুকমার্ক' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Your saved duas, hadith, surahs and prayer rules — saved on this phone.' :'আপনার সেভ করা দোয়া, হাদিস, সূরা আর নামাজের নিয়ম — এই ফোনে সেভ থাকে।' ) +'</div>' +
 (rows ||'<div class="text-center text-[13px] text-[#8B7355] py-6">' + (L ?'Nothing saved yet. Open any dua/surah and tap Bookmark.' :'এখনো কিছু সেভ হয়নি। যেকোনো দোয়া/সূরা খুলে বুকমার্ক চাপুন।' ) +'</div>' ) +'</div>' ;
@@ -2359,7 +2361,7 @@ function renderSearchView(){
 var L = (lang ==='en' );
 var safeQ = String(searchQuery).replace(/"/g,'&quot;' );
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-2">🔍 ' + (L ?'Search' :'সার্চ' ) +'</h2>' +
 '<input id="searchInput" class="search-input" value="' + safeQ +'" placeholder="' + (L ?'Search dua / surah / prayer...' :'দোয়া / সূরা / নামাজ খুঁজুন...' ) +'" oninput="isl_searchType(this.value)">' +
 '<div id="searchResults" class="mt-3"></div></div>';
@@ -2447,7 +2449,7 @@ var bearing = qiblaBearing(loc.lat, loc.lon);
 var hijri ='' ;
 try{ hijri = hijriLabel(now, L); }catch(e){}
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🕋 ' + (L ?'Qibla & Prayer Times' :'কিবলা ও নামাজের সময়' ) +'</h2>' +
 (hijri ?'<div class="text-[13px] text-[#8B7355] mb-1">🗓️ ' + hijri +'</div>' :'' ) +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + locNote +'</div>' +
@@ -2570,7 +2572,7 @@ var devRow ='<div class="card p-3.5 mb-3"><div class="font-extrabold text-[15px]
 var aboutRow ='<div class="card p-3.5 mb-3"><div class="font-extrabold text-[15px] mb-2">🕌 ' + (L ?'About this app' :'অ্যাপ সম্পর্কে' ) +'</div>' +
 '<div class="text-[13px] text-[#8B7355]">' + (L ?'Duas, prayer rules, short Surahs, Roza/Sawm, Tasbih and calendars — in one place, in simple words for new Muslims.' :'দোয়া, নামাজের নিয়ম, ছোট সূরা, রোজা/সাওম, তাসবিহ আর ক্যালেন্ডার — সব এক জায়গায়, নব মুসলিমদের জন্য সহজ ভাষায়।' ) +'</div></div>' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-3">⚙️ ' + (L ?'Settings' :'সেটিংস' ) +'</h2>' +
 langRow + locRow + backupRow + aboutRow + devRow +'</div>' ;
 }
@@ -2631,7 +2633,7 @@ var bKey = (bpS.m + 1) +'-' + bpS.d;
 var evs = CAL_DATE_EVENTS.filter(function(e){ return (e.g && e.g === gKey) || (e.h && e.h === hKey) || (e.b && e.b === bKey); });
 var evHtml = evs.length ?'<div class="font-extrabold text-[15px] mt-4 mb-2">🗓️ ' + (L ?'Notable events on this date' :'এই তারিখে উল্লেখযোগ্য ঘটনা' ) +'</div>' + evs.map(function(e, i){ return'<div class="card p-3.5 mb-2"><div class="font-extrabold text-[14px] mb-1">' + bnNum(i + 1) +'. ' + e.t +'</div><div class="text-[13px]" style="color:#444">' + e.d +'</div></div>' ; }).join('') :'' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-2">🗓️ ' + (L ?'Calendar' :'ক্যালেন্ডার' ) +'</h2>' +
 '<div class="flex gap-2 mb-3 flex-wrap">' +
 '<span class="px-3 py-1.5 rounded-full text-[12px] font-extrabold" style="background:#DCE6FF;color:#0B2A8A;border:1.5px solid #0B2A8A">● English</span>' +
@@ -3081,7 +3083,7 @@ var evHtml = evs.length ? evs.map(function(e, i){ return'<div class="card p-3.5 
 var tlHtml = CAL_TIMELINE.map(function(e, i){ return'<div class="flex gap-2 mb-2"><div class="font-extrabold text-[13px]" style="color:#0B4D2E;min-width:28px">' + bnNum(i + 1) +'</div><div class="flex-1"><div class="font-extrabold text-[13px]">' + e.t +'</div><div class="text-[12px]" style="color:#444">' + e.d +'</div></div></div>' ; }).join('');
 var prHtml = CAL_PROPHECIES.map(function(e, i){ return'<div class="card p-3.5 mb-2"><div class="flex justify-between gap-2"><div class="font-extrabold text-[14px]">' + bnNum(i + 1) +'. ' + e.t +'</div><span class="text-[11px] font-extrabold px-2 py-1 rounded-full" style="background:#E4F3E9;color:#0B4D2E;white-space:nowrap">' + e.st +'</span></div><div class="text-[12px] font-extrabold mt-1" style="color:#9A6B00">📖 ' + e.ref +'</div><div class="text-[13px] mt-1" style="color:#444">' + e.d +'</div></div>' ; }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-2">📅 ' + (L ?'Date Details' :'তারিখের বিস্তারিত' ) + (dt.getTime() === today.getTime() ?' <span class="text-[11px] px-2 py-1 rounded-full" style="background:#0B4D2E;color:#fff">' + (L ?'TODAY' :'আজ' ) +'</span>' :'' ) +'</h2>' +
 '<div class="card p-3.5 mb-3">' +
 '<div class="font-extrabold text-[15px] mb-1" style="color:#0B4D2E">🗓️ ' + bengaliLabel(dt) +'</div>' +
@@ -3179,7 +3181,7 @@ var cal ='<div class="card p-3.5 mb-3 cursor-pointer" onclick="isl_openIftar()">
 '<div class="text-[12px] text-[#8B7355]">' + (L ?'Full Ramadan Sehri & Iftar times for your location' :'আপনার অবস্থান অনুযায়ী পুরো রমজানের সেহরি-ইফতার সময়' ) +'</div></div>' +
 '<div class="font-extrabold text-[20px] text-[#8B7355]">›</div></div></div>';
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (L ?'Roza / Sawm' :'রোজা/সাওম' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Everything about fasting and Iftar — intention, Iftar duas, Sunnah, and the Sehri-Iftar calendar.' :'রোজা আর ইফতার নিয়ে সবকিছু — নিয়ত, ইফতারের দোয়া, সুন্নত আর সেহরি-ইফতার ক্যালেন্ডার।' ) +'</div>' +
 niyyat + iftarBefore + iftarAfter + fazilat + sunnah + breaks + cal +'</div>' ;
@@ -3235,7 +3237,7 @@ rows +='<div class="folder-row p-2.5 mb-1" style="' + (isT ?'background:#0B4D2E;
 '<div style="flex:0 0 62px;text-align:right;font-weight:800;font-size:12px;color:' + (isT ?'#FFE082' :'#0B4D2E' ) +'">' + fmtTime(pt.maghrib) +'</div></div>' ;
 }
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none mb-1 px-1">' + t('backBtn') +'</button>' +
+'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (L ?'Iftar Calendar' :'ইফতার ক্যালেন্ডার' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-1">' + (L ?'Ramadan ' :'রমজান ' ) + bnNum(ramYear) + (L ?' AH' :' হিজরি' ) +' • ' + locNote +'</div>' +
 '<div class="text-[12px] text-[#8B7355] mb-3">' + (L ?'Sehri ends at Fajr time. Iftar at Maghrib time.' :'সেহরি শেষ = ফজরের ওয়াক্ত। ইফতার = মাগরিবের ওয়াক্ত।' ) +'</div>' +
@@ -3330,7 +3332,7 @@ if(!document.getElementById('islShell')){
 var app = document.getElementById('app'); if(!app) return;
 app.innerHTML ='<div id="islShell">' +
 '<div class="flex items-center justify-between px-4 pt-4">' +
-'<div class="flex items-center gap-1"><button onclick="isl_goBackStep()" class="text-[26px] font-extrabold leading-none px-1">←</button>' +
+'<div class="flex items-center gap-1"><button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;flex-shrink:0;white-space:nowrap">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
 '<div class="font-extrabold text-[16px]">🕌 <span id="topTitle">ইসলামিক জীবনযাপন</span></div></div>' +
 '<div class="flex gap-1 text-[12px] font-bold">' +
 '<button onclick="isl_openBookmarks()" class="topicon" style="background:#F3E8D3" title="বুকমার্ক">🔖</button>' +
@@ -4153,7 +4155,7 @@ document.getElementById('leDate').value = normDate(r.entry.date) || today();
 fillLoanChannels(r.entry.fromChannel || r.entry.medium || r.entry.channel ||'Cash' , r.entry.toChannel || r.entry.channel ||'Cash' );
 document.getElementById('leExpectedReturn').value = normDate(r.entry.expectedReturn ||'' ) ||'' ;
 document.getElementById('leExpectedReturnRow').classList.toggle('hidden', r.lp ==='p' );
-document.getElementById('leNote').value = r.entry.note ||'' ;
+document.getElementById('leNote').value = r.entry.note ||'' ; document.getElementById('leBankNote').value = r.entry.note ||'' ;
 updatePersonSaveBtn();
 document.getElementById('loanEditSheet').classList.remove('hidden');
 document.getElementById('loanEditOverlay').classList.remove('hidden');
@@ -4268,7 +4270,7 @@ document.getElementById('leAmount').value ='' ;
 document.getElementById('leDate').value = today();
 fillLoanChannels('Cash','Cash' );
 document.getElementById('leExpectedReturn').value ='' ;
-document.getElementById('leNote').value ='' ;
+document.getElementById('leNote').value ='' ; document.getElementById('leBankNote').value ='' ;
 document.getElementById('leExpectedReturnRow').classList.toggle('hidden', mode !=='addloan' );
 const isBank = mode ==='addbank' ;
 document.getElementById('lePersonFields').classList.toggle('hidden', isBank);
@@ -4385,7 +4387,7 @@ const nextDue = (months > 0 && paid < months) ? addMonths(emiStart, paid) :'' ;
 const status = (months > 0 && paid >= months) ?'Completed' :'Running' ;
 const pUsers = blUsers(e);
 const pStats = blPersonStats(e);
-const pPays = blPayments(e).map(p => ({ id: p.id, date: p.date, payer: p.payer, payerName: (pUsers[p.payer] || {}).name || ('ব্যক্তি ' + (p.payer + 1)), channel: p.channel, amount: p.amount }));
+const pPays = blPayments(e).map(p => ({ id: p.id, date: p.date, payer: p.payer, payerName: (pUsers[p.payer] || {}).name || ('ব্যক্তি ' + (p.payer + 1)), channel: p.channel, amount: p.amount, note: p.note ||'' }));
 return { bank: e.bank || e.name || e.bankName ||'' , amount: amount, rate: rate, months: months, date: disb, emiStart: emiStart, emiEnd: emiEnd, emi: emi, paid: paid, remaining: remaining, totalPayable: totalPayable, totalInterest: totalInterest, paidAmount: paidAmount, remainingAmount: remainingAmount, nextDue: nextDue, status: status, note: e.note ||'' , users: pStats, payments: pPays };
 });
 const tot = { count: items.length, amount: 0, paidAmount: 0, remainingAmount: 0, totalPayable: 0, totalInterest: 0, paidCount: 0, remainingCount: 0 };
@@ -4435,7 +4437,7 @@ rows.push(row('👤 ' + s.name +' — বাকি' , fmt(s.remaining)));
 rows.push(row('👤 ' + s.name +' — কভার' , blCoverText(s)));
 });
 (it.payments || []).forEach(p => {
-rows.push(row('💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel));
+rows.push(row('💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + escA(p.note) : '')));
 });
 const pct = it.months ? Math.round(it.paid / it.months * 100) : 0;
 return'<div style="page-break-inside:avoid;margin-bottom:14px">' +
@@ -4465,7 +4467,7 @@ const period = statementPeriod(from, to, (loans || []).map(e => ({ date: e.date 
 let out = t('appName') +'\nDownload: ' + fmtDownloadNow() +'\nUser: ' + (prof.name ||'' ) +'\nHistory - Bank Loan\nTotal Records: ' + d.items.length +'\nStatement Period: ' + period.from +' – ' + period.to +'\n' ;
 d.items.forEach(it => {
 out +='\n' + (it.bank ||'' ) +'\n' +
-'Disbursement Date: ' + (fmtDMY(it.date) ||'—' ) +'\n' +
+'Disbursement Date: ' + (fmtDMY(it.date) ||'—' ) +'\n' + (it.note ? 'Note: ' + it.note +'\n' : '') +
 'Loan Amount: ' + fmt(it.amount) +'\n' +
 'Interest Rate: ' + (it.rate || 0) +'%\n' +
 'Tenure: ' + (it.months || 0) +' months\n' +
@@ -4481,7 +4483,7 @@ out +='\n' + (it.bank ||'' ) +'\n' +
 'Next Due Date: ' + (fmtDMY(it.nextDue) ||'—' ) +'\n' +
 'Status: ' + it.status +'\n' ;
 (it.users || []).forEach(s => { out +='👤 ' + s.name +' — মাসে দেবে: ' + fmt(s.monthlyShare) +'\n' +'👤 ' + s.name +' — মোট দেওয়ার কথা: ' + fmt(s.totalDue) +'\n' +'👤 ' + s.name +' — দিয়েছে: ' + fmt(s.paid) +'\n' +'👤 ' + s.name +' — বাকি: ' + fmt(s.remaining) +'\n' +'👤 ' + s.name +' — কভার: ' + blCoverText(s) +'\n' ; });
-(it.payments || []).forEach(p => { out +='💸 পেমেন্ট — ' + (fmtDMY(p.date) ||'—' ) +' — ' + (p.payerName ||'' ) +': ' + fmt(p.amount) +' • ' + p.channel +'\n' ; });
+(it.payments || []).forEach(p => { out +='💸 পেমেন্ট — ' + (fmtDMY(p.date) ||'—' ) +' — ' + (p.payerName ||'' ) +': ' + fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + p.note : '') +'\n' ; });
 });
 const tot = d.totals;
 out +='\nSummary\nTotal Loans: ' + tot.count +'\nTotal Loan Amount: ' + fmt(tot.amount) +'\nTotal Installments Paid: ' + tot.paidCount +'\nTotal Installments Remaining: ' + tot.remainingCount +'\nTotal Paid Amount: ' + fmt(tot.paidAmount) +'\nTotal Remaining Amount: ' + fmt(tot.remainingAmount) +'\nTotal Payable: ' + fmt(tot.totalPayable) +'\nTotal Interest: ' + fmt(tot.totalInterest);
@@ -4820,7 +4822,7 @@ const entry = { id: uid(), amount: parseFloat(document.getElementById('leAmount'
 if(mode ==='addbank' ){
 entry.amount = parseFloat(document.getElementById('leBankAmount').value) || 0;
 entry.date = document.getElementById('leDisbursement').value || today();
-entry.medium ='Bank' ; entry.channel ='Bank' ; entry.note ='' ;
+entry.medium ='Bank' ; entry.channel ='Bank' ; entry.note = (document.getElementById('leBankNote') ? document.getElementById('leBankNote').value : '') ||'' ;
 entry.bank = document.getElementById('leBank').value || t('fBank');
 entry.months = parseFloat(document.getElementById('leMonths').value) || 0;
 entry.rate = parseFloat(document.getElementById('leRate').value) || 0;
@@ -4861,7 +4863,7 @@ if(!r.entry) { closeLoanEntryForm(); return; }
 if(r.kind ==='bank' ){
 r.entry.amount = parseFloat(document.getElementById('leBankAmount').value) || 0;
 r.entry.date = document.getElementById('leDisbursement').value || today();
-r.entry.medium ='Bank' ; r.entry.channel ='Bank' ; r.entry.note ='' ;
+r.entry.medium ='Bank' ; r.entry.channel ='Bank' ; r.entry.note = (document.getElementById('leBankNote') ? document.getElementById('leBankNote').value : '') ||'' ;
 r.entry.bank = document.getElementById('leBank').value || r.entry.bank || t('fBank');
 r.entry.months = parseFloat(document.getElementById('leMonths').value) || 0;
 r.entry.rate = parseFloat(document.getElementById('leRate').value) || 0;
@@ -5666,7 +5668,7 @@ rows.push(['👤 ' + s.name +' — বাকি' , fmt(s.remaining)]);
 rows.push(['👤 ' + s.name +' — কভার' , blCoverText(s)]);
 });
 (it.payments || []).forEach(p => {
-rows.push(['💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel]);
+rows.push(['💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + p.note : '')]);
 });
 return rows;
 };
@@ -6777,8 +6779,10 @@ if(!force && __scrollRestored && window.scrollY !== s.y) return;
 __scrollToY(s.y); __scrollRestored = true;
 }catch(e){}
 }
+function enterOfflineIfLoggedIn(){ try{ if(typeof navigator!=='undefined' && !navigator.onLine && authEmail() && currentView==='profile'){ currentView='home'; render(); } }catch(e){} }
 restoreViewState();
 render();
+enterOfflineIfLoggedIn();
 __restoreScrollPos(true);
 window.addEventListener('load', function(){ if(!__userScrolled) __restoreScrollPos(true); });
 (function(){
@@ -12504,6 +12508,15 @@ var langNow = props.lang ||'bn' ;
 var E = React.createElement;
 var st = React.useState('home'); var page = st[0]; var setPage = st[1];
 var st2 = React.useState(-1); var sel = st2[0]; var setSel = st2[1];
+var st3 = React.useState(''); var query = st3[0]; var setQuery = st3[1];
+var st4 = React.useState(function(){ try{ var v = JSON.parse(localStorage.getItem('lifestyle_quotes_bookmarks') || '{}'); return (v && typeof v ==='object') ? v : {}; }catch(e){ return {}; } }); var bm = st4[0]; var setBm = st4[1];
+var st5 = React.useState(function(){ try{ var v = JSON.parse(localStorage.getItem('lifestyle_quotes_last_read') || 'null'); return (v && typeof v ==='object') ? v : null; }catch(e){ return null; } }); var lastRead = st5[0]; var setLastRead = st5[1];
+var st6 = React.useState(false); var bmOnly = st6[0]; var setBmOnly = st6[1];
+var st7 = React.useState(false); var searchOpen = st7[0]; var setSearchOpen = st7[1];
+function saveBm(next){ try{ localStorage.setItem('lifestyle_quotes_bookmarks', JSON.stringify(next)); }catch(e){} setBm(next); }
+function toggleBm(cat, idx, ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); if(ev && ev.preventDefault) ev.preventDefault(); var arr = (bm[cat] || []).slice(); var at = arr.indexOf(idx); if(at >= 0){ arr.splice(at, 1); } else { arr.push(idx); } var next = {}; Object.keys(bm).forEach(function(k){ next[k] = bm[k]; }); next[cat] = arr; saveBm(next); }
+function markLastRead(cat, idx){ var v = { cat: cat, idx: idx }; try{ localStorage.setItem('lifestyle_quotes_last_read', JSON.stringify(v)); }catch(e){} setLastRead(v); }
+function clearLastRead(ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); if(ev && ev.preventDefault) ev.preventDefault(); try{ localStorage.removeItem('lifestyle_quotes_last_read'); }catch(e){} setLastRead(null); }
 var C = {
 bn: {
 homeSub:'বিস্তারিত পড়তে নিচের যেকোনো একটিতে ট্যাপ করুন' ,
@@ -13246,20 +13259,38 @@ E('div', { style: { fontSize:'14px' , color:'#2D2A26' , lineHeight:'1.75' , marg
 );
 });
 }
-function backBtn(){
-return E('button', { onClick: function(){ if(sel>=0){ setSel(-1); } else { setPage('home'); } }, style: { background:'#fff' , border:'1px solid #F0C060' , borderRadius:'999px' , padding:'9px 14px' , fontWeight: 800, fontSize:'13px' , color:'#7B4A00' , marginBottom:'12px' , cursor:'pointer' } }, T.back);
+function homeBackBtn(){
+return E('button', { onClick: function(){ if(props && typeof props.onClose ==='function' ){ props.onClose(); } }, style: { background:'#E8F5E9' , border:'1px solid #C8E6C9' , borderRadius:'999px' , padding:'9px 14px' , fontWeight: 800, fontSize:'13px' , color:'#1B5E20' , marginBottom:'12px' , cursor:'pointer' } }, T.back);
 }
+function backBtn(){
+return E('button', { onClick: function(){ if(sel>=0){ setSel(-1); } else { setPage('home'); setQuery(''); setBmOnly(false); setSearchOpen(false); } }, style: { background:'#E8F5E9' , border:'1px solid #C8E6C9' , borderRadius:'999px' , padding:'9px 14px' , fontWeight: 800, fontSize:'13px' , color:'#1B5E20' , marginBottom:'12px' , cursor:'pointer' } }, T.back);
+}
+function stickyTopBar(){
+return E('div', { style: { position:'sticky' , top:'0px' , zIndex: 20 , background:'#FFFBF0' , margin:'-14px -16px 12px' , padding:'10px 16px 10px' , borderBottom:'1px solid #F3E8D3' } },
+E('div', { style: { display:'flex' , alignItems:'center' , gap:'8px' } },
+E('button', { onClick: function(){ setPage('home'); setQuery(''); setBmOnly(false); setSearchOpen(false); }, style: { flexShrink: 0 , whiteSpace:'nowrap' , background:'#E8F5E9' , border:'1px solid #C8E6C9' , borderRadius:'999px' , padding:'9px 12px' , fontWeight: 800, fontSize:'13px' , color:'#1B5E20' , cursor:'pointer' } }, T.back),
+E('div', { style: { position:'relative' , flex: 1 , minWidth: 0 } }, E('input', { type:'text' , value: query, placeholder: langNow ==='en' ? '🔍 Search... (number / title / author)' : '🔍 খুঁজুন... (নম্বর / শিরোনাম / লেখক)', onChange: function(ev){ setQuery(ev.target.value); }, style: { width:'100%' , boxSizing:'border-box' , border:'1px solid #F0C060' , borderRadius:'999px' , padding:'10px 36px 10px 14px' , fontSize:'14px' , background:'#fff' , outline:'none' } }), qTrim ? E('button', { type:'button', onClick: function(){ setQuery(''); }, style: { position:'absolute' , right:'6px' , top:'50%' , transform:'translateY(-50%)' , width:'28px' , height:'28px' , display:'flex' , alignItems:'center' , justifyContent:'center' , background:'transparent' , border:'none' , fontSize:'16px' , color:'#7B4A00' , cursor:'pointer' } }, '✕') : null)));
+}
+
 function itemCard(it, idx){
-return E('div', { key: idx, onClick: function(){ setSel(idx); }, style: { background:'#fff' , border:'1px solid #F3E8D3' , borderRadius:'16px' , padding:'14px' , marginBottom:'10px' , cursor:'pointer' } },
+var isBm = (bm[page] || []).indexOf(idx) >= 0; var isLast = !!(lastRead && lastRead.cat === page && lastRead.idx === idx);
+return E('div', { key: idx, style: { marginBottom:'10px' } }, E('div', { onClick: function(ev){ if(ev && ev.target && ev.target.closest && ev.target.closest('[data-bm-btn]')) return; markLastRead(page, idx); setSel(idx); }, style: { background:'#fff' , border: isBm ? '2px solid #2E7D32' : '1px solid #F3E8D3' , borderRadius:'16px' , padding:'14px' , paddingRight:'42px' , marginBottom:'0px' , cursor:'pointer' , position:'relative' } },
+E('button', { type:'button', 'data-bm-btn':'1', onClick: function(ev){ toggleBm(page, idx, ev); }, style: { position:'absolute' , right:'4px' , top:'4px' , width:'44px' , height:'44px' , display:'flex' , alignItems:'center' , justifyContent:'center' , fontSize:'26px' , color: isBm ? '#1B5E20' : '#B7791F' , cursor:'pointer' , lineHeight:'1' , zIndex: 2 , borderRadius:'999px' , background:'transparent' , border:'none' , padding:'0' } }, isBm ? '★' : '☆'),
+E('div', { style: { display:'flex' , gap:'6px' , alignItems:'center' , marginBottom:'4px' , flexWrap:'wrap' } },
+E('div', { style: { fontSize:'12px' , color:'#B7791F' , fontWeight: 800 } }, langNow ==='en' ? 'No. ' + (idx + 1) : (String(idx + 1).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }) + ' নং')),
+isLast ? E('div', { style: { fontSize:'11px' , color:'#fff' , background:'#2E7D32' , borderRadius:'999px' , padding:'2px 8px' , fontWeight: 800 } }, langNow ==='en' ? 'Last Read' : 'শেষ পড়া') : null),
 E('div', { style: { fontWeight: 900, fontSize:'15px' , color:'#2D2A26' , lineHeight:'1.5' } }, it.t),
 E('div', { style: { fontSize:'12.5px' , color:'#8B7355' , marginTop:'5px' , fontWeight: 700 } }, it.s),
-E('div', { style: { fontSize:'12px' , color:'#B7791F' , marginTop:'6px' , fontWeight: 800 } }, langNow ==='en' ?'Tap to read →' :'পড়তে ট্যাপ করুন →' ));
+E('div', { style: { fontSize:'12px' , color:'#B7791F' , marginTop:'6px' , fontWeight: 800 } }, langNow ==='en' ?'Tap to read →' :'পড়তে ট্যাপ করুন →' ),
+),
+isBm ? E('button', { type:'button', 'data-bm-btn':'1', onClick: function(ev){ toggleBm(page, idx, ev); }, style: { marginTop:'8px' , width:'100%' , background:'#2E7D32' , color:'#fff' , border:'1px solid #2E7D32' , borderRadius:'999px' , padding:'10px 12px' , fontWeight: 800, fontSize:'13px' , cursor:'pointer' } }, langNow ==='en' ? '★ Remove Bookmark' : '★ Bookmark সরান') : null);
 }
 if(page ==='home' ){
 return E('div', { style: { padding:'14px 16px 20px' } },
+homeBackBtn(),
 E('div', { style: { fontSize:'13px' , color:'#5D4037' , textAlign:'center' , marginBottom:'14px' , fontWeight: 700 } }, T.homeSub),
 E('div', { style: { display:'grid' , gridTemplateColumns:'1fr 1fr' , gap:'10px' } }, T.cats.map(function(c, i){
-return E('div', { key: c.k, onClick: function(){ setPage(c.k); setSel(-1); }, style: { background:'#FFF8E1' , border:'1px solid #F0C060' , borderRadius:'16px' , padding:'18px 8px' , textAlign:'center' , cursor:'pointer' } },
+return E('div', { key: c.k, onClick: function(){ setPage(c.k); setSel(-1); setQuery(''); setBmOnly(false); setSearchOpen(false); }, style: { background:'#FFF8E1' , border:'1px solid #F0C060' , borderRadius:'16px' , padding:'18px 8px' , textAlign:'center' , cursor:'pointer' } },
 E('div', { style: { fontSize:'26px' } }, c.i),
 E('div', { style: { fontWeight: 900, fontSize:'14px' , color:'#7B4A00' , marginTop:'6px' , lineHeight:'1.35' } }, c.l));
 }))
@@ -13275,13 +13306,19 @@ E('div', { style: { fontSize:'12px' , color:'#B7791F' , fontWeight: 800 } }, tit
 E('div', { style: { fontWeight: 900, fontSize:'18px' , color:'#2D2A26' , lineHeight:'1.55' , marginTop:'6px' } }, it.t),
 E('div', { style: { fontSize:'13px' , color:'#8B7355' , marginTop:'8px' , fontWeight: 700 } },'— ' + it.s),
 E('div', { style: { fontSize:'14.5px' , color:'#2D2A26' , lineHeight:'1.75' , marginTop:'12px' } }, it.d),
+E('button', { type:'button', 'data-bm-btn':'1', onClick: function(ev){ toggleBm(page, sel, ev); }, style: { width:'100%' , marginTop:'12px' , background: ((bm[page] || []).indexOf(sel) >= 0) ? '#2E7D32' : '#fff' , color: ((bm[page] || []).indexOf(sel) >= 0) ? '#fff' : '#7B4A00' , border:'1px solid #F0C060' , borderRadius:'999px' , padding:'10px 12px' , fontWeight: 800, fontSize:'13px' , cursor:'pointer' } }, ((bm[page] || []).indexOf(sel) >= 0) ? (langNow ==='en' ? '★ Bookmarked — Tap to Remove' : '★ Bookmark করা আছে — সরাতে চাপুন') : (langNow ==='en' ? '☆ Add Bookmark' : '☆ Bookmark করুন')),
+((lastRead && lastRead.cat === page && lastRead.idx === sel) ? E('button', { type:'button', onClick: function(ev){ clearLastRead(ev); }, style: { width:'100%' , marginTop:'10px' , background:'#fff' , color:'#1B5E20' , border:'1px solid #2E7D32' , borderRadius:'999px' , padding:'10px 12px' , fontWeight: 800, fontSize:'13px' , cursor:'pointer' } }, langNow ==='en' ? '✓ Finished — Clear Continue Reading' : '✓ পড়া শেষ — Continue Reading থেকে সরান') : null),
 E('div', null, detailExtra(page, sel))
 )
 );
 }
-return E('div', { style: { padding:'14px 16px 20px' } }, backBtn(),
+var qRaw = (query || ''); var qTrim = qRaw.trim(); var qNorm = qTrim.replace(/[০-৯]/g, function(d){ return String('০১২৩৪৫৬৭৮৯'.indexOf(d)); }).toLowerCase(); var filtered = list.map(function(it, idx){ return { it: it, idx: idx }; }).filter(function(o){ if(bmOnly && (bm[page] || []).indexOf(o.idx) < 0) return false; if(!qNorm) return true; var hay = (String(o.idx + 1) + ' ' + (o.it.t || '') + ' ' + (o.it.s || '')).toLowerCase(); return hay.indexOf(qNorm) >= 0; });
+return E('div', { style: { padding:'14px 16px 20px' } }, stickyTopBar(),
 E('div', { style: { fontWeight: 900, fontSize:'16px' , color:'#7B4A00' , marginBottom:'12px' } }, title),
-list.map(function(it, idx){ return itemCard(it, idx); })
+(lastRead && lastRead.cat === page && list[lastRead.idx] ? E('div', { onClick: function(){ setSel(lastRead.idx); }, style: { background:'#E8F5E9' , border:'1px solid #2E7D32' , borderRadius:'12px' , padding:'10px 44px 10px 12px' , marginBottom:'10px' , cursor:'pointer' , position:'relative' } }, E('button', { type:'button', onClick: function(ev){ clearLastRead(ev); }, style: { position:'absolute' , right:'6px' , top:'6px' , width:'34px' , height:'34px' , display:'flex' , alignItems:'center' , justifyContent:'center' , background:'#fff' , color:'#1B5E20' , border:'1px solid #2E7D32' , borderRadius:'999px' , fontWeight: 800, fontSize:'14px' , cursor:'pointer' } }, '✕'), E('div', { style: { fontSize:'12px' , color:'#1B5E20' , fontWeight: 800 } }, langNow ==='en' ? 'Continue Reading' : 'যেখান থেকে পড়েছিলেন, সেখান থেকে পড়ুন'), E('div', { style: { fontSize:'13px' , color:'#2D2A26' , fontWeight: 800 , marginTop:'3px' } }, (langNow ==='en' ? 'No. ' + (lastRead.idx + 1) + ' — ' : (String(lastRead.idx + 1).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }) + ' নং — ')) + list[lastRead.idx].t)) : null),
+E('div', { style: { display:'flex' , gap:'8px' , marginBottom:'10px' } }, E('button', { onClick: function(){ setBmOnly(!bmOnly); }, style: { background: bmOnly ? '#2E7D32' : '#fff' , color: bmOnly ? '#fff' : '#7B4A00' , border:'1px solid #F0C060' , borderRadius:'999px' , padding:'7px 12px' , fontWeight: 800, fontSize:'12.5px' , cursor:'pointer' } }, bmOnly ? (langNow ==='en' ? 'Show All' : 'সব দেখুন') : (langNow ==='en' ? '★ Bookmarked Only' : '★ Bookmark করা গুলো'))),
+qTrim ? E('div', { style: { fontSize:'12.5px' , color:'#8B7355' , fontWeight: 700 , marginBottom:'10px' } }, langNow ==='en' ? (filtered.length + ' found') : (String(filtered.length).replace(/[0-9]/g, function(d){ return '০১২৩৪৫৬৭৮৯'[+d]; }) + 'টি পাওয়া গেছে')) : null,
+filtered.map(function(o){ return itemCard(o.it, o.idx); })
 );
 }
 function RoutineSheet(props){
@@ -13338,7 +13375,7 @@ if(typeof cloudUser!=='undefined' && cloudUser && typeof cloudSync==='function')
 else if(typeof initCloud==='function'){ initCloud(); }
 }catch(e){}
 }
-window.addEventListener('online', function(){ try{updateOfflineUI();}catch(e){} try{ var s=el('syncBadge'); if(s) s.classList.add('show'); }catch(e){} setTimeout(tryAutoSync, 800); });
+window.addEventListener('online', function(){ try{updateOfflineUI();}catch(e){} try{ var s=el('syncBadge'); if(s) s.classList.add('show'); }catch(e){} setTimeout(tryAutoSync, 300); });
 window.addEventListener('offline', function(){ try{updateOfflineUI();}catch(e){} });
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) tryAutoSync(); });
 setInterval(function(){ try{ var p=false; try{p=localStorage.getItem('lifestyle_pending_sync')==='1';}catch(e){} if(p) tryAutoSync(); }catch(e){} }, 60000);
