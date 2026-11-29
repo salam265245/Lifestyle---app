@@ -4339,7 +4339,7 @@ return { idx: idx, name: u.name, monthlyShare: share, totalDue: totalDue, paid: 
 function blCoverText(s){
 if(!s) return'' ;
 if(s.remaining <= 0) return'সম্পূর্ণ পরিশোধ' ;
-if(s.fullMonths > 0) return s.fullMonths +' মাস কভার (' + fmtDMY(s.coveredUntil) +' পর্যন্ত)' + (s.advance > 0 ?' • ' + fmtDMY(s.coveredUntil) +'-এর কিস্তি পরিশোধের পর অবশিষ্ট আছে ' + fmt(s.advance) :'' ) +' • পরের কিস্তি ' + fmt(s.nextDueAmount);
+if(s.fullMonths > 0) return s.fullMonths +' মাস কভার (' + fmtDMY(s.coveredUntil) +' পর্যন্ত)' + (s.advance > 0 ?' • ' + fmtDMY(s.coveredUntil) +'-এর কিস্তি পরিশোধের পর অবশিষ্ট আছে ' + fmt(s.advance) :'' ) +' • পরের কিস্তি বাবদ ' + fmt(s.nextDueAmount) + ' টাকা দিলে পরের কিস্তি সম্পূর্ণ ভাবে পরিশোধ হবে';
 if(s.paid > 0) return'এই মাসে আর দিতে হবে ' + fmt(s.nextDueAmount);
 return'এখনো পেমেন্ট নেই' ;
 }
@@ -4432,7 +4432,7 @@ if(it.note) rows.splice(1, 0, row('Note', escA(it.note)));
 (it.users || []).forEach(s => {
 rows.push(row('👤 ' + s.name +' — মাসে দেবে' , fmt(s.monthlyShare)));
 rows.push(row('👤 ' + s.name +' — মোট দেওয়ার কথা' , fmt(s.totalDue)));
-rows.push(row('👤 ' + s.name +' — দিয়েছে' , fmt(s.paid)));
+rows.push(row('👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid)));
 rows.push(row('👤 ' + s.name +' — বাকি' , fmt(s.remaining)));
 rows.push(row('👤 ' + s.name +' — কভার' , blCoverText(s)));
 });
@@ -4482,7 +4482,7 @@ out +='\n' + (it.bank ||'' ) +'\n' +
 'Remaining Amount: ' + fmt(it.remainingAmount) +'\n' +
 'Next Due Date: ' + (fmtDMY(it.nextDue) ||'—' ) +'\n' +
 'Status: ' + it.status +'\n' ;
-(it.users || []).forEach(s => { out +='👤 ' + s.name +' — মাসে দেবে: ' + fmt(s.monthlyShare) +'\n' +'👤 ' + s.name +' — মোট দেওয়ার কথা: ' + fmt(s.totalDue) +'\n' +'👤 ' + s.name +' — দিয়েছে: ' + fmt(s.paid) +'\n' +'👤 ' + s.name +' — বাকি: ' + fmt(s.remaining) +'\n' +'👤 ' + s.name +' — কভার: ' + blCoverText(s) +'\n' ; });
+(it.users || []).forEach(s => { out +='👤 ' + s.name +' — মাসে দেবে: ' + fmt(s.monthlyShare) +'\n' +'👤 ' + s.name +' — মোট দেওয়ার কথা: ' + fmt(s.totalDue) +'\n' +'👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') + ': ' + fmt(s.paid) +'\n' +'👤 ' + s.name +' — বাকি: ' + fmt(s.remaining) +'\n' +'👤 ' + s.name +' — কভার: ' + blCoverText(s) +'\n' ; });
 (it.payments || []).forEach(p => { out +='💸 পেমেন্ট — ' + (fmtDMY(p.date) ||'—' ) +' — ' + (p.payerName ||'' ) +': ' + fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + p.note : '') +'\n' ; });
 });
 const tot = d.totals;
@@ -4683,7 +4683,7 @@ if(pd) prev = { date: pd.value, payer: document.getElementById('emiPayPayer').va
 var draftEntry = Object.assign({}, e, { payments: blPayDraft });
 var stats = blPersonStats(draftEntry);
 var sumHtml = stats.map(function(s){
-return'<div class="flex justify-between text-[13px] py-1"><span>👤 ' + escA(s.name) +' <span class="text-[#8B7355]">(মাসে ' + fmt(s.monthlyShare) +')</span></span><span class="font-bold">দিয়েছে ' + fmt(s.paid) +' • বাকি ' + fmt(s.remaining) +'</span></div>' +
+return'<div class="flex justify-between text-[13px] py-1"><span>👤 ' + escA(s.name) +' <span class="text-[#8B7355]">(মাসে ' + fmt(s.monthlyShare) +')</span></span><span class="font-bold">' + (String(s.name).trim()==='আমি' ? 'দিয়েছি ' : 'দিয়েছে ') + fmt(s.paid) +' • বাকি ' + fmt(s.remaining) +'</span></div>' +
 '<div class="text-[12px] text-[#4CAF50] font-bold pb-1">✓ ' + escA(blCoverText(s)) +'</div>' ;
 }).join('');
 var pays = blPayDraft.slice().sort(function(a, b){ return String(b.date ||'' ).localeCompare(String(a.date ||'' )); });
@@ -5663,7 +5663,7 @@ if(it.note) rows.splice(1, 0, ['Note', it.note]);
 (it.users || []).forEach(s => {
 rows.push(['👤 ' + s.name +' — মাসে দেবে' , fmt(s.monthlyShare)]);
 rows.push(['👤 ' + s.name +' — মোট দেওয়ার কথা' , fmt(s.totalDue)]);
-rows.push(['👤 ' + s.name +' — দিয়েছে' , fmt(s.paid)]);
+rows.push(['👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid)]);
 rows.push(['👤 ' + s.name +' — বাকি' , fmt(s.remaining)]);
 rows.push(['👤 ' + s.name +' — কভার' , blCoverText(s)]);
 });
