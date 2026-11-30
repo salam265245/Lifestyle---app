@@ -4335,6 +4335,40 @@ for(var j=0;j<(pays||[]).length;j++){ var p=pays[j]; if(p && !p.sheet && +p.paye
 pays.push({ id: (typeof uid==='function'?uid():('s'+Date.now()+Math.random())), date: normDate(emiDate||''), payer: payerIdx, channel: 'EMI Sheet', amount: +share||0, note: '', sheet: true });
 return true;
 }
+function blElapsedMonths(emiStart, tenure){
+var s = normDate(emiStart || ''); if(!s) return 0;
+var y = +s.slice(0, 4), m = +s.slice(5, 7);
+var n = today(); var cy = +n.slice(0, 4), cm = +n.slice(5, 7);
+var el = (cy - y) * 12 + (cm - m) + 1;
+if(el < 0) el = 0;
+var ten = Math.floor(+tenure || 0);
+if(ten > 0 && el > ten) el = ten;
+return el;
+}
+function blElapsedStats(e){
+var users = blUsers(e), pays = blPayments(e);
+var elapsed = blElapsedMonths((e && (e.emiStart || e.emiStartDate || e.date || e.loanDate)) || '', blMonths(e));
+return users.map(function(u, idx){
+var paid = 0; pays.forEach(function(p){ if(+p.payer === idx) paid += +p.amount || 0; });
+var share = +u.monthlyShare || 0;
+var due = share * elapsed;
+var bal = paid - due;
+var advMonths = (share > 0 && bal > 0) ? Math.floor(bal / share) : 0;
+var advRem = (share > 0 && bal > 0) ? (bal - advMonths * share) : 0;
+return { idx: idx, name: u.name, monthlyShare: share, paid: paid, due: due, balance: bal, elapsed: elapsed, advMonths: advMonths, advRem: advRem };
+});
+}
+function blBalanceLinesHtml(e){
+return blElapsedStats(e).map(function(s, ui){
+var line = '<div>👤 ' + escA(s.name) + ': দিয়েছে <b>' + fmt(s.paid) + '</b> • দেওয়ার কথা ' + fmt(s.due) + ' (' + s.elapsed + ' মাস)';
+if(s.balance > 0) line += ' • <span style="color:#2E7D32"><b>অগ্রিম ' + fmt(s.balance) + '</b></span>';
+else if(s.balance < 0) line += ' • <span style="color:#C0392B"><b>বকেয়া ' + fmt(-s.balance) + '</b></span>';
+else line += ' • <span style="color:#2E7D32"><b>মিলে গেছে ✓</b></span>';
+line += '</div>';
+if(s.balance > 0 && s.advMonths > 0) line += '<div style="color:#2E7D32">' + s.advMonths + ' মাসের ভাগ আগেই দেওয়া' + (s.advRem > 0 ? ' + ' + fmt(s.advRem) + ' টাকা' : '') + '</div>';
+return '<div style="background:' + (ui === 0 ? '#E8F5E9' : '#E3F2FD') + ';border-radius:8px;padding:5px 7px;margin-bottom:5px">' + line + '</div>';
+}).join('');
+}
 function blPersonStats(e){
 var users = blUsers(e), months = blMonths(e), pays = blPayments(e);
 var emiStart = (e && (e.emiStart || e.emiStartDate || e.date || e.loanDate)) ||'' ;
@@ -4352,18 +4386,13 @@ return { idx: idx, name: u.name, monthlyShare: share, totalDue: totalDue, paid: 
 function blCoverText(s){
 if(!s) return'' ;
 if(s.remaining <= 0) return'সম্পূর্ণ পরিশোধ' ;
-if(s.fullMonths > 0) return s.fullMonths +' মাস কভার (' + fmtDMY(s.coveredUntil) +' পর্যন্ত)' + (s.advance > 0 ?' • ' + fmtDMY(s.coveredUntil) +'-এর কিস্তি পরিশোধের পর অবশিষ্ট আছে ' + fmt(s.advance) :'' ) +' • পরের কিস্তি বাবদ ' + fmt(s.nextDueAmount) + ' টাকা দিলে পরের কিস্তি সম্পূর্ণ ভাবে পরিশোধ হবে';
+if(s.fullMonths > 0) return s.fullMonths +' মাস কভার (' + fmtDMY(s.coveredUntil) +' পর্যন্ত)' + (s.advance > 0 ?' • অগ্রিম ' + fmt(s.advance) :'' ) +' • পরের কিস্তিতে ' + fmt(s.nextDueAmount) + ' দিলে সম্পূর্ণ হবে';
 if(s.paid > 0) return'এই মাসে আর দিতে হবে ' + fmt(s.nextDueAmount);
 return'এখনো পেমেন্ট নেই' ;
 }
 function blHomeUsersHtml(e){
-var stats = blPersonStats(e); if(!stats.length) return'' ;
-var html ='<div class="mt-2 text-[12px] leading-5 border-t border-[#F3E8D3] pt-2">' ;
-stats.forEach(function(s){
-html +='<div>👤 ' + escA(s.name) +': ' + (String(s.name).trim() ==='আমি' ?'দিয়েছি' :'দিয়েছে' ) +' <b>' + fmt(s.paid) +'</b> / দেওয়ার কথা ' + fmt(s.totalDue) +' • বাকি <b>' + fmt(s.remaining) +'</b></div>' ;
-html +='<div class="text-[#4CAF50] font-bold">✓ ' + escA(s.name) +' — ' + escA(blCoverText(s)) +'</div>' ;
-});
-return html +'</div>' ;
+var lines = blBalanceLinesHtml(e); if(!lines) return'' ;
+return'<div class="mt-2 text-[12px] leading-5 border-t border-[#F3E8D3] pt-2">' + lines +'</div>' ;
 }
 function normalizeEmiPaid(arr, months){
 const out = Array.isArray(arr) ? arr.slice(0, months) : [];
@@ -4422,7 +4451,8 @@ function bankLoanDetailHtml(loans){
 const d = bankLoanPdfDetails(loans);
 const cell ='border:1px solid #ccc;padding:5px 6px;vertical-align:top;overflow-wrap:break-word' ;
 if(!d.items.length) return emptyHtml();
-const row = (label, val) =>'<tr style="page-break-inside:avoid"><td style="' + cell +';width:40%">' + label +'</td><td style="' + cell +';text-align:left;font-weight:700">' + val +'</td></tr>' ;
+const row = (label, val, color) =>'<tr style="page-break-inside:avoid"><td style="' + cell +';width:40%">' + label +'</td><td style="' + cell +';text-align:left;font-weight:700;color:' + (color || 'inherit') + '">' + val +'</td></tr>' ;
+const rowHead = (label, bg) =>'<tr style="page-break-inside:avoid"><td colspan="2" style="' + cell +';padding:6px;font-weight:800;background:' + bg + '">' + label +'</td></tr>' ;
 const blocks = d.items.map(it => {
 const rows = [
 row('Disbursement Date', escA(fmtDMY(it.date) ||'—' )),
@@ -4442,12 +4472,13 @@ row('Next Due Date', escA(fmtDMY(it.nextDue) ||'—' )),
 row('Status', it.status)
 ];
 if(it.note) rows.splice(1, 0, row('Note', escA(it.note)));
-(it.users || []).forEach(s => {
-rows.push(row('👤 ' + s.name +' — মাসে দেবে' , fmt(s.monthlyShare)));
-rows.push(row('👤 ' + s.name +' — মোট দেওয়ার কথা' , fmt(s.totalDue)));
-rows.push(row('👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid)));
-rows.push(row('👤 ' + s.name +' — বাকি' , fmt(s.remaining)));
-rows.push(row('👤 ' + s.name +' — কভার' , blCoverText(s)));
+(it.users || []).forEach(function(s, ui){
+rows.push(rowHead('👤 ' + escA(s.name) + (ui === 0 ? ' — আপনার হিসাব' : ' — হিসাব'), ui === 0 ? '#E8F5E9' : '#E3F2FD'));
+rows.push(row('মাসে দেবে' , fmt(s.monthlyShare)));
+rows.push(row('মোট দেওয়ার কথা' , fmt(s.totalDue)));
+rows.push(row((String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid), '#2E7D32'));
+rows.push(row('বাকি' , s.remaining > 0 ? fmt(s.remaining) : 'মিলে গেছে ✓', s.remaining > 0 ? '#C0392B' : '#2E7D32'));
+rows.push(row('কভার' , blCoverText(s)));
 });
 (it.payments || []).forEach(p => {
 rows.push(row('💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + escA(p.note) : '')));
@@ -4495,7 +4526,7 @@ out +='\n' + (it.bank ||'' ) +'\n' +
 'Remaining Amount: ' + fmt(it.remainingAmount) +'\n' +
 'Next Due Date: ' + (fmtDMY(it.nextDue) ||'—' ) +'\n' +
 'Status: ' + it.status +'\n' ;
-(it.users || []).forEach(s => { out +='👤 ' + s.name +' — মাসে দেবে: ' + fmt(s.monthlyShare) +'\n' +'👤 ' + s.name +' — মোট দেওয়ার কথা: ' + fmt(s.totalDue) +'\n' +'👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') + ': ' + fmt(s.paid) +'\n' +'👤 ' + s.name +' — বাকি: ' + fmt(s.remaining) +'\n' +'👤 ' + s.name +' — কভার: ' + blCoverText(s) +'\n' ; });
+(it.users || []).forEach(function(s, ui){ out +='👤 ' + s.name + (ui === 0 ? ' — আপনার হিসাব' : ' — হিসাব') +'\n' +'মাসে দেবে: ' + fmt(s.monthlyShare) +'\n' +'মোট দেওয়ার কথা: ' + fmt(s.totalDue) +'\n' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') + ': ' + fmt(s.paid) +'\n' +'বাকি: ' + (s.remaining > 0 ? fmt(s.remaining) : 'মিলে গেছে ✓') +'\n' +'কভার: ' + blCoverText(s) +'\n' ; });
 (it.payments || []).forEach(p => { out +='💸 পেমেন্ট — ' + (fmtDMY(p.date) ||'—' ) +' — ' + (p.payerName ||'' ) +': ' + fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + p.note : '') +'\n' ; });
 });
 const tot = d.totals;
@@ -4510,7 +4541,6 @@ var pays = (opts && opts.payments) || [];
 var personFn = (opts && opts.personFn) || '';
 var noteFn = (opts && opts.noteFn) || '';
 var head = '<thead><tr class="text-left text-[#8B5E3C]"><th class="px-2 py-2 font-bold">SL No</th><th class="px-2 py-2 font-bold">Date</th><th class="px-2 py-2 font-bold text-right">EMI</th><th class="px-2 py-2 font-bold text-center">Paid</th>';
-users.forEach(function(u){ head += '<th class="px-2 py-2 font-bold text-center">' + escA(u.name) + ' ✓</th>'; });
 head += '</tr></thead>';
 var body = rows.map(function(r){
 var tr = '<tr class="' + (r.paid ?'bg-[#EAF7EE]' :'bg-[#FFF0F0]' ) +' border-t border-[#F3E8D3]">' +
@@ -4518,13 +4548,9 @@ var tr = '<tr class="' + (r.paid ?'bg-[#EAF7EE]' :'bg-[#FFF0F0]' ) +' border-t b
 '<td class="px-2 py-2">' + fmtDMY(r.date) +'</td>' +
 '<td class="px-2 py-2 text-right font-bold">' + fmt(r.emi) +'</td>' +
 '<td class="px-2 py-2 text-center"><input type="checkbox" ' + (r.paid ?'checked' :'' ) +' onchange="' + toggleFn +'(' + (r.sl - 1) +')" class="w-5 h-5 accent-[#C0392B]"></td>';
-users.forEach(function(u, ui){
-var sp = blSheetPay(pays, r.date, ui);
-tr += '<td class="px-2 py-2 text-center"><input type="checkbox" ' + (sp ?'checked' :'' ) +' onchange="' + personFn +'(' + (r.sl - 1) +',' + ui +')" class="w-5 h-5 accent-[#4CAF50]">' + (sp ? ' <button type="button" onclick="' + noteFn +'(' + (r.sl - 1) +',' + ui +')" class="text-[13px]">📝</button>' : '') + '</td>';
-});
 return tr + '</tr>';
 }).join('');
-var hint = users.length ? '<div class="text-[11px] text-[#8B7355] px-1 pb-1">টিক দিলে ওই মাসের ভাগের টাকা Payment-এ যোগ হবে • 📝 দিয়ে Note লিখুন</div>' : '';
+var hint = '<div class="text-[11px] text-[#8B7355] px-1 pb-1">ব্যাংকে কিস্তি দিলে Paid টিক দিন — আপনার ভাগের টাকা Auto যোগ হবে • প্রতিজনের অগ্রিম / বকেয়া নিচে দেখুন</div>';
 return { html: hint + '<div class="overflow-x-auto"><table class="w-full text-[13px]">' + head + '<tbody>' + body + '</tbody></table></div>', paid: rows.filter(function(rr){ return rr.paid; }).length, total: rows.length };
 }
 let emiPaidDraft = [];
@@ -4657,6 +4683,8 @@ var el = document.getElementById('leUsersHint'); if(!el) return;
 var emi = Math.round(calcEmi(parseFloat(document.getElementById('leBankAmount').value) || 0, parseFloat(document.getElementById('leRate').value) || 0, parseFloat(document.getElementById('leMonths').value) || 0));
 var sum = 0; blFormUsers.forEach(function(u){ sum += +u.monthlyShare || 0; });
 el.innerHTML ='মাসে মোট ভাগ: <b>' + fmt(sum) +'</b> • মাসিক EMI: <b>' + fmt(emi) +'</b>' + ((sum !== emi && emi > 0) ?' <span style="color:#C0392B">— ভাগের যোগফল EMI-এর সমান হতে হবে</span>' :'' );
+var draftEntry = { users: collectBankUsers(), payments: blFormPayments, emiStart: (document.getElementById('leEmiStart') || {}).value || '', months: parseFloat(document.getElementById('leMonths').value) || 0 };
+el.innerHTML += '<div class="mt-1 text-[12px] leading-5">' + blBalanceLinesHtml(draftEntry) + '</div>';
 }
 function collectBankUsers(){
 return blFormUsers.filter(function(u){ return String(u.name ||'' ).trim() !=='' ; }).map(function(u){ return { name: String(u.name).trim(), monthlyShare: +u.monthlyShare || 0 }; });
@@ -4677,8 +4705,24 @@ document.getElementById('leEmiPaidCount').textContent = r.paid +'/' + r.total +'
 updateBankSaveBtn();
 updateBankUsersHint();
 }
+function blSyncPaidUserPay(pays, emiDate, isPaid, users){
+if(!pays || !users || !users.length) return;
+var share = +users[0].monthlyShare || 0;
+var d = normDate(emiDate || '');
+var ex = blSheetPay(pays, emiDate, 0);
+if(isPaid){
+if(!ex && share > 0){
+var anyPay = false;
+for(var j=0;j<pays.length;j++){ var pp = pays[j]; if(pp && +pp.payer === 0 && normDate(pp.date || '') === d){ anyPay = true; break; } }
+if(!anyPay) pays.push({ id: (typeof uid==='function'?uid():('s'+Date.now()+Math.random())), date: d, payer: 0, channel: 'EMI Sheet', amount: share, note: '', sheet: true });
+}
+} else {
+if(ex){ for(var k=pays.length-1;k>=0;k--){ if(pays[k]===ex) pays.splice(k,1); } }
+}
+}
 function toggleEmiPaid(i){
 emiPaidDraft[i] = !emiPaidDraft[i];
+var d = bankFormDraft(); var rows = bankEmiSchedule(d); var r = rows[i]; if(r) blSyncPaidUserPay(blFormPayments, r.date, emiPaidDraft[i], collectBankUsers());
 renderBankEmiSheet();
 }
 function toggleEmiPersonPaid(mi, ui){
@@ -4718,6 +4762,8 @@ document.getElementById('emiList').innerHTML = r.html;
 }
 function toggleEmiCheck(i){
 emiPaidDraft[i] = !emiPaidDraft[i];
+var e = (state.bankLoans || [])[emiCheckIdx];
+if(e){ var rows = bankEmiSchedule({...e, emiPaid: emiPaidDraft}); var r = rows[i]; if(r) blSyncPaidUserPay(blPayDraft, r.date, emiPaidDraft[i], blUsers(e)); }
 renderEmiChecklist();
 }
 function toggleEmiCheckPerson(mi, ui){
@@ -4756,9 +4802,10 @@ var pd = document.getElementById('emiPayDate');
 if(pd) prev = { date: pd.value, payer: document.getElementById('emiPayPayer').value, channel: document.getElementById('emiPayChannel').value, amount: document.getElementById('emiPayAmount').value };
 var draftEntry = Object.assign({}, e, { payments: blPayDraft });
 var stats = blPersonStats(draftEntry);
-var sumHtml = stats.map(function(s){
-return'<div class="flex justify-between text-[13px] py-1"><span>👤 ' + escA(s.name) +' <span class="text-[#8B7355]">(মাসে ' + fmt(s.monthlyShare) +')</span></span><span class="font-bold">' + (String(s.name).trim()==='আমি' ? 'দিয়েছি ' : 'দিয়েছে ') + fmt(s.paid) +' • বাকি ' + fmt(s.remaining) +'</span></div>' +
-'<div class="text-[12px] text-[#4CAF50] font-bold pb-1">✓ ' + escA(blCoverText(s)) +'</div>' ;
+var sumHtml = stats.map(function(s, ui){
+return'<div style="background:' + (ui === 0 ? '#E8F5E9' : '#E3F2FD') + ';border-radius:10px;padding:6px 8px;margin-bottom:6px">' +
+'<div class="flex justify-between text-[13px] py-1"><span>👤 ' + escA(s.name) +' <span class="text-[#8B7355]">(মাসে ' + fmt(s.monthlyShare) +')</span></span><span class="font-bold">' + (String(s.name).trim()==='আমি' ? 'দিয়েছি ' : 'দিয়েছে ') + fmt(s.paid) +' • <span style="color:' + (s.remaining > 0 ? '#C0392B' : '#2E7D32') + '">' + (s.remaining > 0 ? 'বাকি ' + fmt(s.remaining) : 'মিলে গেছে ✓') + '</span></span></div>' +
+'<div class="text-[12px] text-[#4CAF50] font-bold pb-1">✓ ' + escA(blCoverText(s)) +'</div></div>' ;
 }).join('');
 var pays = blPayDraft.slice().sort(function(a, b){ return String(b.date ||'' ).localeCompare(String(a.date ||'' )); });
 var listHtml = pays.length ? pays.map(function(p){
@@ -5709,6 +5756,7 @@ const headerH = blockH + 20 + titleLines.length * LH + LH + LH + 10;
 const d = bankLoanPdfDetails(data.bankLoans);
 const LW = Math.round(CW * 0.40), VW = CW - LW;
 const rowH = (label, val) => {
+if(label === '__HEAD__'){ mctx.font = FB14; const hl = pdfWrapText(mctx, String(val), CW - 2 * CPADX).length; return 2 * CPAD + hl * CLH; }
 mctx.font = F;
 const ll = pdfWrapText(mctx, String(label), LW - 2 * CPADX).length;
 mctx.font = FB;
@@ -5734,12 +5782,13 @@ const rows = [
 ['Status', it.status]
 ];
 if(it.note) rows.splice(1, 0, ['Note', it.note]);
-(it.users || []).forEach(s => {
-rows.push(['👤 ' + s.name +' — মাসে দেবে' , fmt(s.monthlyShare)]);
-rows.push(['👤 ' + s.name +' — মোট দেওয়ার কথা' , fmt(s.totalDue)]);
-rows.push(['👤 ' + s.name +' — ' + (String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid)]);
-rows.push(['👤 ' + s.name +' — বাকি' , fmt(s.remaining)]);
-rows.push(['👤 ' + s.name +' — কভার' , blCoverText(s)]);
+(it.users || []).forEach(function(s, ui){
+rows.push(['__HEAD__', '👤 ' + s.name + (ui === 0 ? ' — আপনার হিসাব' : ' — হিসাব'), ui === 0 ? '#E8F5E9' : '#E3F2FD']);
+rows.push(['মাসে দেবে' , fmt(s.monthlyShare)]);
+rows.push(['মোট দেওয়ার কথা' , fmt(s.totalDue)]);
+rows.push([(String(s.name).trim()==='আমি' ? 'দিয়েছি' : 'দিয়েছে') , fmt(s.paid), '#2E7D32']);
+rows.push(['বাকি' , s.remaining > 0 ? fmt(s.remaining) : 'মিলে গেছে ✓', s.remaining > 0 ? '#C0392B' : '#2E7D32']);
+rows.push(['কভার' , blCoverText(s)]);
 });
 (it.payments || []).forEach(p => {
 rows.push(['💸 পেমেন্ট — ' + fmtDMY(p.date) +' — ' + (p.payerName ||'' ), fmt(p.amount) +' • ' + p.channel + (p.note ? ' • 📝 ' + p.note : '')]);
@@ -5854,13 +5903,14 @@ y += 16;
 }
 b.rows.forEach(r => {
 const hh = rowH(r[0], r[1]);
+if(r[0] === '__HEAD__'){ ctx.fillStyle = r[2] || '#E8F5E9' ; ctx.fillRect(M, y, CW, hh); ctx.font = FB14; ctx.fillStyle ='#000' ; ctx.textAlign ='left' ; pdfWrapText(ctx, String(r[1]), CW - 2 * CPADX).forEach((ln, li) => { ctx.fillText(ln, M + CPADX, y + CPAD + li * CLH); }); ctx.fillStyle ='#ccc' ; ctx.fillRect(M, y, CW, 1); y += hh; return; }
 if(r[0] === t('dueLbl')){ ctx.fillStyle ='#FFF8E1' ; ctx.fillRect(M, y, CW, hh); }
 ctx.fillStyle ='#ccc' ;
 ctx.fillRect(M, y, CW, 1);
 ctx.fillRect(M + LW, y, 1, hh);
 ctx.font = F; ctx.fillStyle ='#000' ; ctx.textAlign ='left' ;
 pdfWrapText(ctx, String(r[0]), LW - 2 * CPADX).forEach((ln, li) => { ctx.fillText(ln, M + CPADX, y + CPAD + li * CLH); });
-ctx.font = FB; ctx.textAlign ='left' ;
+ctx.font = FB; ctx.textAlign ='left' ; ctx.fillStyle = r[2] || '#000' ;
 pdfWrapText(ctx, String(r[1]), VW - 2 * CPADX).forEach((ln, li) => { ctx.fillText(ln, M + LW + CPADX, y + CPAD + li * CLH); });
 y += hh;
 });
