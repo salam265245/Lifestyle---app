@@ -592,7 +592,8 @@ function mergeById(localArr, cloudArr){
 const map = new Map();
 (cloudArr || []).forEach(it => { if(it && it.id) map.set(it.id, it); });
 (localArr || []).forEach(it => {
-if(!it || !it.id) return;
+if(!it) return;
+if(!it.id){ map.set('__noid_' + (map.size + 1) + '_' + Math.random().toString(36).slice(2, 8), it); return; }
 const prev = map.get(it.id);
 if(!prev){ map.set(it.id, it); return; }
 const a = Date.parse(prev.updatedAt || prev.createdAt ||'' ) || 0, b = Date.parse(it.updatedAt || it.createdAt ||'' ) || 0;
@@ -642,10 +643,10 @@ Object.keys(lp || {}).forEach(k => { if(lp[k] !=='' && lp[k] != null) out[k] = l
 return out;
 }
 function mergeCloudState(local, cloud){
-if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {}, profilePhoto: local.profilePhoto || null, signatureImg: local.signatureImg || null };
+if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {}, profilePhoto: local.profilePhoto || null, signatureImg: local.signatureImg || null, extra: local.extra || {} };
 const del = new Set([...(local.deleted || []).map(d => d.id), ...(cloud.deleted || []).map(d => d.id)]);
 getRestoreIds().forEach(id => del.delete(id));
-const dropDeleted = arr => (arr || []).filter(it => it && it.id && !del.has(it.id));
+const dropDeleted = arr => (arr || []).filter(it => it && (!it.id || !del.has(it.id)));
 const merged = {
 transactions: dropDeleted(mergeById(local.transactions || [], cloud.transactions || [])),
 peopleGiven: dropDeleted(mergePeople(local.peopleGiven || [], cloud.peopleGiven || [])),
@@ -657,7 +658,7 @@ budgets: Object.assign({}, cloud.budgets || {}, local.budgets || {}),
 dailyTasks: dropDeleted(mergeById(local.dailyTasks || [], cloud.dailyTasks || [])),
 travelList: dropDeleted(mergeById(local.travelList || [], cloud.travelList || [])),
 reminders: dropDeleted(mergeById(local.reminders || [], cloud.reminders || [])),
-deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() })), profilePhoto: local.profilePhoto || cloud.profilePhoto || null, signatureImg: local.signatureImg || cloud.signatureImg || null
+deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() })), profilePhoto: local.profilePhoto || cloud.profilePhoto || null, signatureImg: local.signatureImg || cloud.signatureImg || null, extra: mergeExtraSync(local.extra || {}, cloud.extra || {})
 };
 [merged.peopleGiven, merged.peopleTaken].forEach(list => list.forEach(pr => {
 pr.loans = (pr.loans || []).filter(e => e && (!e.id || !del.has(e.id)));
@@ -679,6 +680,7 @@ bazar = m.bazar || [];
 profile = m.profile || {};
 state.deleted = m.deleted || [];
 state.budgets = m.budgets || {};
+try{ commitExtraSync(m.extra || {}); }catch(e){}
 ensureIds(false);
 persist();
 try{ if(m.profilePhoto) saveLS('lifestyle_profile_photo', m.profilePhoto); }catch(e){}
@@ -729,7 +731,7 @@ cloudBusy = true;
 try{
 if(!quiet) showToast(t('cloudSyncing'));
 const ref = await cloudConnect();
-if(mode ==='upload'){ await ref.set(Object.assign({}, cloudDocData(), { updatedAt: new Date().toISOString() })); localStorage.setItem('lifestyle_cloud_lastSync', new Date().toISOString()); try{localStorage.removeItem('lifestyle_pending_sync');}catch(e){} try{updateOfflineUI();}catch(e){} if(!quiet) showToast(t('cloudUploadDone')); cloudBusy = false; return; }
+if(mode ==='upload'){ const _usnap = await ref.get(); const _ucd = (_usnap && _usnap.exists) ? _usnap.data() : null; const _umerged = mergeCloudState(cloudDocData(), _ucd); try{ commitExtraSync(_umerged.extra || {}); }catch(e){} await ref.set(Object.assign({}, _umerged, { updatedAt: new Date().toISOString() })); localStorage.setItem('lifestyle_cloud_lastSync', new Date().toISOString()); try{localStorage.removeItem('lifestyle_pending_sync');}catch(e){} try{updateOfflineUI();}catch(e){} if(!quiet) showToast(t('cloudUploadDone')); cloudBusy = false; return; }
 const snap = await ref.get();
 const cloudData = (snap && snap.exists) ? snap.data() : null;
 const hadRestore = (typeof getRestoreIds ==='function' ? getRestoreIds().length : 0) > 0;
@@ -751,7 +753,14 @@ cloudBusy = false;
 function readRoutineLS(key){ try{ return JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){ return []; } }
 function routineLocal(){ return { dailyTasks: readRoutineLS('lifestyle_daily_tasks'), travelList: readRoutineLS('lifestyle_travel_list') }; }
 function queueRoutineCloudUpload(){ if(!applyingCloud) queueCloudUpload(); }
-function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} var sigImg=null; try{ var _sv=JSON.parse(localStorage.getItem(sigKey())||'null'); sigImg=_sv&&_sv.img||null; }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem, profilePhoto: loadLS('lifestyle_profile_photo', null), signatureImg: sigImg }; }
+
+var EXTRA_SYNC_KEYS = ['lifestyle_emi_calc','lifestyle_agecalc_dob','lifestyle_quotes_bookmarks','lifestyle_quotes_last_read','lifestyle_lang'];
+function readExtraSync(){ var out = {}; try{ EXTRA_SYNC_KEYS.forEach(function(k){ var raw = localStorage.getItem(k); if(raw !== null){ try{ out[k] = JSON.parse(raw); }catch(e){ out[k] = raw; } } }); for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf('lifestyle_draft_') === 0){ try{ out[k] = JSON.parse(localStorage.getItem(k)); }catch(e){ out[k] = localStorage.getItem(k); } } } }catch(e){} return out; }
+function getLastSynced(){ try{ var v = JSON.parse(localStorage.getItem('lifestyle_sync_last') || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; } }
+function sameJson(a, b){ try{ return JSON.stringify(a) === JSON.stringify(b); }catch(e){ return a === b; } }
+function mergeExtraSync(localExtra, cloudExtra){ var last = getLastSynced(); var merged = {}; var keys = {}; Object.keys(localExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(cloudExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(keys).forEach(function(k){ var hasLocal = !!(localExtra && (k in localExtra)); var hasCloud = !!(cloudExtra && (k in cloudExtra)); var inLast = k in last; if(hasLocal && (!inLast || !sameJson(localExtra[k], last[k]))) merged[k] = localExtra[k]; else if(!hasLocal && inLast){} else if(!hasCloud && inLast){} else if(hasCloud) merged[k] = cloudExtra[k]; else if(hasLocal) merged[k] = localExtra[k]; }); return merged; }
+function commitExtraSync(mergedExtra){ try{ var last = getLastSynced(); var cur = readExtraSync(); var keys = {}; Object.keys(mergedExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(last).forEach(function(k){ keys[k] = 1; }); Object.keys(cur).forEach(function(k){ keys[k] = 1; }); Object.keys(keys).forEach(function(k){ if(mergedExtra && (k in mergedExtra)){ last[k] = mergedExtra[k]; if(!sameJson(cur[k], mergedExtra[k])){ try{ localStorage.setItem(k, JSON.stringify(mergedExtra[k])); }catch(e){} } } else { delete last[k]; try{ localStorage.removeItem(k); }catch(e){} } }); try{ localStorage.setItem('lifestyle_sync_last', JSON.stringify(last)); }catch(e){} }catch(e){} }
+function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} var sigImg=null; try{ var _sv=JSON.parse(localStorage.getItem(sigKey())||'null'); sigImg=_sv&&_sv.img||null; }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem, profilePhoto: loadLS('lifestyle_profile_photo', null), signatureImg: sigImg, extra: readExtraSync() }; }
 function queueCloudUpload(){
 try{localStorage.setItem('lifestyle_pending_sync','1');}catch(e){} try{updateOfflineUI();}catch(e){} if(!cloudUser) return;
 if(typeof navigator!=='undefined' && !navigator.onLine) return;
@@ -4764,35 +4773,25 @@ function toggleEmiCheck(i){
 emiPaidDraft[i] = !emiPaidDraft[i];
 var e = (state.bankLoans || [])[emiCheckIdx];
 if(e){ var rows = bankEmiSchedule({...e, emiPaid: emiPaidDraft}); var r = rows[i]; if(r) blSyncPaidUserPay(blPayDraft, r.date, emiPaidDraft[i], blUsers(e)); }
-renderEmiChecklist();
+commitEmiChecklist(); renderEmiChecklist();
 }
 function toggleEmiCheckPerson(mi, ui){
 var e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return;
 var rows = bankEmiSchedule(e); var r = rows[mi]; if(!r) return;
 var users = blUsers(e); var u = users[ui]; if(!u) return;
 blToggleSheetPay(blPayDraft, r.date, ui, u.monthlyShare);
-renderEmiChecklist();
+commitEmiChecklist(); renderEmiChecklist();
 }
 function editEmiCheckPersonNote(mi, ui){
 var e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return;
 var rows = bankEmiSchedule(e); var r = rows[mi]; if(!r) return;
 var pp = blSheetPay(blPayDraft, r.date, ui); if(!pp) return;
 var v = prompt('Note লিখুন (ঐচ্ছিক)', pp.note || ''); if(v === null) return;
-pp.note = v; renderEmiChecklist();
+pp.note = v; commitEmiChecklist(); renderEmiChecklist();
 }
 
-function saveEmiChecklist(){
-const e = (state.bankLoans || [])[emiCheckIdx]; if(!e){ closeEmiChecklist(); return; }
-const _m = blMonths(e);
-e.months = _m; e.termMonths = _m;
-if(e.rate == null && e.interestRate != null) e.rate = e.interestRate;
-if(e.interestRate == null && e.rate != null) e.interestRate = e.rate;
-e.emiPaid = normalizeEmiPaid(emiPaidDraft, _m);
-e.payments = blPayDraft.map(p => ({ id: p.id, date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet }));
-e.paidEmis = e.emiPaid.slice();
-e.updatedAt = new Date().toISOString();
-persist(); render(); flashSaved(document.getElementById('emiSaveBtn'), () => { closeEmiChecklist(); showToast(t('saved')); showSaveTick(); });
-}
+function commitEmiChecklist(){ const e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return; const _m = blMonths(e); e.months = _m; e.termMonths = _m; if(e.rate == null && e.interestRate != null) e.rate = e.interestRate; if(e.interestRate == null && e.rate != null) e.interestRate = e.rate; e.emiPaid = normalizeEmiPaid(emiPaidDraft, _m); e.payments = blPayDraft.map(p => ({ id: p.id, date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet })); e.paidEmis = e.emiPaid.slice(); e.updatedAt = new Date().toISOString(); persist(); }
+function saveEmiChecklist(){ const e = (state.bankLoans || [])[emiCheckIdx]; if(!e){ closeEmiChecklist(); return; } commitEmiChecklist(); render(); flashSaved(document.getElementById('emiSaveBtn'), () => { closeEmiChecklist(); showToast(t('saved')); showSaveTick(); }); }
 function renderEmiPayments(){
 var wrap = document.getElementById('emiPayWrap'); if(!wrap) return;
 var e = (state.bankLoans || [])[emiCheckIdx]; if(!e){ wrap.innerHTML ='' ; return; }
@@ -4838,11 +4837,11 @@ var amt = parseFloat(document.getElementById('emiPayAmount').value) || 0;
 if(amt <= 0){ showToast('টাকার পরিমাণ দিন'); return; }
 blPayDraft.push({ id: uid(), date: document.getElementById('emiPayDate').value || today(), payer: parseInt(document.getElementById('emiPayPayer').value) || 0, channel: document.getElementById('emiPayChannel').value ||'Cash' , amount: amt });
 var am = document.getElementById('emiPayAmount'); if(am) am.value ='' ;
-renderEmiPayments();
+commitEmiChecklist(); renderEmiChecklist();
 }
 function deleteEmiPayment(id){
 blPayDraft = blPayDraft.filter(function(p){ return p.id !== id; });
-renderEmiPayments();
+commitEmiChecklist(); renderEmiChecklist();
 }
 function closeEmiChecklist(){
 document.getElementById('emiSheet').classList.add('hidden');
