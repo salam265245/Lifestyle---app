@@ -4313,14 +4313,27 @@ return P * r * f / (f - 1);
 function blMonths(e){ return Math.floor(+(((e && e.months) || (e && e.termMonths)) || 0)); }
 function blRate(e){ return +(((e && e.rate) || (e && e.interestRate)) || 0); }
 function blPaidArr(e){ return Array.isArray(e && e.emiPaid) ? e.emiPaid : (Array.isArray(e && e.paidEmis) ? e.paidEmis : []); }
-var BL_CHANNELS = ['Cash','Bank Transfer' ,'bKash' ,'Nagad' ,'Rocket' ,'অন্যান্য' ];
+var BL_CHANNELS = ['Cash','Bank Transfer' ,'bKash' ,'Nagad' ,'Rocket' ,'অন্যান্য' ,'EMI Sheet' ];
 function blUsers(e){
 if(!e || !Array.isArray(e.users)) return [];
 return e.users.filter(function(u){ return u && String(u.name ||'' ).trim() !=='' ; }).map(function(u){ return { name: String(u.name).trim(), monthlyShare: +u.monthlyShare || 0 }; });
 }
 function blPayments(e){
 if(!e || !Array.isArray(e.payments)) return [];
-return e.payments.filter(function(p){ return p && +p.amount > 0; }).map(function(p){ return { id: p.id ||'' , date: normDate(p.date ||'' ) || today(), payer: +p.payer || 0, channel: p.channel ||'Cash' , amount: +p.amount || 0, note: p.note ||'' }; });
+return e.payments.filter(function(p){ return p && +p.amount > 0; }).map(function(p){ return { id: p.id ||'' , date: normDate(p.date ||'' ) || today(), payer: +p.payer || 0, channel: p.channel ||'Cash' , amount: +p.amount || 0, note: p.note ||'' , sheet: !!p.sheet }; });
+}
+
+function blSheetPay(pays, emiDate, payerIdx){
+var d = normDate(emiDate || '');
+for(var i=0;i<(pays||[]).length;i++){ var p=pays[i]; if(p && p.sheet && +p.payer===payerIdx && normDate(p.date||'')===d) return p; }
+return null;
+}
+function blToggleSheetPay(pays, emiDate, payerIdx, share){
+var ex = blSheetPay(pays, emiDate, payerIdx);
+if(ex){ for(var i=pays.length-1;i>=0;i--){ if(pays[i]===ex) pays.splice(i,1); } return false; }
+for(var j=0;j<(pays||[]).length;j++){ var p=pays[j]; if(p && !p.sheet && +p.payer===payerIdx && normDate(p.date||'')===normDate(emiDate||'')){ p.sheet=true; return true; } }
+pays.push({ id: (typeof uid==='function'?uid():('s'+Date.now()+Math.random())), date: normDate(emiDate||''), payer: payerIdx, channel: 'EMI Sheet', amount: +share||0, note: '', sheet: true });
+return true;
 }
 function blPersonStats(e){
 var users = blUsers(e), months = blMonths(e), pays = blPayments(e);
@@ -4489,19 +4502,30 @@ const tot = d.totals;
 out +='\nSummary\nTotal Loans: ' + tot.count +'\nTotal Loan Amount: ' + fmt(tot.amount) +'\nTotal Installments Paid: ' + tot.paidCount +'\nTotal Installments Remaining: ' + tot.remainingCount +'\nTotal Paid Amount: ' + fmt(tot.paidAmount) +'\nTotal Remaining Amount: ' + fmt(tot.remainingAmount) +'\nTotal Payable: ' + fmt(tot.totalPayable) +'\nTotal Interest: ' + fmt(tot.totalInterest);
 return out;
 }
-function emiTableHtml(entry, toggleFn){
+function emiTableHtml(entry, toggleFn, opts){
 const rows = bankEmiSchedule(entry);
 if(!rows.length) return { html:'<div class="text-[12px] text-[#8B7355] text-center py-3">—</div>' , paid: 0, total: 0 };
-const html ='<table class="w-full text-[13px]">' +
-'<thead><tr class="text-left text-[#8B5E3C]"><th class="px-2 py-2 font-bold">SL No</th><th class="px-2 py-2 font-bold">Date</th><th class="px-2 py-2 font-bold text-right">EMI</th><th class="px-2 py-2 font-bold text-center">Paid</th></tr></thead>' +
-'<tbody>' + rows.map(r =>
-'<tr class="' + (r.paid ?'bg-[#EAF7EE]' :'bg-[#FFF0F0]' ) +' border-t border-[#F3E8D3]">' +
+var users = (opts && opts.users) || [];
+var pays = (opts && opts.payments) || [];
+var personFn = (opts && opts.personFn) || '';
+var noteFn = (opts && opts.noteFn) || '';
+var head = '<thead><tr class="text-left text-[#8B5E3C]"><th class="px-2 py-2 font-bold">SL No</th><th class="px-2 py-2 font-bold">Date</th><th class="px-2 py-2 font-bold text-right">EMI</th><th class="px-2 py-2 font-bold text-center">Paid</th>';
+users.forEach(function(u){ head += '<th class="px-2 py-2 font-bold text-center">' + escA(u.name) + ' ✓</th>'; });
+head += '</tr></thead>';
+var body = rows.map(function(r){
+var tr = '<tr class="' + (r.paid ?'bg-[#EAF7EE]' :'bg-[#FFF0F0]' ) +' border-t border-[#F3E8D3]">' +
 '<td class="px-2 py-2">' + r.sl +'</td>' +
 '<td class="px-2 py-2">' + fmtDMY(r.date) +'</td>' +
 '<td class="px-2 py-2 text-right font-bold">' + fmt(r.emi) +'</td>' +
-'<td class="px-2 py-2 text-center"><input type="checkbox" ' + (r.paid ?'checked' :'' ) +' onchange="' + toggleFn +'(' + (r.sl - 1) +')" class="w-5 h-5 accent-[#C0392B]"></td>' +
-'</tr>').join('') +'</tbody></table>' ;
-return { html: html, paid: rows.filter(r => r.paid).length, total: rows.length };
+'<td class="px-2 py-2 text-center"><input type="checkbox" ' + (r.paid ?'checked' :'' ) +' onchange="' + toggleFn +'(' + (r.sl - 1) +')" class="w-5 h-5 accent-[#C0392B]"></td>';
+users.forEach(function(u, ui){
+var sp = blSheetPay(pays, r.date, ui);
+tr += '<td class="px-2 py-2 text-center"><input type="checkbox" ' + (sp ?'checked' :'' ) +' onchange="' + personFn +'(' + (r.sl - 1) +',' + ui +')" class="w-5 h-5 accent-[#4CAF50]">' + (sp ? ' <button type="button" onclick="' + noteFn +'(' + (r.sl - 1) +',' + ui +')" class="text-[13px]">📝</button>' : '') + '</td>';
+});
+return tr + '</tr>';
+}).join('');
+var hint = users.length ? '<div class="text-[11px] text-[#8B7355] px-1 pb-1">টিক দিলে ওই মাসের ভাগের টাকা Payment-এ যোগ হবে • 📝 দিয়ে Note লিখুন</div>' : '';
+return { html: hint + '<div class="overflow-x-auto"><table class="w-full text-[13px]">' + head + '<tbody>' + body + '</tbody></table></div>', paid: rows.filter(function(rr){ return rr.paid; }).length, total: rows.length };
 }
 let emiPaidDraft = [];
 const BANKS = [{en:'BRAC BANK', bn:'ব্র্যাক ব্যাংক'}, {en:'CITY BANK', bn:'সিটি ব্যাংক'}, {en:'SONALI BANK', bn:'সোনালী ব্যাংক'}, {en:'ISLAMI BANK', bn:'ইসলামী ব্যাংক'}];
@@ -4535,7 +4559,28 @@ function setBankUsersCount(n){
 var cur = blFormUsers.slice();
 while(cur.length < n) cur.push({ name:'' , monthlyShare: 0 });
 blFormUsers = cur.slice(0, n);
+blSyncSingleShare();
 renderBankUsersForm();
+}
+
+function blFormEmi(){
+return Math.round(calcEmi(parseFloat(document.getElementById('leBankAmount').value) || 0, parseFloat(document.getElementById('leRate').value) || 0, parseFloat(document.getElementById('leMonths').value) || 0));
+}
+function blAutoSplitShare(idx, val){
+blFormUsers[idx].monthlyShare = val || 0;
+if(blFormUsers.length === 2){
+var other = 1 - idx;
+blFormUsers[other].monthlyShare = Math.max(0, blFormEmi() - (val || 0));
+var otherEl = document.getElementById('leShare' + other);
+if(otherEl) otherEl.value = blFormUsers[other].monthlyShare || '';
+}
+updateBankUsersHint();
+}
+function blSyncSingleShare(){
+if(blFormUsers.length !== 1) return;
+var emi = blFormEmi(); if(emi <= 0) return;
+blFormUsers[0].monthlyShare = emi;
+var el = document.getElementById('leShare0'); if(el) el.value = emi;
 }
 function renderBankUsersForm(){
 var wrap = document.getElementById('leUsersWrap'); if(!wrap) return;
@@ -4546,7 +4591,7 @@ if(b2){ b2.style.background = !one ?'#2D2A26' :'#fff' ; b2.style.color = !one ?'
 wrap.innerHTML = blFormUsers.map(function(u, i){
 return'<div class="flex gap-2 mb-2">' +
 '<input type="text" placeholder="নাম — ব্যক্তি ' + (i + 1) +'" value="' + escA(u.name ||'' ) +'" oninput="blFormUsers[' + i +'].name=this.value;renderBankPaymentsForm()" class="flex-1 bg-white border border-[#F3E8D3] rounded-[12px] px-3 py-2.5 text-[14px]">' +
-'<input type="number" inputmode="decimal" placeholder="মাসে দেবে" value="' + (u.monthlyShare ||'' ) +'" oninput="blFormUsers[' + i +'].monthlyShare=parseFloat(this.value)||0;updateBankUsersHint()" class="w-[130px] bg-white border border-[#F3E8D3] rounded-[12px] px-3 py-2.5 text-[14px]">' +
+'<input type="number" inputmode="decimal" placeholder="মাসে দেবে" value="' + (u.monthlyShare ||'' ) +'" id="leShare' + i + '" oninput="blAutoSplitShare(' + i + ', parseFloat(this.value)||0)" class="w-[130px] bg-white border border-[#F3E8D3] rounded-[12px] px-3 py-2.5 text-[14px]">' +
 '</div>';
 }).join('');
 updateBankUsersHint();
@@ -4625,7 +4670,8 @@ const emiAutoEl = document.getElementById('leEmiAmountAuto');
 if(emiAutoEl) emiAutoEl.value = fmt(Math.round(calcEmi(d.amount, d.rate, d.months)));
 const endEl = document.getElementById('leEmiEnd');
 if(endEl) endEl.value = d.months > 0 ? addMonths(d.emiStart, Math.max(0, d.months - 1)) :'' ;
-const r = emiTableHtml(d,'toggleEmiPaid' );
+blSyncSingleShare();
+const r = emiTableHtml(d,'toggleEmiPaid', { users: collectBankUsers(), payments: blFormPayments, personFn: 'toggleEmiPersonPaid', noteFn: 'editEmiPersonNote' });
 document.getElementById('leEmiSheet').innerHTML = r.html;
 document.getElementById('leEmiPaidCount').textContent = r.paid +'/' + r.total +' Paid' ;
 updateBankSaveBtn();
@@ -4635,13 +4681,26 @@ function toggleEmiPaid(i){
 emiPaidDraft[i] = !emiPaidDraft[i];
 renderBankEmiSheet();
 }
+function toggleEmiPersonPaid(mi, ui){
+var d = bankFormDraft(); var rows = bankEmiSchedule(d); var r = rows[mi]; if(!r) return;
+var users = collectBankUsers(); var u = users[ui]; if(!u) return;
+blToggleSheetPay(blFormPayments, r.date, ui, u.monthlyShare);
+renderBankEmiSheet(); renderBankPaymentsForm();
+}
+function editEmiPersonNote(mi, ui){
+var d = bankFormDraft(); var rows = bankEmiSchedule(d); var r = rows[mi]; if(!r) return;
+var pp = blSheetPay(blFormPayments, r.date, ui); if(!pp) return;
+var v = prompt('Note লিখুন (ঐচ্ছিক)', pp.note || ''); if(v === null) return;
+pp.note = v; renderBankEmiSheet(); renderBankPaymentsForm();
+}
+
 let emiCheckIdx = -1;
 let blPayDraft = [];
 function openEmiChecklist(ei){
 const e = (state.bankLoans || [])[ei]; if(!e) return;
 emiCheckIdx = ei;
 emiPaidDraft = blPaidArr(e).slice();
-blPayDraft = blPayments(e).map(p => ({ id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'' }));
+blPayDraft = blPayments(e).map(p => ({ id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet }));
 document.getElementById('emiTitle').textContent = (e.bank || e.name || t('fBank')) +' — EMI Checklist' ;
 renderEmiChecklist();
 document.getElementById('emiSheet').classList.remove('hidden');
@@ -4650,7 +4709,7 @@ document.getElementById('emiOverlay').classList.remove('hidden');
 function renderEmiChecklist(){
 const e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return;
 const emi = Math.round(calcEmi(e.amount, blRate(e), blMonths(e)));
-const r = emiTableHtml({...e, emiPaid: emiPaidDraft},'toggleEmiCheck' );
+const r = emiTableHtml({...e, emiPaid: emiPaidDraft},'toggleEmiCheck', { users: blUsers(e), payments: blPayDraft, personFn: 'toggleEmiCheckPerson', noteFn: 'editEmiCheckPersonNote' });
 document.getElementById('emiSummary').innerHTML ='<div class="text-[13px] text-[#8B7355]">' + fmt(e.amount) +' • ' + blMonths(e) +'mo • ' + blRate(e) +'%</div>' +
 '<div class="text-[14px] font-bold mt-1">' + fmt(emi) +'/mo • ' + r.paid +'/' + r.total +' Paid</div>' ;
 document.getElementById('emiPaidCount').textContent = r.paid +'/' + r.total +' Paid' ;
@@ -4661,6 +4720,21 @@ function toggleEmiCheck(i){
 emiPaidDraft[i] = !emiPaidDraft[i];
 renderEmiChecklist();
 }
+function toggleEmiCheckPerson(mi, ui){
+var e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return;
+var rows = bankEmiSchedule(e); var r = rows[mi]; if(!r) return;
+var users = blUsers(e); var u = users[ui]; if(!u) return;
+blToggleSheetPay(blPayDraft, r.date, ui, u.monthlyShare);
+renderEmiChecklist();
+}
+function editEmiCheckPersonNote(mi, ui){
+var e = (state.bankLoans || [])[emiCheckIdx]; if(!e) return;
+var rows = bankEmiSchedule(e); var r = rows[mi]; if(!r) return;
+var pp = blSheetPay(blPayDraft, r.date, ui); if(!pp) return;
+var v = prompt('Note লিখুন (ঐচ্ছিক)', pp.note || ''); if(v === null) return;
+pp.note = v; renderEmiChecklist();
+}
+
 function saveEmiChecklist(){
 const e = (state.bankLoans || [])[emiCheckIdx]; if(!e){ closeEmiChecklist(); return; }
 const _m = blMonths(e);
@@ -4668,7 +4742,7 @@ e.months = _m; e.termMonths = _m;
 if(e.rate == null && e.interestRate != null) e.rate = e.interestRate;
 if(e.interestRate == null && e.rate != null) e.interestRate = e.rate;
 e.emiPaid = normalizeEmiPaid(emiPaidDraft, _m);
-e.payments = blPayDraft.map(p => ({ id: p.id, date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'' }));
+e.payments = blPayDraft.map(p => ({ id: p.id, date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet }));
 e.paidEmis = e.emiPaid.slice();
 e.updatedAt = new Date().toISOString();
 persist(); render(); flashSaved(document.getElementById('emiSaveBtn'), () => { closeEmiChecklist(); showToast(t('saved')); showSaveTick(); });
@@ -4830,7 +4904,7 @@ entry.emiStart = document.getElementById('leEmiStart').value || entry.date;
 entry.emiEnd = addMonths(entry.emiStart, Math.max(0, entry.months - 1));
 entry.emiPaid = normalizeEmiPaid(emiPaidDraft, entry.months);
 entry.termMonths = entry.months; entry.interestRate = entry.rate; entry.paidEmis = entry.emiPaid.slice();
-entry.users = collectBankUsers(); entry.payments = blFormPayments.map(function(p){ return { id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'' }; });
+entry.users = collectBankUsers(); entry.payments = blFormPayments.map(function(p){ return { id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet }; });
 entry.bankName = entry.bank; entry.loanDate = entry.date; entry.disbursementDate = entry.date; entry.emiStartDate = entry.emiStart; entry.emiEndDate = entry.emiEnd;
 state.bankLoans = [...(state.bankLoans || []), entry];
 currentView ='loans' ; loansKind ='bank' ;
@@ -4871,7 +4945,7 @@ r.entry.emiStart = document.getElementById('leEmiStart').value || r.entry.date;
 r.entry.emiEnd = addMonths(r.entry.emiStart, Math.max(0, r.entry.months - 1));
 r.entry.emiPaid = normalizeEmiPaid(emiPaidDraft, r.entry.months);
 r.entry.termMonths = r.entry.months; r.entry.interestRate = r.entry.rate; r.entry.paidEmis = r.entry.emiPaid.slice();
-r.entry.users = collectBankUsers(); r.entry.payments = blFormPayments.map(function(p){ return { id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'' }; });
+r.entry.users = collectBankUsers(); r.entry.payments = blFormPayments.map(function(p){ return { id: p.id || uid(), date: p.date, payer: p.payer, channel: p.channel, amount: p.amount, note: p.note ||'', sheet: !!p.sheet }; });
 r.entry.bankName = r.entry.bank; r.entry.loanDate = r.entry.date; r.entry.disbursementDate = r.entry.date; r.entry.emiStartDate = r.entry.emiStart; r.entry.emiEndDate = r.entry.emiEnd;
 } else {
 r.entry.amount = parseFloat(document.getElementById('leAmount').value) || 0;
@@ -6436,12 +6510,14 @@ const ti = state.bankLoans.indexOf(e);
 const emi = Math.round(calcEmi(e.amount, blRate(e), blMonths(e)));
 const paid = blPaidArr(e).filter(Boolean).length;
 const sub = [fmtDMY(e.date || e.loanDate || e.disbursementDate), (blMonths(e) ? blMonths(e) +' ' + t('monthsLbl') :'' ), (blRate(e) ? blRate(e) +'%' :'' ), e.note].filter(Boolean).join(' • ');
-return'<div class="flex gap-2 py-2.5 border-b border-[#F3E8D3]"><div class="flex-1" style="min-width:0"><div class="font-bold text-[14px] cursor-pointer" onclick="openEmiChecklist(' + ti +')">🏦 ' + escA(e.bank || e.name ||'' ) +'</div><div class="text-[12px] text-[#8B7355]">' + escA(sub) +'</div>' +
+return'<div class="py-2.5 border-b border-[#F3E8D3]">' +
+'<div class="flex gap-2"><div class="flex-1" style="min-width:0"><div class="font-bold text-[14px] cursor-pointer" onclick="openEmiChecklist(' + ti +')">🏦 ' + escA(e.bank || e.name ||'') +'</div><div class="text-[12px] text-[#8B7355]">' + escA(sub) +'</div>' +
 '<div class="text-[12px] text-[#8B7355]">' + fmt(emi) +'/mo • ' + paid +'/' + blMonths(e) +' Paid</div></div>' +
-'<div class="shrink-0 flex flex-col items-end gap-1"><div class="font-extrabold text-[14px] text-red-600">-' + fmt(e.amount) +'</div>' +
-'<div class="flex gap-1 flex-nowrap"><button onclick="openEmiChecklist(' + ti +')" class="px-3 py-1.5 rounded-full bg-[#FFF7EA] text-[12px] font-bold whitespace-nowrap">✓ ' + t('emiChecklist') +'</button>' +
-'<button onclick="editLoanEntry(\'bank:0:l:' + ti +'\')" class="px-5 py-2.5 rounded-[3px] bg-white border border-[#EDE6D6] text-[#1A1A1A] text-[14px] font-bold whitespace-nowrap">' + t('editBtn') +'</button>' +
-'<button onclick="deleteLoanEntry(\'bank:0:l:' + ti +'\')" class="px-5 py-2.5 rounded-[3px] bg-white border border-[#FADBD8] text-[#C0392B] text-[14px] font-bold whitespace-nowrap">' + t('deleteBtn') +'</button></div></div>' +'<div class="flex gap-2 mt-2"><button onclick="downloadSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-[#EAF7EA] text-[13px] font-bold">📄 Download PDF</button>' +'<button onclick="openSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-white border border-[#F3E8D3] text-[13px] font-bold">👁 View</button>' +'<button onclick="shareSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-[#EAF7EA] text-[13px] font-bold">🔗 Share</button></div>' +'</div>' ;
+'<div class="shrink-0"><div class="font-extrabold text-[14px] text-red-600">-' + fmt(e.amount) +'</div></div></div>' +
+'<div class="flex gap-2 mt-2"><button onclick="openEmiChecklist(' + ti +')" class="flex-1 py-2 rounded-lg bg-[#FFF7EA] text-[12px] font-bold whitespace-nowrap">✓ ' + t('emiChecklist') +'</button>' +
+'<button onclick="editLoanEntry(\'bank:0:l:' + ti +'\')" class="flex-1 py-2 rounded-lg bg-white border border-[#EDE6D6] text-[#1A1A1A] text-[13px] font-bold">' + t('editBtn') +'</button>' +
+'<button onclick="deleteLoanEntry(\'bank:0:l:' + ti +'\')" class="flex-1 py-2 rounded-lg bg-white border border-[#FADBD8] text-[#C0392B] text-[13px] font-bold">' + t('deleteBtn') +'</button></div>' +
+'<div class="flex gap-2 mt-2"><button onclick="downloadSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-[#EAF7EA] text-[13px] font-bold">📄 Download PDF</button>' +'<button onclick="openSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-white border border-[#F3E8D3] text-[13px] font-bold">👁 View</button>' +'<button onclick="shareSingleBankLoanPdf(' + ti +')" class="flex-1 py-2 rounded-full bg-[#EAF7EA] text-[13px] font-bold">🔗 Share</button></div>' +'</div>' ;
 }).join('') :'<div class="text-center text-[13px] text-[#8B7355] py-8">' + t('noData') +'</div>' ;
 document.getElementById('app').innerHTML ='<div class="px-4 pt-4">' + backBtn +'<h2 class="font-extrabold text-[18px] mb-3">' + title +'</h2>' +
 '<div class="flex items-center gap-1 bg-white border border-[#F3E8D3] rounded-full px-3 py-2 mb-3"><span class="text-[13px]">🔍</span><input type="text" value="' + escA(loansSearch) +'" placeholder="' + escA(t('searchPeople')) +'" oninput="loansSetSearch(this.value)" class="flex-1 text-[13px] bg-transparent" style="min-width:0"></div>' +
