@@ -629,7 +629,9 @@ if(!lp || !lp.id){ if(lp) out.push(lp); return; }
 seen.add(lp.id);
 const cp = (cloudPeople || []).find(x => x && x.id === lp.id);
 if(!cp){ out.push(lp); return; }
-out.push(Object.assign({}, cp, lp, {
+var _lt = Date.parse((lp && lp.updatedAt) || '') || 0, _ct = Date.parse((cp && cp.updatedAt) || '') || 0;
+var _base = (_ct > _lt) ? Object.assign({}, lp, cp) : Object.assign({}, cp, lp);
+out.push(Object.assign({}, _base, {
 loans: mergeById(lp.loans || [], cp.loans || []),
 payments: mergeById(lp.payments || [], cp.payments || [])
 }));
@@ -638,12 +640,14 @@ payments: mergeById(lp.payments || [], cp.payments || [])
 return out;
 }
 function mergeProfile(lp, cp){
+const _lt = Date.parse((lp && lp.updatedAt) || '') || 0, _ct = Date.parse((cp && cp.updatedAt) || '') || 0;
+if(_ct > _lt){ const out = Object.assign({}, cp || {}); Object.keys(lp || {}).forEach(k => { if(!(k in out) || out[k] ==='' || out[k] == null) out[k] = lp[k]; }); out.updatedAt = cp.updatedAt; return out; }
 const out = Object.assign({}, cp || {});
 Object.keys(lp || {}).forEach(k => { if(lp[k] !=='' && lp[k] != null) out[k] = lp[k]; });
 return out;
 }
 function mergeCloudState(local, cloud){
-if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {}, profilePhoto: local.profilePhoto || null, signatureImg: local.signatureImg || null, extra: local.extra || {} };
+if(!cloud) return { transactions: local.transactions || [], peopleGiven: local.peopleGiven || [], peopleTaken: local.peopleTaken || [], bankLoans: local.bankLoans || [], bazar: local.bazar || [], profile: local.profile || {}, deleted: local.deleted || [], recycle: local.recycle || [], dailyTasks: local.dailyTasks || [], travelList: local.travelList || [], reminders: local.reminders || [], budgets: local.budgets || {}, profilePhoto: local.profilePhoto || null, signatureImg: local.signatureImg || null, extra: local.extra || {} };
 const del = new Set([...(local.deleted || []).map(d => d.id), ...(cloud.deleted || []).map(d => d.id)]);
 getRestoreIds().forEach(id => del.delete(id));
 const dropDeleted = arr => (arr || []).filter(it => it && (!it.id || !del.has(it.id)));
@@ -658,7 +662,7 @@ budgets: Object.assign({}, cloud.budgets || {}, local.budgets || {}),
 dailyTasks: dropDeleted(mergeById(local.dailyTasks || [], cloud.dailyTasks || [])),
 travelList: dropDeleted(mergeById(local.travelList || [], cloud.travelList || [])),
 reminders: dropDeleted(mergeById(local.reminders || [], cloud.reminders || [])),
-deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() })), profilePhoto: local.profilePhoto || cloud.profilePhoto || null, signatureImg: local.signatureImg || cloud.signatureImg || null, extra: mergeExtraSync(local.extra || {}, cloud.extra || {})
+deleted: Array.from(del).map(id => ({ id: id, at: new Date().toISOString() })), recycle: mergeById(local.recycle || [], cloud.recycle || []), profilePhoto: local.profilePhoto || cloud.profilePhoto || null, signatureImg: local.signatureImg || cloud.signatureImg || null, extra: mergeExtraSync(local.extra || {}, cloud.extra || {})
 };
 [merged.peopleGiven, merged.peopleTaken].forEach(list => list.forEach(pr => {
 pr.loans = (pr.loans || []).filter(e => e && (!e.id || !del.has(e.id)));
@@ -679,6 +683,8 @@ state.bankLoans = m.bankLoans || [];
 bazar = m.bazar || [];
 profile = m.profile || {};
 state.deleted = m.deleted || [];
+state.recycle = m.recycle || [];
+try{ var _ex = m.extra || {}; if(typeof tasbihCount !== 'undefined' && ('tasbihCount' in _ex)){ var _v0 = parseInt(_ex.tasbihCount, 10); if(!isNaN(_v0)) tasbihCount = _v0; } if(typeof tasbihDhikr !== 'undefined' && ('tasbihDhikr' in _ex)){ var _v1 = parseInt(_ex.tasbihDhikr, 10); if(!isNaN(_v1)) tasbihDhikr = _v1; } if(typeof tasbihTarget !== 'undefined' && ('tasbihTarget' in _ex)){ var _v2 = parseInt(_ex.tasbihTarget, 10); if(!isNaN(_v2) && _v2 > 0) tasbihTarget = _v2; } if(typeof bookmarks !== 'undefined' && Array.isArray(_ex.islamicBookmarks)) bookmarks = _ex.islamicBookmarks.slice(); if(typeof userLoc !== 'undefined' && _ex.islamicLoc && typeof _ex.islamicLoc === 'object' && typeof _ex.islamicLoc.lat === 'number') userLoc = _ex.islamicLoc; }catch(e){}
 state.budgets = m.budgets || {};
 try{ commitExtraSync(m.extra || {}); }catch(e){}
 ensureIds(false);
@@ -726,7 +732,7 @@ return firebase.firestore().collection('lifestyle').doc(user.uid);
 async function cloudSync(mode, quiet){
 if(typeof navigator!=='undefined' && !navigator.onLine){ try{localStorage.setItem('lifestyle_pending_sync','1');}catch(e){} try{updateOfflineUI();}catch(e){} return; }
 if(cloudBusy){ if(!quiet) showToast(t('cloudSyncing')); if(!cloudRetryScheduled){ cloudRetryScheduled = true; setTimeout(function(){ cloudRetryScheduled = false; try{ cloudSync(mode, quiet); }catch(e){} }, 2000); } return; }
-if(!cloudUser){ if(!quiet) showToast(t('loginToSync')); navGo('profile'); return; }
+if(!cloudUser){ if(!quiet){ showToast(t('loginToSync')); navGo('profile'); } try{ updateSyncPill(); }catch(e){} return; }
 cloudBusy = true;
 try{
 if(!quiet) showToast(t('cloudSyncing'));
@@ -754,13 +760,13 @@ function readRoutineLS(key){ try{ return JSON.parse(localStorage.getItem(key)||'
 function routineLocal(){ return { dailyTasks: readRoutineLS('lifestyle_daily_tasks'), travelList: readRoutineLS('lifestyle_travel_list') }; }
 function queueRoutineCloudUpload(){ if(!applyingCloud) queueCloudUpload(); }
 
-var EXTRA_SYNC_KEYS = ['lifestyle_emi_calc','lifestyle_agecalc_dob','lifestyle_quotes_bookmarks','lifestyle_quotes_last_read','lifestyle_lang'];
+var EXTRA_SYNC_KEYS = ['lifestyle_emi_calc','lifestyle_agecalc_dob','lifestyle_quotes_bookmarks','lifestyle_quotes_last_read','lifestyle_lang','islamicBookmarks','islamicLoc','tasbihCount','tasbihDhikr','tasbihTarget','market_surveys_list','market_survey_form','market_survey_tab_list','market_survey_tab_form'];
 function readExtraSync(){ var out = {}; try{ EXTRA_SYNC_KEYS.forEach(function(k){ var raw = localStorage.getItem(k); if(raw !== null){ try{ out[k] = JSON.parse(raw); }catch(e){ out[k] = raw; } } }); for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf('lifestyle_draft_') === 0){ try{ out[k] = JSON.parse(localStorage.getItem(k)); }catch(e){ out[k] = localStorage.getItem(k); } } } }catch(e){} return out; }
 function getLastSynced(){ try{ var v = JSON.parse(localStorage.getItem('lifestyle_sync_last') || '{}'); return (v && typeof v === 'object') ? v : {}; }catch(e){ return {}; } }
 function sameJson(a, b){ try{ return JSON.stringify(a) === JSON.stringify(b); }catch(e){ return a === b; } }
 function mergeExtraSync(localExtra, cloudExtra){ var last = getLastSynced(); var merged = {}; var keys = {}; Object.keys(localExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(cloudExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(keys).forEach(function(k){ var hasLocal = !!(localExtra && (k in localExtra)); var hasCloud = !!(cloudExtra && (k in cloudExtra)); var inLast = k in last; if(hasLocal && (!inLast || !sameJson(localExtra[k], last[k]))) merged[k] = localExtra[k]; else if(!hasLocal && inLast){} else if(!hasCloud && inLast){} else if(hasCloud) merged[k] = cloudExtra[k]; else if(hasLocal) merged[k] = localExtra[k]; }); return merged; }
 function commitExtraSync(mergedExtra){ try{ var last = getLastSynced(); var cur = readExtraSync(); var keys = {}; Object.keys(mergedExtra || {}).forEach(function(k){ keys[k] = 1; }); Object.keys(last).forEach(function(k){ keys[k] = 1; }); Object.keys(cur).forEach(function(k){ keys[k] = 1; }); Object.keys(keys).forEach(function(k){ if(mergedExtra && (k in mergedExtra)){ last[k] = mergedExtra[k]; if(!sameJson(cur[k], mergedExtra[k])){ try{ localStorage.setItem(k, JSON.stringify(mergedExtra[k])); }catch(e){} } } else { delete last[k]; try{ localStorage.removeItem(k); }catch(e){} } }); try{ localStorage.setItem('lifestyle_sync_last', JSON.stringify(last)); }catch(e){} }catch(e){} }
-function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} var sigImg=null; try{ var _sv=JSON.parse(localStorage.getItem(sigKey())||'null'); sigImg=_sv&&_sv.img||null; }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem, profilePhoto: loadLS('lifestyle_profile_photo', null), signatureImg: sigImg, extra: readExtraSync() }; }
+function cloudDocData(){ var rt = routineLocal(); var rem=[]; try{ rem=JSON.parse(localStorage.getItem('lifestyle_reminders_v1')||'[]'); }catch(e){} var sigImg=null; try{ var _sv=JSON.parse(localStorage.getItem(sigKey())||'null'); sigImg=_sv&&_sv.img||null; }catch(e){} return { transactions: state.transactions, peopleGiven: state.peopleGiven, peopleTaken: state.peopleTaken, bankLoans: state.bankLoans, bazar: bazar, profile: profile, deleted: state.deleted, recycle: state.recycle, budgets: state.budgets, dailyTasks: rt.dailyTasks, travelList: rt.travelList, reminders: rem, profilePhoto: loadLS('lifestyle_profile_photo', null), signatureImg: sigImg, extra: readExtraSync() }; }
 function queueCloudUpload(){
 try{localStorage.setItem('lifestyle_pending_sync','1');}catch(e){} try{updateOfflineUI();}catch(e){} if(!cloudUser) return;
 if(typeof navigator!=='undefined' && !navigator.onLine) return;
@@ -837,6 +843,8 @@ if(mode ==='signup' ) await auth.createUserWithEmailAndPassword(email, pass);
 else await auth.signInWithEmailAndPassword(email, pass);
 setAuthEmail(email);
 showToast(mode ==='signup' ? t('signupSuccess') : t('loginSuccess'));
+try{ startCloudListener(); }catch(e){}
+try{ cloudSync('sync', true); }catch(e){}
 render();
 }catch(e){ showToast(t('authFailed')); }
 }
@@ -1085,7 +1093,8 @@ h +='<div class="px-4 pt-4 pb-6">' ;
 h +='<div class="flex justify-center items-end gap-2 mb-4"><div class="w-28 h-28 rounded-full bg-[#F3E8D3] overflow-hidden flex items-center justify-center text-[40px]">' + (photo ?'<img src="' + photo +'" class="w-full h-full object-cover">' :'👤' ) +'</div><button onclick="document.getElementById(\'photoPicker\').click()" class="w-9 h-9 rounded-full bg-[#C9A86A] text-white text-[16px] flex items-center justify-center shrink-0">📷</button></div>' ;
 h +='<input type="file" id="photoPicker" accept="image/*" class="hidden" onchange="changeProfilePhoto(this)">' ;
 if(email){
-h +='<div class="bg-[#E6F4EA] rounded-[18px] p-4 text-center mb-4"><div class="text-[#1E7B34] font-bold text-[15px]">✓ ' + escA(email) +'</div><button onclick="authLogout()" class="text-[#C0392B] font-bold underline text-[14px] mt-1">' + t('logout') +'</button></div>' ;
+var _fbIn2 = false; try{ _fbIn2 = !!cloudUser; }catch(e){ _fbIn2 = false; }
+h +='<div class="bg-[#E6F4EA] rounded-[18px] p-4 text-center mb-4"><div class="text-[#1E7B34] font-bold text-[15px]">✓ ' + escA(email) +'</div>' + (_fbIn2 ?'' :'<div class="text-[#C0392B] font-bold text-[13px] mt-2">⚠️ Firebase Login হয়নি — Sync বন্ধ আছে</div><button onclick="setAuthEmail(\'\'); render();" class="text-[#1E7B34] font-bold underline text-[14px] mt-1">আবার Login করুন</button>') + '<button onclick="authLogout()" class="text-[#C0392B] font-bold underline text-[14px] mt-1">' + t('logout') +'</button></div>' ;
 } else {
 h +='<div class="bg-white rounded-[18px] border border-[#F3E8D3] p-4 mb-4">' +
 '<input id="authEmail" type="email" placeholder="' + t('emailPh') +'" class="w-full bg-white border border-[#F3E8D3] rounded-[10px] px-4 py-3 text-[14px] mb-3">' +
@@ -1718,7 +1727,7 @@ var _tc = parseInt(localStorage.getItem('tasbihCount') ||'0' , 10); if(!isNaN(_t
 var _td = parseInt(localStorage.getItem('tasbihDhikr') ||'0' , 10); if(!isNaN(_td) && _td >= 0 && _td < TASBIH_DHIKRS.length) tasbihDhikr = _td;
 var _tt = parseInt(localStorage.getItem('tasbihTarget') ||'33' , 10); if(!isNaN(_tt) && _tt > 0) tasbihTarget = _tt;
 }catch(e){}
-function tasbihSave(){ try{ localStorage.setItem('tasbihCount', String(tasbihCount)); localStorage.setItem('tasbihDhikr', String(tasbihDhikr)); localStorage.setItem('tasbihTarget', String(tasbihTarget)); }catch(e){} }
+function tasbihSave(){ try{ localStorage.setItem('tasbihCount', String(tasbihCount)); localStorage.setItem('tasbihDhikr', String(tasbihDhikr)); localStorage.setItem('tasbihTarget', String(tasbihTarget)); }catch(e){} try{ queueCloudUpload(); }catch(e){} }
 function openTasbih(){ navPush(); currentView ='tasbih' ; setNavActive(''); render(); }
 function tasbihTap(){
 tasbihCount++; tasbihSave();
@@ -2271,7 +2280,7 @@ cards +
 }
 var bookmarks = [];
 try{ var _b = JSON.parse(localStorage.getItem('islamicBookmarks') ||'[]' ); if(Array.isArray(_b)) bookmarks = _b; }catch(e){}
-function bmSave(){ try{ localStorage.setItem('islamicBookmarks', JSON.stringify(bookmarks)); }catch(e){} }
+function bmSave(){ try{ localStorage.setItem('islamicBookmarks', JSON.stringify(bookmarks)); }catch(e){} try{ queueCloudUpload(); }catch(e){} }
 function isBookmarked(key){ return bookmarks.indexOf(key) >= 0; }
 function toggleBookmarkKey(key){
 var i = bookmarks.indexOf(key);
@@ -2428,7 +2437,7 @@ if(typeof navigator ==='undefined' || !navigator.geolocation){ try{ showToast(la
 try{ showToast(lang ==='en' ?'Getting your location...' :'আপনার অবস্থান নেওয়া হচ্ছে...' ); }catch(e){}
 navigator.geolocation.getCurrentPosition(function(pos){
 userLoc = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-try{ localStorage.setItem('islamicLoc', JSON.stringify(userLoc)); }catch(e){}
+try{ localStorage.setItem('islamicLoc', JSON.stringify(userLoc)); }catch(e){} try{ if(typeof queueRoutineCloudUpload==='function') queueRoutineCloudUpload(); }catch(e){}
 render();
 }, function(){
 try{ showToast(lang ==='en' ?'Could not get location. Dhaka times are shown.' :'অবস্থান পাওয়া যায়নি। ঢাকার হিসাব দেখানো হচ্ছে।' ); }catch(e){}
@@ -3539,7 +3548,8 @@ profile = Object.assign({}, profile, {
 name: ((document.getElementById('pName') || {}).value ||'' ).trim(),
 designation: ((document.getElementById('pDes') || {}).value ||'' ).trim(),
 address: ((document.getElementById('pAddr') || {}).value ||'' ).trim(),
-mobile: ((document.getElementById('pMob') || {}).value ||'' ).trim()
+mobile: ((document.getElementById('pMob') || {}).value ||'' ).trim(),
+updatedAt: new Date().toISOString()
 });
 try{ const _newName = (profile && profile.name) ||'' ; if(_oldName && _newName && _oldName !== _newName){ const _oldSig = localStorage.getItem('lifestyle_signature_' + _oldName); if(_oldSig) localStorage.setItem('lifestyle_signature_' + _newName, _oldSig); } }catch(e){}
 persist();
@@ -10249,8 +10259,8 @@ function filteredLoanFor(loan){ var opts = loan.existingLoanType==='NGO' ? NGO_L
 function generateLoans(){ var n=parseInt(form.noOfLoan)||1; if(n<1||n>10){ alert('1 থেকে 10 এর মধ্যে লিখুন'); return; } var cur=getLoansList(); var next=Array.from({length:n}, function(_,i){ return cur[i] ? Object.assign({}, cur[i]) : blankLoan(); }); update('loans', next); if(typeof setToast==='function') setToast(n+' Loan generated'); }
 const [showOthersNGO, setShowOthersNGO] = React.useState(false);
 const [saving, setSaving] = React.useState(false);
-React.useEffect(()=>{ try{ localStorage.setItem('market_surveys_list', JSON.stringify(surveyList)); }catch(e){} }, [surveyList]);
-React.useEffect(()=>{ try{ localStorage.setItem('market_survey_form', JSON.stringify(form)); }catch(e){}
+React.useEffect(()=>{ try{ localStorage.setItem('market_surveys_list', JSON.stringify(surveyList)); }catch(e){} try{ queueCloudUpload(); }catch(e){} }, [surveyList]);
+React.useEffect(()=>{ try{ localStorage.setItem('market_survey_form', JSON.stringify(form)); }catch(e){} try{ queueCloudUpload(); }catch(e){}
 const m = parseFloat(form.monthlySales)||0; if(m){ setForm(f=>({...f, yearlySales: (m*12).toString()})); }
 }, [form.monthlySales]);
 React.useEffect(()=>{
@@ -12638,9 +12648,9 @@ var st4 = React.useState(function(){ try{ var v = JSON.parse(localStorage.getIte
 var st5 = React.useState(function(){ try{ var v = JSON.parse(localStorage.getItem('lifestyle_quotes_last_read') || 'null'); return (v && typeof v ==='object') ? v : null; }catch(e){ return null; } }); var lastRead = st5[0]; var setLastRead = st5[1];
 var st6 = React.useState(false); var bmOnly = st6[0]; var setBmOnly = st6[1];
 var st7 = React.useState(false); var searchOpen = st7[0]; var setSearchOpen = st7[1];
-function saveBm(next){ try{ localStorage.setItem('lifestyle_quotes_bookmarks', JSON.stringify(next)); }catch(e){} setBm(next); }
+function saveBm(next){ try{ localStorage.setItem('lifestyle_quotes_bookmarks', JSON.stringify(next)); }catch(e){} setBm(next); try{ queueCloudUpload(); }catch(e){} }
 function toggleBm(cat, idx, ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); if(ev && ev.preventDefault) ev.preventDefault(); var arr = (bm[cat] || []).slice(); var at = arr.indexOf(idx); if(at >= 0){ arr.splice(at, 1); } else { arr.push(idx); } var next = {}; Object.keys(bm).forEach(function(k){ next[k] = bm[k]; }); next[cat] = arr; saveBm(next); }
-function markLastRead(cat, idx){ var v = { cat: cat, idx: idx }; try{ localStorage.setItem('lifestyle_quotes_last_read', JSON.stringify(v)); }catch(e){} setLastRead(v); }
+function markLastRead(cat, idx){ var v = { cat: cat, idx: idx }; try{ localStorage.setItem('lifestyle_quotes_last_read', JSON.stringify(v)); }catch(e){} setLastRead(v); try{ queueCloudUpload(); }catch(e){} }
 function clearLastRead(ev){ if(ev && ev.stopPropagation) ev.stopPropagation(); if(ev && ev.preventDefault) ev.preventDefault(); try{ localStorage.removeItem('lifestyle_quotes_last_read'); }catch(e){} setLastRead(null); }
 var C = {
 bn: {
@@ -13501,9 +13511,11 @@ else if(typeof initCloud==='function'){ initCloud(); }
 }catch(e){}
 }
 window.addEventListener('online', function(){ try{updateOfflineUI();}catch(e){} try{ var s=el('syncBadge'); if(s) s.classList.add('show'); }catch(e){} setTimeout(tryAutoSync, 300); });
+window.addEventListener('focus', function(){ tryAutoSync(); });
+window.addEventListener('pageshow', function(){ tryAutoSync(); });
 window.addEventListener('offline', function(){ try{updateOfflineUI();}catch(e){} });
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) tryAutoSync(); });
-setInterval(function(){ try{ var p=false; try{p=localStorage.getItem('lifestyle_pending_sync')==='1';}catch(e){} if(p) tryAutoSync(); }catch(e){} }, 60000);
+setInterval(function(){ try{ var p=false; try{p=localStorage.getItem('lifestyle_pending_sync')==='1';}catch(e){} if(p) tryAutoSync(); }catch(e){} }, 20000);
 try{
 if('serviceWorker' in navigator && (location.protocol==='http:' || location.protocol==='https:')){
 var pageUrl = location.href.split('#')[0].split('?')[0];
@@ -13705,7 +13717,9 @@ function fmtSync(ts){ try{ if(!ts) return ''; return new Date(ts).toLocaleString
 function updateSyncPill(){
 var online=navigator.onLine, pending=false, last='';
 try{ pending=localStorage.getItem('lifestyle_pending_sync')==='1'; last=localStorage.getItem('lifestyle_cloud_lastSync')||''; }catch(e){}
-if(!online){ pill.textContent='⚠️ Offline — ফোনে সেভ হচ্ছে, অনলাইন হলে Sync হবে'; pill.style.background='#FFF3CD'; pill.style.borderColor='#FFE082'; }
+var _fbIn = false; try{ _fbIn = !!(typeof cloudUser !== 'undefined' && cloudUser); }catch(e){ _fbIn = false; }
+if(online && !_fbIn){ pill.textContent='🔴 Sync বন্ধ — Profile-এ গিয়ে একই Email + Password দিয়ে Login করুন'; pill.style.background='#FCE8E6'; pill.style.borderColor='#F5A9A2'; }
+else if(!online){ pill.textContent='⚠️ Offline — ফোনে সেভ হচ্ছে, অনলাইন হলে Sync হবে'; pill.style.background='#FFF3CD'; pill.style.borderColor='#FFE082'; }
 else if(pending){ pill.textContent='🔄 Sync হচ্ছে...'; pill.style.background='#E3F2FD'; pill.style.borderColor='#BBDEFB'; }
 else{ pill.textContent='✅ SYNCED' + (last?' • Last Sync: '+fmtSync(last):''); pill.style.background='#E8F5E9'; pill.style.borderColor='#A5D6A7'; }
 }
