@@ -1751,7 +1751,7 @@ return'<button onclick="isl_tasbihSetTarget(' + n +')" class="px-3 py-1.5 rounde
 var pct = Math.min(100, Math.round(tasbihCount / tasbihTarget * 100));
 var left = Math.max(0, tasbihTarget - tasbihCount);
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📿 ' + (L ?'Tasbih Counter' :'তাসবিহ কাউন্টার' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Tap the circle to count. Count is saved on this phone.' :'বড় বৃত্তে ট্যাপ করে গুনুন। গোনা এই ফোনে সেভ হয়ে থাকবে।' ) +'</div>' +
 '<div class="flex flex-wrap gap-1 mb-3">' + chips +'</div>' +
@@ -1822,7 +1822,7 @@ var folders = [
 ];
 var cards = folders.map(function(f, idx){ return folderCard(f.ic, f.t1, f.t2,"openDuasFolder('" + f.k +"')" , idx + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🤲 বিভিন্ন দোয়া</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — নামাজের দোয়াগুলো প্রথমে, তারপর সারাদিনের সব দোয়া একটানা ক্রমিক অনুসারে।</div>' +
 cards +'</div>' ;
@@ -1840,7 +1840,7 @@ var arr = duasFolderArr(), title ='নামাজের দোয়া' , sub 
 if(duasFolderKey ==='daily' ){ title ='সারাদিনের দোয়া' ; sub ='ঘুম থেকে উঠে ঘুমাতে যাওয়া পর্যন্ত — তারপর সব দোয়া একটানা ক্রমিক অনুসারে।' ; }
 var cards = arr.map(function(d, i){ return folderCard('🤲', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openDuaItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + title +' (' + arr.length +'টি)</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + sub +' নামে ট্যাপ করলে শুধু ওই দোয়াটা খুলবে।</div>' +
 cards +'</div>' ;
@@ -1849,7 +1849,7 @@ function openDuaItem(i){ navPush(); duaIdx = i; currentView ='duaItem' ; setNavA
 function renderDuaItemView(){
 var arr = duasFolderArr(), d = arr[duaIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('dua:' + duasFolderKey +':' + duaIdx) + audioPlayerHtml('dua:' + duasFolderKey +':' + duaIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 var HADITH_IMAN = [{"t":"আমল নিয়তের উপর নির্ভরশীল" ,"ar" :"إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ" ,"bn" :"সব আমল নিয়তের উপর নির্ভরশীল। মানুষ যা নিয়ত করবে, সে তা-ই পাবে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১" }, {"t":"ইসলামের পাঁচ স্তম্ভ" ,"ar" :"" ,"bn" :"ইসলাম পাঁচটি স্তম্ভের উপর প্রতিষ্ঠিত: আল্লাহ ছাড়া কোনো ইলাহ নেই এবং মুহাম্মদ (সা.) আল্লাহর রাসূল — এই সাক্ষ্য দেওয়া, নামাজ কায়েম করা, জাকাত দেওয়া, রমজানের রোজা রাখা এবং হজ করা।" ,"ref" :"সহিহ বুখারি, হাদিস নং ৮" }, {"t":"ভাইয়ের জন্য তা-ই পছন্দ করো" ,"ar" :"لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ" ,"bn" :"তোমাদের কেউ ততক্ষণ পর্যন্ত (পূর্ণ) মুমিন হতে পারবে না, যতক্ষণ না সে তার ভাইয়ের জন্য তা-ই পছন্দ করে যা সে নিজের জন্য পছন্দ করে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১৩" }, {"t":"লজ্জা ঈমানের অংশ" ,"ar" :"الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ" ,"bn" :"লজ্জা ঈমানের একটি অংশ।" ,"ref" :"সহিহ বুখারি, হাদিস নং ২৪" }, {"t":"প্রকৃত মুসলিম কে?" ,"ar" :"الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ" ,"bn" :"প্রকৃত মুসলিম সে-ই, যার জিহ্বা ও হাত থেকে অন্য মুসলিমরা নিরাপদ থাকে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১০" }, {"t":"পবিত্রতা ঈমানের অর্ধেক" ,"ar" :"الطُّهُورُ شَطْرُ الْإِيمَانِ" ,"bn" :"পবিত্রতা ঈমানের অর্ধেক।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২২৩" }, {"t":"আল্লাহ অন্তর ও আমল দেখেন" ,"ar" :"" ,"bn" :"আল্লাহ তোমাদের চেহারা ও সম্পদের দিকে তাকান না; তিনি তাকান তোমাদের অন্তর ও আমলের দিকে।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২৫৬৪" }, {"t":"আল্লাহর উপর ভরসা" ,"ar" :"لَوْ أَنَّكُمْ تَتَوَكَّلُونَ عَلَى اللَّهِ حَقَّ تَوَكُّلِهِ لَرُزِقْتُمْ كَمَا تُرْزَقُ الطَّيْرُ" ,"bn" :"তোমরা যদি আল্লাহর উপর সত্যিকার ভরসা করতে, তাহলে পাখিকে যেভাবে রিজিক দেওয়া হয়, তোমাদেরও সেভাবে রিজিক দেওয়া হতো — পাখি সকালে খালি পেটে বের হয়, সন্ধ্যায় ভরা পেটে ফেরে।" ,"ref" :"জামে তিরমিজি, হাদিস নং ২৩৪৪" }, {"t":"ঈমানের স্বাদ" ,"ar" :"ذَاقَ طَعْمَ الْإِيمَانِ مَنْ رَضِيَ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ رَسُولًا" ,"bn" :"যে ব্যক্তি আল্লাহকে রব, ইসলামকে দ্বীন এবং মুহাম্মদ (সা.)-কে রাসূল হিসেবে মেনে নিল, সে ঈমানের স্বাদ পেয়ে গেল।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ৩৪" }, {"t":"তিন গুণে ঈমানের স্বাদ" ,"ar" :"ثَلَاثٌ مَنْ كُنَّ فِيهِ وَجَدَ حَلَاوَةَ الْإِيمَانِ" ,"bn" :"তিনটি গুণ যার মধ্যে আছে, সে ঈমানের স্বাদ পাবে: আল্লাহ ও তাঁর রাসূল তার কাছে সবকিছুর চেয়ে বেশি প্রিয় হওয়া, কাউকে ভালোবাসলে শুধু আল্লাহর জন্য ভালোবাসা, আর কুফরে ফিরে যাওয়াকে আগুনে নিক্ষিপ্ত হওয়ার মতো অপছন্দ করা।" ,"ref" :"সহিহ বুখারি, হাদিস নং ১৬" }, {"t":"মুনাফিকের আলামত তিনটি" ,"ar" :"آيَةُ الْمُنَافِقِ ثَلَاثٌ" ,"bn" :"মুনাফিকের আলামত তিনটি: কথা বললে মিথ্যা বলে, ওয়াদা করলে ভঙ্গ করে, আর আমানত রাখলে খিয়ানত করে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ৩৩" }, {"t":"খারাপ কাজ দেখলে বদলে দাও" ,"ar" :"مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ" ,"bn" :"তোমাদের কেউ যখন কোনো খারাপ কাজ দেখবে, সে যেন তা হাত দিয়ে বদলে দেয়। তা না পারলে মুখ দিয়ে, তা-ও না পারলে অন্তর দিয়ে (ঘৃণা করবে) — আর এটা ঈমানের সবচেয়ে দুর্বল স্তর।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ৪৯" }, {"t":"আল্লাহর ৯৯টি নাম" ,"ar" :"إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا" ,"bn" :"আল্লাহর নিরানব্বইটি নাম আছে। যে ব্যক্তি সেগুলো মুখস্থ করবে (ও মনে রাখবে), সে জান্নাতে প্রবেশ করবে।" ,"ref" :"সহিহ বুখারি, হাদিস নং ২৭৩৬" }, {"t":"আল্লাহকে মানো, আল্লাহ তোমাকে রাখবেন" ,"ar" :"احْفَظِ اللَّهَ يَحْفَظْكَ" ,"bn" :"আল্লাহকে হেফাজত করো (তাঁর আদেশ-নিষেধ মেনে চলো), আল্লাহ তোমাকে হেফাজত করবেন।" ,"ref" :"জামে তিরমিজি, হাদিস নং ২৫১৬" }, {"t":"বান্দার তাওবায় আল্লাহর খুশি" ,"ar" :"لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ" ,"bn" :"বান্দা যখন তাওবা করে, আল্লাহ তাতে এত খুশি হন — যেমন মরুভূমিতে হারিয়ে যাওয়া উট ফিরে পেয়ে মানুষ খুশি হয়।" ,"ref" :"সহিহ মুসলিম, হাদিস নং ২৭৪৭" }];
@@ -1882,7 +1882,7 @@ var folders = [
 ];
 var cards = folders.map(function(f, idx){ return folderCard(f.ic, f.t1, f.t2,"openHadithFolder('" + f.k +"')" , idx + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📜 ' + (L ?'Hadith' :'হাদিস' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Authentic Hadith with Bengali meaning and source — open a folder, then tap one Hadith.' :'সহিহ হাদিস — বাংলা অর্থ ও রেফারেন্সসহ। ফোল্ডার খুলে একটা একটা করে পড়ুন।' ) +'</div>' +
 cards +'</div>' ;
@@ -1898,7 +1898,7 @@ if(hadithFolderKey ==='paribar' ){ title ='পরিবার ও প্রত�
 if(hadithFolderKey ==='akhirat' ){ title ='আখিরাত, জ্ঞান ও দরূদ' ; sub ='আখিরাত, জ্ঞান আর দরূদ নিয়ে হাদিস।' ; }
 var cards = arr.map(function(h, i){ return folderCard('📜', h.t, h.ref,'openHadithItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + title +' (' + arr.length +'টি)</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + sub +' নামে ট্যাপ করলে শুধু ওই হাদিসটা খুলবে।</div>' +
 cards +'</div>' ;
@@ -1907,7 +1907,7 @@ function openHadithItem(i){ navPush(); hadithIdx = i; currentView ='hadithItem' 
 function renderHadithItemView(){
 var arr = hadithFolderArr(), h = arr[hadithIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + h.t +'</h2>' +
 bookmarkBtnHtml('hadith:' + hadithFolderKey +':' + hadithIdx) +
 hadithCard(h) +'</div>' ;
@@ -1924,7 +1924,7 @@ function openVariousNamaz(){ navPush(); currentView ='variousNamaz' ; setNavActi
 function renderVariousNamazView(){
 var cards = VARIOUS_NAMAZ.map(function(h, i){ return folderCard('📖', h.n, h.rakat,'openVariousNamazItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📖 বিভিন্ন নামাজের নিয়ম</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — যার যেটা দরকার, শুধু সেটাই খুলবে। নব মুসলিমের জন্য সহজ ভাষায় লেখা।</div>' +
 cards +'</div>' ;
@@ -1933,7 +1933,7 @@ function openVariousNamazItem(i){ navPush(); variousNamazIdx = i; currentView ='
 function renderVariousNamazItemView(){
 var h = VARIOUS_NAMAZ[variousNamazIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + h.n +'</h2>' +
 bookmarkBtnHtml('namaz:' + variousNamazIdx) + guideCard(h) +'</div>' ;
 }
@@ -1942,7 +1942,7 @@ function renderFivePrayersView(){
 var first = folderCard('📖','২ রাকাত নামাজ — ধাপে ধাপে (মূল নিয়ম)' ,'১২টি ধাপ • এটাই শিখলে বাকি সব নামাজ পারবেন' ,'openFivePrayersItem(0)' , 1);
 var rest = FIVE_PRAYERS.map(function(h, i){ return folderCard('🕋', h.n, h.rakat,'openFivePrayersItem(' + (i + 1) +')' , i + 2); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🕋 ৫ ওয়াক্ত নামাজের নিয়ম</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — প্রথমে ২ রাকাতের নিয়মটা শিখুন, তারপর একটা একটা ওয়াক্ত। শুরুতে শুধু ফরজ পড়লেও হবে।</div>' +
 first + rest +'</div>' ;
@@ -1953,7 +1953,7 @@ var head ='' , body ='' ;
 if(fivePrayersIdx === 0){ head ='📁 ২ রাকাত নামাজ — ধাপে ধাপে' ; body = HOW_TO_PRAY.map(guideCard).join(''); }
 else { var h = FIVE_PRAYERS[fivePrayersIdx - 1]; head ='📁 ' + h.n; body = guideCard(h); }
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">' + head +'</h2>' + bookmarkBtnHtml('prayer:' + fivePrayersIdx) + body +'</div>' ;
 }
 var audioCache = {};
@@ -2179,7 +2179,7 @@ var dua ='<div class="card p-3.5 mb-2">' +
 '<div class="text-[12px] text-[#8B7355] mt-1">' + AZAN_AFTER_DUA.mn +'</div>' +
 '<div class="text-[12px] mt-2 p-2" style="background:#FFFBF7;border-radius:10px">💡 <b>' + (L ?'For new Muslims:' :'নব মুসলিমের জন্য:' ) +'</b> ' + (L ?'Dua between the Azan and the Iqamah is accepted — ask Allah for what you need in that time.' :'আজান ও ইকামতের মাঝের দোয়া কবুল হয় — এই সময়ে আল্লাহর কাছে নিজের প্রয়োজন চেয়ে নিন।' ) +'</div></div>' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📢 ' + (L ?'Azan' :'আজান' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'The call to prayer — read it, reply to it, and listen to it.' :'নামাজের ডাক — পড়ুন, জবাব দিন, আর শুনুন।' ) +'</div>' +
 bookmarkBtnHtml('azan') + player + lines + fajr + jawab + dua +'</div>' ;
@@ -2188,7 +2188,7 @@ function openSurahs(){ navPush(); currentView ='surahs' ; setNavActive(''); rend
 function renderSurahsView(){
 var cards = SHORT_SURAHS.map(function(d, i){ return folderCard('📗', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openSurahItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📗 ছোট ছোট সূরা</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">ফোল্ডার খুলে দেখুন — সূরা ফাতিহা সবার আগে, তারপর একটা একটা করে ছোট সূরা।</div>' +
 cards +'</div>' ;
@@ -2197,7 +2197,7 @@ function openSurahItem(i){ navPush(); surahIdx = i; currentView ='surahItem' ; s
 function renderSurahItemView(){
 var d = SHORT_SURAHS[surahIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('surah:' + surahIdx) + audioPlayerHtml('surah:' + surahIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + surahCard(d) +'</div>' ;
 }
 var munajatIdx = 0;
@@ -2206,7 +2206,7 @@ function openMunajat(){ navPush(); currentView ='munajat' ; setNavActive(''); re
 function renderMunajatView(){
 var cards = MUNAJAT.map(function(d, i){ return folderCard('🤲', d.t,'আরবি • বাংলা উচ্চারণ • অর্থ' ,'openMunajatItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🤲 ' + (lang ==='en' ?'Munajat' :'মুনাজাত' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (lang ==='en' ?'Short heartfelt duas to ask Allah for forgiveness, help and Jannah.' :'ক্ষমা, সাহায্য আর জান্নাত চেয়ে ছোট ছোট মুনাজাতের দোয়া।' ) +'</div>' +
 cards +'</div>' ;
@@ -2215,7 +2215,7 @@ function openMunajatItem(i){ navPush(); munajatIdx = i; currentView ='munajatIte
 function renderMunajatItemView(){
 var d = MUNAJAT[munajatIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('munajat:' + munajatIdx) + audioPlayerHtml('munajat:' + munajatIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 var naatIdx = 0;
@@ -2224,7 +2224,7 @@ function openNaat(){ navPush(); currentView ='naat' ; setNavActive(''); render()
 function renderNaatView(){
 var cards = NAAT.map(function(d, i){ return folderCard('🌙', d.t,'নাত • অর্থসহ' ,'openNaatItem(' + i +')' , i + 1); }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (lang ==='en' ?'Naat-e-Rasul' :'নাতে রাসূল' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (lang ==='en' ?'Naat in praise of Prophet Muhammad ﷺ.' :'নবী (সা.)-এর প্রশংসায় লেখা নাত।' ) +'</div>' +
 cards +'</div>' ;
@@ -2233,7 +2233,7 @@ function openNaatItem(i){ navPush(); naatIdx = i; currentView ='naatItem' ; setN
 function renderNaatItemView(){
 var d = NAAT[naatIdx];
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">📁 ' + d.t +'</h2>' + bookmarkBtnHtml('naat:' + naatIdx) + audioPlayerHtml('naat:' + naatIdx, (lang ==='en' ?'Listen' :'শুনুন' )) + duaCard(d) +'</div>' ;
 }
 function showToast(msg){ const box = document.getElementById('toastBox'); box.innerHTML ='<div class="toast">' + msg +'</div>' ; const dur = String(msg).length > 80 ? 6000 : 2000; setTimeout(()=>{ box.innerHTML ='' ; }, dur); }
@@ -2337,7 +2337,7 @@ var r = bmResolve(key); if(!r) return;
 rows += folderCard('🔖', r.title, r.section,"openBookmark('" + key +"')" , i + 1);
 });
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🔖 ' + (L ?'Bookmarks' :'বুকমার্ক' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Your saved duas, hadith, surahs and prayer rules — saved on this phone.' :'আপনার সেভ করা দোয়া, হাদিস, সূরা আর নামাজের নিয়ম — এই ফোনে সেভ থাকে।' ) +'</div>' +
 (rows ||'<div class="text-center text-[13px] text-[#8B7355] py-6">' + (L ?'Nothing saved yet. Open any dua/surah and tap Bookmark.' :'এখনো কিছু সেভ হয়নি। যেকোনো দোয়া/সূরা খুলে বুকমার্ক চাপুন।' ) +'</div>' ) +'</div>' ;
@@ -2379,7 +2379,7 @@ function renderSearchView(){
 var L = (lang ==='en' );
 var safeQ = String(searchQuery).replace(/"/g,'&quot;' );
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-2">🔍 ' + (L ?'Search' :'সার্চ' ) +'</h2>' +
 '<input id="searchInput" class="search-input" value="' + safeQ +'" placeholder="' + (L ?'Search dua / surah / prayer...' :'দোয়া / সূরা / নামাজ খুঁজুন...' ) +'" oninput="isl_searchType(this.value)">' +
 '<div id="searchResults" class="mt-3"></div></div>';
@@ -2467,7 +2467,7 @@ var bearing = qiblaBearing(loc.lat, loc.lon);
 var hijri ='' ;
 try{ hijri = hijriLabel(now, L); }catch(e){}
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🕋 ' + (L ?'Qibla & Prayer Times' :'কিবলা ও নামাজের সময়' ) +'</h2>' +
 (hijri ?'<div class="text-[13px] text-[#8B7355] mb-1">🗓️ ' + hijri +'</div>' :'' ) +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + locNote +'</div>' +
@@ -2590,7 +2590,7 @@ var devRow ='<div class="card p-3.5 mb-3"><div class="font-extrabold text-[15px]
 var aboutRow ='<div class="card p-3.5 mb-3"><div class="font-extrabold text-[15px] mb-2">🕌 ' + (L ?'About this app' :'অ্যাপ সম্পর্কে' ) +'</div>' +
 '<div class="text-[13px] text-[#8B7355]">' + (L ?'Duas, prayer rules, short Surahs, Roza/Sawm, Tasbih and calendars — in one place, in simple words for new Muslims.' :'দোয়া, নামাজের নিয়ম, ছোট সূরা, রোজা/সাওম, তাসবিহ আর ক্যালেন্ডার — সব এক জায়গায়, নব মুসলিমদের জন্য সহজ ভাষায়।' ) +'</div></div>' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-3">⚙️ ' + (L ?'Settings' :'সেটিংস' ) +'</h2>' +
 langRow + locRow + backupRow + aboutRow + devRow +'</div>' ;
 }
@@ -2651,7 +2651,7 @@ var bKey = (bpS.m + 1) +'-' + bpS.d;
 var evs = CAL_DATE_EVENTS.filter(function(e){ return (e.g && e.g === gKey) || (e.h && e.h === hKey) || (e.b && e.b === bKey); });
 var evHtml = evs.length ?'<div class="font-extrabold text-[15px] mt-4 mb-2">🗓️ ' + (L ?'Notable events on this date' :'এই তারিখে উল্লেখযোগ্য ঘটনা' ) +'</div>' + evs.map(function(e, i){ return'<div class="card p-3.5 mb-2"><div class="font-extrabold text-[14px] mb-1">' + bnNum(i + 1) +'. ' + e.t +'</div><div class="text-[13px]" style="color:#444">' + e.d +'</div></div>' ; }).join('') :'' ;
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-2">🗓️ ' + (L ?'Calendar' :'ক্যালেন্ডার' ) +'</h2>' +
 '<div class="flex gap-2 mb-3 flex-wrap">' +
 '<span class="px-3 py-1.5 rounded-full text-[12px] font-extrabold" style="background:#DCE6FF;color:#0B2A8A;border:1.5px solid #0B2A8A">● English</span>' +
@@ -2665,8 +2665,7 @@ document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
 '<div class="text-[14px]" style="color:#063E23;font-weight:800">🗓️ ' + bengaliLabel(sel) +'</div>' +
 '<div class="text-[12px]" style="color:#DC2626;font-weight:800">🌙 ' + hijriLabel(sel, L) +'</div>' +
 '<div class="text-[13px] mt-1">⏰ ' + (L ?'Sehri ends: ' :'সেহরি শেষ: ' ) + fmtTime(pt.fajr) +' • ' + (L ?'Iftar: ' :'ইফতার: ' ) + fmtTime(pt.maghrib) +'</div>' +
-'<button onclick="isl_openCalDate()" class="w-full py-2.5 rounded-full font-extrabold text-[13px] mt-2" style="background:#0B4D2E;color:#fff">' + (L ?'📖 View details for this date' :'📖 এই তারিখের বিস্তারিত দেখুন' ) +'</button>' +
-'<div class="text-[12px] mt-1" style="color:#8B7355">' + (L ?'Tap any date — the card and the events list below update on this same screen.' :'যেকোনো তারিখে ট্যাপ করলে এই স্ক্রিনেই নিচে ঐ দিনের কার্ড ও ঘটনার লিস্ট বদলে যাবে।' ) +'</div></div>' + evHtml +'</div>' ;
+'</div>' + evHtml +'</div>' ;
 }
 var CAL_DATE_EVENTS = [
 { g:'1-1' , h: null, b: null, t:'ইংরেজি নববর্ষ' , d:'গ্রেগরিয়ান ক্যালেন্ডারের নতুন বছরের প্রথম দিন।' },
@@ -3049,7 +3048,737 @@ var CAL_DATE_EVENTS = [
 { g:'12-28' , h: null, b: null, t:'প্রথম চলচ্চিত্র প্রদর্শন — ১৮৯৫' , d:'২৮ ডিসেম্বর প্যারিসে লুমিয়ের ভ্রাতৃদ্বয় জনসাধারণের জন্য প্রথম চলচ্চিত্র প্রদর্শন করেন।' },
 { g:'12-29' , h: null, b: null, t:'থমাস বেকেটের হত্যা — ১১৭০' , d:'২৯ ডিসেম্বর ক্যান্টারবেরির আর্চবিশপ থমাস বেকেট ক্যাথেড্রালের ভেতরে হত্যার শিকার হন।' },
 { g:'12-30' , h: null, b: null, t:'সোভিয়েত ইউনিয়ন প্রতিষ্ঠা — ১৯২২' , d:'৩০ ডিসেম্বর রাশিয়া ইউক্রেন বেলারুশ ও ট্রান্সককেশিয়া একত্র হয়ে সোভিয়েত ইউনিয়ন প্রতিষ্ঠা করে।' }
-];
+,
+{ g:'12-1', h: null, b: null, t:'আইসল্যান্ড স্বাধীন রাষ্ট্র — ১৯১৮', d:'১ ডিসেম্বর ১৯১৮ আইসল্যান্ড ডেনমার্কের সাথে ব্যক্তিগত ইউনিয়নে স্বাধীন রাষ্ট্র হয়, যদিও পররাষ্ট্র ও প্রতিরক্ষা তখনো ডেনমার্কের হাতে ছিল।' },
+{ g:'12-1', h: null, b: null, t:'অ্যান্টার্কটিকা চুক্তি স্বাক্ষর — ১৯৫৯', d:'১ ডিসেম্বর ১৯৫৯ বারোটি দেশ অ্যান্টার্কটিকা চুক্তিতে সই করে — মহাদেশটিকে শুধু শান্তিপূর্ণ ও বৈজ্ঞানিক কাজের জন্য সংরক্ষিত রাখা হয়, সামরিক কাজ নিষিদ্ধ হয়।' },
+{ g:'12-2', h: null, b: null, t:'নেপোলিয়ন ফ্রান্সের সম্রাট — ১৮০৪', d:'২ ডিসেম্বর ১৮০৪ প্যারিসের নটরডেম গির্জায় নেপোলিয়ন বোনাপার্ট নিজের হাতে মুকুট পরে ফ্রান্সের সম্রাট হন।' },
+{ g:'12-2', h: null, b: null, t:'প্রথম পারমাণবিক চুল্লি চালু — ১৯৪২', d:'২ ডিসেম্বর ১৯৪২ শিকাগো বিশ্ববিদ্যালয়ে এনরিকো ফার্মির নেতৃত্বে শিকাগো পাইল-১ নামে বিশ্বের প্রথম নিয়ন্ত্রিত পারমাণবিক শৃঙ্খল বিক্রিয়া চালু হয়।' },
+{ g:'12-3', h: null, b: null, t:'প্রথম মানব হৃৎপিণ্ড প্রতিস্থাপন — ১৯৬৭', d:'৩ ডিসেম্বর ১৯৬৭ দক্ষিণ আফ্রিকার কেপটাউনে ডা. ক্রিশ্চিয়ান বার্নার্ড বিশ্বের প্রথম সফল মানব হৃৎপিণ্ড প্রতিস্থাপন করেন।' },
+{ g:'12-3', h: null, b: null, t:'ভোপাল গ্যাস দুর্ঘটনা — ১৯৮৪', d:'২-৩ ডিসেম্বর ১৯৮৪ রাতে ভারতের ভোপালে ইউনিয়ন কার্বাইড কারখানা থেকে বিষাক্ত গ্যাস বেরিয়ে হাজার হাজার মানুষের মৃত্যু হয় — ইতিহাসের ভয়াবহতম শিল্প দুর্ঘটনাগুলোর একটি।' },
+{ g:'12-4', h: null, b: null, t:'আমেরিকায় প্রথম থ্যাংকসগিভিং — ১৬১৯', d:'৪ ডিসেম্বর ১৬১৯ ভার্জিনিয়ার বার্কলে হান্ড্রেডে ইংরেজ বসতি স্থাপনকারীরা উত্তর আমেরিকায় প্রথম থ্যাংকসগিভিং পালন করেন।' },
+{ g:'12-4', h: null, b: null, t:'ভারতীয় নৌবাহিনীর অপারেশন ট্রাইডেন্ট — ১৯৭১', d:'৪ ডিসেম্বর ১৯৭১ রাতে ভারতীয় নৌবাহিনী করাচি বন্দরে অপারেশন ট্রাইডেন্ট চালায় — এই দিনটি ভারতে নৌবাহিনী দিবস হিসেবে পালিত হয়।' },
+{ g:'12-5', h: null, b: null, t:'মার্কিন মদ নিষেধাজ্ঞার অবসান — ১৯৩৩', d:'৫ ডিসেম্বর ১৯৩৩ যুক্তরাষ্ট্রে ২১তম সংশোধনী কার্যকর হয় — ১৩ বছর ধরে চলা মদ নিষেধাজ্ঞা শেষ হয়।' },
+{ g:'12-5', h: null, b: null, t:'মন্টগোমারি বাস বয়কট শুরু — ১৯৫৫', d:'রোজা পার্কসের গ্রেপ্তারের পর ৫ ডিসেম্বর ১৯৫৫ মন্টগোমারিতে বাস বয়কট শুরু হয় — মার্টিন লুথার কিং জুনিয়রের নেতৃত্বে ৩৮১ দিন চলে এই আন্দোলন।' },
+{ g:'12-6', h: null, b: null, t:'হ্যালিফ্যাক্স বিস্ফোরণ — ১৯১৭', d:'৬ ডিসেম্বর ১৯১৭ কানাডার হ্যালিফ্যাক্স বন্দরে বিস্ফোরকবাহী জাহাজের সংঘর্ষে ভয়াবহ বিস্ফোরণে প্রায় ২,০০০ মানুষের মৃত্যু হয়।' },
+{ g:'12-6', h: null, b: null, t:'অ্যাংলো-আইরিশ চুক্তি — ১৯২১', d:'৬ ডিসেম্বর ১৯২১ লন্ডনে চুক্তি স্বাক্ষর হয় — আইরিশ ফ্রি স্টেট প্রতিষ্ঠার পথ খোলে, যদিও উত্তর আয়ারল্যান্ড যুক্তরাজ্যের অংশ থেকে যায়।' },
+{ g:'12-7', h: null, b: null, t:'লন্ডনে রয়েল অপেরা হাউস চালু — ১৭৩২', d:'৭ ডিসেম্বর ১৭৩২ লন্ডনের কোভেন্ট গার্ডেনে রয়েল অপেরা হাউস খোলে — আজও বিশ্বের অন্যতম বিখ্যাত অপেরা মঞ্চ।' },
+{ g:'12-7', h: null, b: null, t:'আর্মেনিয়ায় ভূমিকম্প — ১৯৮৮', d:'৭ ডিসেম্বর ১৯৮৮ আর্মেনিয়ার স্পিতাকে ভয়াবহ ভূমিকম্পে প্রায় ২৫,০০০ মানুষের মৃত্যু হয়, গোটা শহর ধ্বংস হয়ে যায়।' },
+{ g:'12-8', h: null, b: null, t:'যুক্তরাষ্ট্র জাপানের বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯৪১', d:'পার্ল হারবারে হামলার পরদিন ৮ ডিসেম্বর ১৯৪১ মার্কিন কংগ্রেস জাপানের বিরুদ্ধে যুদ্ধ ঘোষণা করে — যুক্তরাষ্ট্র দ্বিতীয় বিশ্বযুদ্ধে পুরোপুরি জড়িয়ে পড়ে।' },
+{ g:'12-8', h: null, b: null, t:'জন লেননের হত্যা — ১৯৮০', d:'৮ ডিসেম্বর ১৯৮০ নিউইয়র্কে নিজের বাসার সামনে গুলিবিদ্ধ হয়ে মারা যান বিটলসের জন লেনন — সারা বিশ্বে শোকের ছায়া নামে।' },
+{ g:'12-9', h: null, b: null, t:'কম্পিউটার মাউসের প্রথম প্রদর্শন — ১৯৬৮', d:'৯ ডিসেম্বর ১৯৬৮ ডগলাস এঙ্গেলবার্ট "মাদার অফ অল ডেমো" নামে বিখ্যাত প্রদর্শনীতে কম্পিউটার মাউস, হাইপারটেক্সট ও ভিডিও কনফারেন্সের ধারণা দেখান।' },
+{ g:'12-9', h: null, b: null, t:'প্রথম ইন্তিফাদা শুরু — ১৯৮৭', d:'৯ ডিসেম্বর ১৯৮৭ গাজা ও পশ্চিম তীরে ফিলিস্তিনিদের গণঅভ্যুত্থান ইন্তিফাদা শুরু হয় — ছয় বছর ধরে চলে এই আন্দোলন।' },
+{ g:'12-10', h: null, b: null, t:'প্যারিস চুক্তি — স্পেন-আমেরিকা যুদ্ধের সমাপ্তি — ১৮৯৮', d:'১০ ডিসেম্বর ১৮৯৮ প্যারিস চুক্তিতে স্পেন-আমেরিকা যুদ্ধ শেষ হয় — কিউবা স্বাধীন হয়, ফিলিপাইন ও পুয়ের্তো রিকো যুক্তরাষ্ট্রের হাতে যায়।' },
+{ g:'12-10', h: null, b: null, t:'রাজা অষ্টম এডওয়ার্ডের সিংহাসন ত্যাগ — ১৯৩৬', d:'১০ ডিসেম্বর ১৯৩৬ ব্রিটেনের রাজা অষ্টম এডওয়ার্ড সিংহাসন ত্যাগের দলিলে সই করেন — ভালোবাসার মানুষকে বিয়ে করার জন্য তিনি মুকুট ছাড়েন।' },
+{ g:'12-11', h: null, b: null, t:'জার্মানি ও ইতালি যুক্তরাষ্ট্রের বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯৪১', d:'১১ ডিসেম্বর ১৯৪১ জার্মানি ও ইতালি যুক্তরাষ্ট্রের বিরুদ্ধে যুদ্ধ ঘোষণা করে — দ্বিতীয় বিশ্বযুদ্ধ সত্যিকার অর্থে বিশ্বযুদ্ধে পরিণত হয়।' },
+{ g:'12-11', h: null, b: null, t:'অ্যাপোলো ১৭ চাঁদে অবতরণ — ১৯৭২', d:'১১ ডিসেম্বর ১৯৭২ অ্যাপোলো ১৭ চাঁদে নামে — আজ পর্যন্ত এটাই মানুষের শেষ চন্দ্র অভিযান, এরপর আর কোনো মানুষ চাঁদে যায়নি।' },
+{ g:'12-12', h: null, b: null, t:'দিল্লি ভারতের রাজধানী ঘোষণা — ১৯১১', d:'১২ ডিসেম্বর ১৯১১ দিল্লি দরবারে ব্রিটিশ রাজা পঞ্চম জর্জ ঘোষণা দেন — ভারতের রাজধানী কলকাতা থেকে দিল্লিতে সরিয়ে নেওয়া হবে।' },
+{ g:'12-12', h: null, b: null, t:'বুশ বনাম গোর মামলার রায় — ২০০০', d:'১২ ডিসেম্বর ২০০০ মার্কিন সুপ্রিম কোর্টের রায়ে ফ্লোরিডার ভোট পুনঃগণনা বন্ধ হয় — জর্জ ডব্লিউ বুশ প্রেসিডেন্ট নির্বাচনে জয়ী হন।' },
+{ g:'12-13', h: null, b: null, t:'ফ্রান্সিস ড্রেকের বিশ্বভ্রমণ শুরু — ১৫৭৭', d:'১৩ ডিসেম্বর ১৫৭৭ ইংরেজ নাবিক ফ্রান্সিস ড্রেক প্লাইমাউথ থেকে যাত্রা শুরু করেন — তিন বছরে পৃথিবী ঘুরে ফিরে আসেন।' },
+{ g:'12-13', h: null, b: null, t:'নানকিং গণহত্যা শুরু — ১৯৩৭', d:'১৩ ডিসেম্বর ১৯৩৭ জাপানি বাহিনী চীনের নানকিং শহর দখল করে — পরের সপ্তাহগুলোতে লাখ লাখ বেসামরিক মানুষ হত্যা ও নির্যাতনের শিকার হন।' },
+{ g:'12-14', h: null, b: null, t:'নস্ট্রাডামুসের জন্ম — ১৫০৩', d:'১৪ ডিসেম্বর ১৫০৩ ফ্রান্সে জন্ম নেন নস্ট্রাডামুস — ভবিষ্যদ্বাণীমূলক কবিতার বই "লেস প্রফেতিস" দিয়ে তিনি ইতিহাসে বিখ্যাত হয়ে আছেন।' },
+{ g:'12-14', h: null, b: null, t:'আমুন্ডসেন দক্ষিণ মেরুতে পৌঁছান — ১৯১১', d:'১৪ ডিসেম্বর ১৯১১ নরওয়ের রোয়াল্ড আমুন্ডসেনের দল প্রথম মানুষ হিসেবে দক্ষিণ মেরুতে পৌঁছায় — স্কটের দলকে হারিয়ে এই প্রতিযোগিতায় জেতেন তারা।' },
+{ g:'12-15', h: null, b: null, t:'মার্কিন বিল অফ রাইটস কার্যকর — ১৭৯১', d:'১৫ ডিসেম্বর ১৭৯১ যুক্তরাষ্ট্রের সংবিধানের প্রথম দশ সংশোধনী (বিল অফ রাইটস) কার্যকর হয় — মতপ্রকাশ, ধর্ম ও অস্ত্রের স্বাধীনতাসহ নাগরিক অধিকার নিশ্চিত হয়।' },
+{ g:'12-15', h: null, b: null, t:'ভেনেরা ৭ শুক্র গ্রহে অবতরণ — ১৯৭০', d:'১৫ ডিসেম্বর ১৯৭০ সোভিয়েত মহাকাশযান ভেনেরা ৭ প্রথমবার অন্য গ্রহের পৃষ্ঠ থেকে তথ্য পাঠায় — শুক্র গ্রহের উত্তপ্ত পৃষ্ঠে ২৩ মিনিট টিকে ছিল এটি।' },
+{ g:'12-16', h: null, b: null, t:'ইংল্যান্ডে বিল অফ রাইটস — ১৬৮৯', d:'১৬ ডিসেম্বর ১৬৮৯ ইংল্যান্ডে বিল অফ রাইটস আইন হয় — রাজার ক্ষমতা সীমিত হয়, সংসদের ক্ষমতা বাড়ে, আধুনিক গণতন্ত্রের ভিত্তি তৈরি হয়।' },
+{ g:'12-16', h: null, b: null, t:'বোস্টন টি পার্টি — ১৭৭৩', d:'১৬ ডিসেম্বর ১৭৭৩ বোস্টনে আমেরিকান উপনিবেশবাসীরা ব্রিটিশ চায়ের পেটি সমুদ্রে ফেলে দেন — মার্কিন স্বাধীনতা আন্দোলনের অন্যতম সূচনা।' },
+{ g:'12-17', h: null, b: null, t:'আ ক্রিসমাস ক্যারল প্রকাশ — ১৮৪৩', d:'১৭ ডিসেম্বর ১৮৪৩ চার্লস ডিকেন্সের "আ ক্রিসমাস ক্যারল" প্রকাশিত হয় — স্ক্রুজের গল্প আজও বড়দিনের অবিচ্ছেদ্য অংশ।' },
+{ g:'12-17', h: null, b: null, t:'পেরুতে জাপানি দূতাবাস জিম্মি সংকট — ১৯৯৬', d:'১৭ ডিসেম্বর ১৯৯৬ লিমায় জাপানি দূতাবাসে বিদ্রোহীরা শত শত অতিথিকে জিম্মি করে — ১২৬ দিন পর কমান্ডো অভিযানে সংকট শেষ হয়।' },
+{ g:'12-18', h: null, b: null, t:'মার্কিন যুক্তরাষ্ট্রে দাসপ্রথা বিলোপ — ১৮৬৫', d:'১৮ ডিসেম্বর ১৮৬৫ ১৩তম সংশোধনী কার্যকর ঘোষণা করা হয় — যুক্তরাষ্ট্রে দাসপ্রথা আনুষ্ঠানিকভাবে বিলুপ্ত হয়।' },
+{ g:'12-18', h: null, b: null, t:'জাপান জাতিসংঘের সদস্য — ১৯৫৬', d:'১৮ ডিসেম্বর ১৯৫৬ জাপান জাতিসংঘের সদস্যপদ লাভ করে — দ্বিতীয় বিশ্বযুদ্ধের পর আন্তর্জাতিক অঙ্গনে জাপানের ফিরে আসার বড় পদক্ষেপ।' },
+{ g:'12-19', h: null, b: null, t:'ভ্যালি ফোর্জে ওয়াশিংটনের শীত শিবির — ১৭৭৭', d:'১৯ ডিসেম্বর ১৭৭৭ জর্জ ওয়াশিংটনের সেনাবাহিনী ভ্যালি ফোর্জে কঠিন শীতের শিবিরে ঢোকে — এই কষ্টের শীত কাটিয়ে তারা স্বাধীনতা যুদ্ধে ঘুরে দাঁড়ায়।' },
+{ g:'12-19', h: null, b: null, t:'প্রথম ইন্দোচীন যুদ্ধ শুরু — ১৯৪৬', d:'১৯ ডিসেম্বর ১৯৪৬ হ্যানয়ে ফরাসি বাহিনীর সাথে ভিয়েত মিনের যুদ্ধ শুরু হয় — প্রথম ইন্দোচীন যুদ্ধের সূচনা, যা পরে ভিয়েতনাম যুদ্ধে গড়ায়।' },
+{ g:'12-20', h: null, b: null, t:'লুইজিয়ানা ক্রয় সম্পন্ন — ১৮০৩', d:'২০ ডিসেম্বর ১৮০৩ ফ্রান্সের কাছ থেকে লুইজিয়ানা ভূখণ্ড আনুষ্ঠানিকভাবে যুক্তরাষ্ট্রের হাতে আসে — দেশের আয়তন প্রায় দ্বিগুণ হয়ে যায়।' },
+{ g:'12-20', h: null, b: null, t:'বোয়িং ৭০৭ প্রথম উড্ডয়ন — ১৯৫৭', d:'২০ ডিসেম্বর ১৯৫৭ বোয়িং ৭০৭ প্রথম আকাশে ওড়ে — জেট যুগের বাণিজ্যিক বিমান চলাচলের সূচনা হয়।' },
+{ g:'12-21', h: null, b: null, t:'প্রথম ক্রসওয়ার্ড পাজল প্রকাশ — ১৯১৩', d:'২১ ডিসেম্বর ১৯১৩ নিউইয়র্ক ওয়ার্ল্ড পত্রিকায় আর্থার উইনের প্রথম ক্রসওয়ার্ড পাজল ছাপা হয় — আজকের জনপ্রিয় শব্দ ধাঁধার শুরু সেখানেই।' },
+{ g:'12-21', h: null, b: null, t:'লকারবি বিমান বিস্ফোরণ — ১৯৮৮', d:'২১ ডিসেম্বর ১৯৮৮ স্কটল্যান্ডের লকারবির আকাশে প্যান অ্যাম ফ্লাইট ১০৩-এ বোমা বিস্ফোরণে ২৭০ জন নিহত হন।' },
+{ g:'12-22', h: null, b: null, t:'জাপানের প্রথম প্রধানমন্ত্রী — ১৮৮৫', d:'২২ ডিসেম্বর ১৮৮৫ ইতো হিরোবুমি জাপানের প্রথম প্রধানমন্ত্রী হন — মেইজি সংস্কারের মধ্য দিয়ে আধুনিক জাপানের যাত্রা শুরু হয়।' },
+{ g:'12-22', h: null, b: null, t:'রোমানিয়ায় চাউসেস্কুর পতন — ১৯৮৯', d:'২২ ডিসেম্বর ১৯৮৯ গণবিক্ষোভের মুখে রোমানিয়ার শাসক চাউসেস্কু হেলিকপ্টারে পালাতে বাধ্য হন — তিন দিন পর তার মৃত্যুদণ্ড কার্যকর হয়।' },
+{ g:'12-23', h: null, b: null, t:'ভ্যান গগের কান কাটা — ১৮৮৮', d:'২৩ ডিসেম্বর ১৮৮৮ হতাশা ও মানসিক কষ্টে ভিনসেন্ট ভ্যান গগ নিজের কান কেটে ফেলেন — এই ঘটনা শিল্পীর জীবনের সবচেয়ে আলোচিত অধ্যায় হয়ে আছে।' },
+{ g:'12-23', h: null, b: null, t:'প্রথম মানব কিডনি প্রতিস্থাপন — ১৯৫৪', d:'২৩ ডিসেম্বর ১৯৫৪ বোস্টনে ডা. জোসেফ মারে বিশ্বের প্রথম সফল মানব কিডনি প্রতিস্থাপন করেন — পরে তিনি এই কাজের জন্য নোবেল পুরস্কার পান।' },
+{ g:'12-24', h: null, b: null, t:'গেন্ট চুক্তি — ১৮১২ সালের যুদ্ধের সমাপ্তি — ১৮১৪', d:'২৪ ডিসেম্বর ১৮১৪ ব্রিটেন ও যুক্তরাষ্ট্রের মধ্যে গেন্ট চুক্তি হয় — ১৮১২ সালের যুদ্ধ শেষ হয়, দুই দেশের সীমান্ত শান্ত হয়।' },
+{ g:'12-24', h: null, b: null, t:'ক্রিসমাস যুদ্ধবিরতি — ১৯১৪', d:'২৪ ডিসেম্বর ১৯১৪ প্রথম বিশ্বযুদ্ধের ফ্রন্টে জার্মান ও ব্রিটিশ সৈন্যরা অনানুষ্ঠানিক যুদ্ধবিরতি করে — একসাথে গান গেয়ে, ফুটবল খেলে বড়দিন কাটায় তারা।' },
+{ g:'12-25', h: null, b: null, t:'শার্লমেন পবিত্র রোমান সম্রাট — ৮০০', d:'২৫ ডিসেম্বর ৮০০ রোমে পোপ তৃতীয় লিও শার্লমেনের মাথায় মুকুট পরিয়ে দেন — পবিত্র রোমান সাম্রাজ্যের সূচনা হয়।' },
+{ g:'12-25', h: null, b: null, t:'গর্বাচেভের পদত্যাগ — সোভিয়েত ইউনিয়নের সমাপ্তি — ১৯৯১', d:'২৫ ডিসেম্বর ১৯৯১ মিখাইল গর্বাচেভ সোভিয়েত প্রেসিডেন্টের পদ থেকে সরে দাঁড়ান — একই রাতে ক্রেমলিন থেকে লাল পতাকা নামিয়ে ফেলা হয়।' },
+{ g:'12-26', h: null, b: null, t:'ভারত মহাসাগরে সুনামি — ২০০৪', d:'২৬ ডিসেম্বর ২০০৪ ইন্দোনেশিয়ার কাছে শক্তিশালী ভূমিকম্পের পর সুনামি ১৪টি দেশে আঘাত হানে — প্রায় ২,৩০,০০০ মানুষের মৃত্যু হয়।' },
+{ g:'12-26', h: null, b: null, t:'জার্মান যুদ্ধজাহাজ শার্নহর্স্টের ডুবি — ১৯৪৩', d:'২৬ ডিসেম্বর ১৯৪৩ নর্থ কেপের যুদ্ধে ব্রিটিশ নৌবাহিনীর হাতে জার্মান যুদ্ধজাহাজ শার্নহর্স্ট ডুবে যায়।' },
+{ g:'12-27', h: null, b: null, t:'ডারউইনের বিগল যাত্রা শুরু — ১৮৩১', d:'২৭ ডিসেম্বর ১৮৩১ চার্লস ডারউইন বিগল জাহাজে পাঁচ বছরের বিশ্বভ্রমণে বের হন — এই ভ্রমণের পর্যবেক্ষণ থেকেই বিবর্তন তত্ত্বের জন্ম হয়।' },
+{ g:'12-27', h: null, b: null, t:'সোভিয়েত বাহিনীর আফগানিস্তান প্রবেশ — ১৯৭৯', d:'২৭ ডিসেম্বর ১৯৭৯ সোভিয়েত বাহিনী কাবুলে প্রবেশ করে আফগান নেতা হাফিজুল্লাহ আমিনকে হত্যা করে — দশ বছর ধরে চলা আফগান যুদ্ধের শুরু।' },
+{ g:'12-28', h: null, b: null, t:'স্পেন মেক্সিকোর স্বাধীনতা স্বীকার — ১৮৩৬', d:'২৮ ডিসেম্বর ১৮৩৬ স্পেন আনুষ্ঠানিকভাবে মেক্সিকোর স্বাধীনতা স্বীকার করে — মেক্সিকো স্পেনের উপনিবেশ থেকে স্বাধীন রাষ্ট্রের স্বীকৃতি পায়।' },
+{ g:'12-28', h: null, b: null, t:'গুলাগ দ্বীপপুঞ্জ প্রকাশ — ১৯৭৩', d:'২৮ ডিসেম্বর ১৯৭৩ প্যারিসে আলেকজান্ডার সোলঝেনিৎসিনের "গুলাগ দ্বীপপুঞ্জ" প্রকাশিত হয় — সোভিয়েত শ্রমশিবিরের ভয়াবহ চিত্র বিশ্বের সামনে আসে।' },
+{ g:'12-29', h: null, b: null, t:'টেক্সাস যুক্তরাষ্ট্রের অঙ্গরাজ্য — ১৮৪৫', d:'২৯ ডিসেম্বর ১৮৪৫ টেক্সাস যুক্তরাষ্ট্রের ২৮তম অঙ্গরাজ্য হিসেবে যোগ দেয় — এর জের ধরে পরে মেক্সিকো-আমেরিকা যুদ্ধ শুরু হয়।' },
+{ g:'12-29', h: null, b: null, t:'ভাকলাভ হাভেল প্রেসিডেন্ট — ১৯৮৯', d:'২৯ ডিসেম্বর ১৯৮৯ নাট্যকার ও ভিন্নমতাবলম্বী নেতা ভাকলাভ হাভেল চেকোস্লোভাকিয়ার প্রেসিডেন্ট হন — মখমল বিপ্লবের পর শান্তিপূর্ণ ক্ষমতা হস্তান্তরের প্রতীক।' },
+{ g:'12-30', h: null, b: null, t:'রুডইয়ার্ড কিপলিংয়ের জন্ম — ১৮৬৫', d:'৩০ ডিসেম্বর ১৮৬৫ বোম্বাইয়ে জন্ম নেন রুডইয়ার্ড কিপলিং — "দ্য জাঙ্গল বুক"-এর লেখক, সর্বকনিষ্ঠ নোবেল সাহিত্য পুরস্কার বিজয়ী।' },
+{ g:'12-30', h: null, b: null, t:'সাদ্দাম হোসেনের ফাঁসি — ২০০৬', d:'৩০ ডিসেম্বর ২০০৬ ইরাকের সাবেক প্রেসিডেন্ট সাদ্দাম হোসেনের মৃত্যুদণ্ড কার্যকর হয়।' },
+{ g:'12-31', h: null, b: null, t:'ব্রিটিশ ইস্ট ইন্ডিয়া কোম্পানি প্রতিষ্ঠা — ১৬০০', d:'৩১ ডিসেম্বর ১৬০০ ইংল্যান্ডের রানি প্রথম এলিজাবেথ ইস্ট ইন্ডিয়া কোম্পানিকে সনদ দেন — এশিয়ায় বাণিজ্য থেকে শুরু করে পরে ভারতবর্ষে ব্রিটিশ শাসনের পথ খোলে এই কোম্পানি।' },
+{ g:'12-31', h: null, b: null, t:'পানামা খাল পানামার হাতে — ১৯৯৯', d:'৩১ ডিসেম্বর ১৯৯৯ যুক্তরাষ্ট্র পানামা খালের নিয়ন্ত্রণ পানামার কাছে হস্তান্তর করে — ৮৫ বছর পর খালটি পুরোপুরি পানামার হয়।' },
+{ g:'1-1', h: null, b: null, t:'আয়ারল্যান্ড যুক্তরাজ্যে যোগ — ১৮০১', d:'১ জানুয়ারি ১৮০১ গ্রেট ব্রিটেন ও আয়ারল্যান্ড মিলে ইউনাইটেড কিংডম গঠিত হয় — দুই দেশের সংসদ এক হয়ে যায়।' },
+{ g:'1-1', h: null, b: null, t:'লিংকনের মুক্তি ঘোষণা কার্যকর — ১৮৬৩', d:'১ জানুয়ারি ১৮৬৩ আব্রাহাম লিংকনের মুক্তি ঘোষণা কার্যকর হয় — বিদ্রোহী দক্ষিণের দাসদের মুক্ত ঘোষণা করা হয়।' },
+{ g:'1-2', h: null, b: null, t:'ম্যানিলায় জাপানি দখল — ১৯৪২', d:'২ জানুয়ারি ১৯৪২ জাপানি বাহিনী ফিলিপাইনের রাজধানী ম্যানিলা দখল করে — প্রশান্ত মহাসাগরীয় যুদ্ধে জাপানের অগ্রযাত্রা চলে।' },
+{ g:'1-2', h: null, b: null, t:'লুনা ১ উৎক্ষেপণ — ১৯৫৯', d:'২ জানুয়ারি ১৯৫৯ সোভিয়েত মহাকাশযান লুনা ১ উৎক্ষেপণ হয় — প্রথম মহাকাশযান হিসেবে এটি চাঁদের কাছ দিয়ে উড়ে যায়।' },
+{ g:'1-3', h: null, b: null, t:'লুথারকে গির্জা থেকে বহিষ্কার — ১৫২১', d:'৩ জানুয়ারি ১৫২১ পোপ মার্টিন লুথারকে গির্জা থেকে বহিষ্কার করেন — ধর্মসংস্কার আন্দোলন আরো জোরদার হয়।' },
+{ g:'1-3', h: null, b: null, t:'কাগজের স্ট্র-এর পেটেন্ট — ১৮৮৮', d:'৩ জানুয়ারি ১৮৮৮ মারভিন স্টোন কাগজের পানীয়-নল (স্ট্র) এর পেটেন্ট পান — আজকের কাগজের স্ট্র-এর শুরু সেখানেই।' },
+{ g:'1-4', h: null, b: null, t:'কোল্ট রিভলবারের প্রথম বড় অর্ডার — ১৮৪৭', d:'৪ জানুয়ারি ১৮৪৭ মার্কিন সরকার স্যামুয়েল কোল্টের কাছ থেকে ১,০০০টি রিভলবার কেনার আদেশ দেয় — কোল্টের অস্ত্র কারখানার ঘুরে দাঁড়ানোর শুরু।' },
+{ g:'1-4', h: null, b: null, t:'জনসনের "গ্রেট সোসাইটি" ভাষণ — ১৯৬৫', d:'৪ জানুয়ারি ১৯৬৫ প্রেসিডেন্ট লিন্ডন জনসন "গ্রেট সোসাইটি" কর্মসূচি ঘোষণা করেন — দারিদ্র্য দূরীকরণ ও নাগরিক অধিকার এর মূল লক্ষ্য ছিল।' },
+{ g:'1-5', h: null, b: null, t:'জার্মানিতে স্পার্টাকাস বিদ্রোহ — ১৯১৯', d:'৫ জানুয়ারি ১৯১৯ বার্লিনে বামপন্থী স্পার্টাকাস বিদ্রোহ শুরু হয় — প্রথম বিশ্বযুদ্ধের পর জার্মানিতে বিপ্লবের চেষ্টা ব্যর্থ হয়।' },
+{ g:'1-5', h: null, b: null, t:'গোল্ডেন গেট ব্রিজ নির্মাণ শুরু — ১৯৩৩', d:'৫ জানুয়ারি ১৯৩৩ সান ফ্রান্সিসকোতে গোল্ডেন গেট ব্রিজের নির্মাণকাজ শুরু হয় — চার বছরে শেষ হয় এই বিখ্যাত সেতু।' },
+{ g:'1-6', h: null, b: null, t:'জোয়ান অফ আর্কের জন্ম — ১৪১২', d:'৬ জানুয়ারি ১৪১২ (আনুমানিক) ফ্রান্সে জন্ম নেন জোয়ান অফ আর্ক — শত বছরের যুদ্ধে ফ্রান্সকে নেতৃত্ব দেওয়া এই কিশোরী পরে সন্ত ঘোষিত হন।' },
+{ g:'1-6', h: null, b: null, t:'নিউ মেক্সিকো অঙ্গরাজ্য — ১৯১২', d:'৬ জানুয়ারি ১৯১২ নিউ মেক্সিকো যুক্তরাষ্ট্রের ৪৭তম অঙ্গরাজ্য হয়।' },
+{ g:'1-7', h: null, b: null, t:'গ্যালিলিও বৃহস্পতির চাঁদ দেখেন — ১৬১০', d:'৭ জানুয়ারি ১৬১০ গ্যালিলিও দূরবিনে বৃহস্পতির চারটি চাঁদ দেখেন — পৃথিবীকেন্দ্রিক মহাবিশ্বের ধারণায় বড় আঘাত আসে।' },
+{ g:'1-7', h: null, b: null, t:'প্রথম ট্রান্সআটলান্টিক টেলিফোন কল — ১৯২৭', d:'৭ জানুয়ারি ১৯২৭ নিউইয়র্ক থেকে লন্ডনে প্রথম আটলান্টিক-পারের টেলিফোন কল হয় — মহাদেশ দুইটি কণ্ঠস্বরে যুক্ত হয়।' },
+{ g:'1-8', h: null, b: null, t:'মোনাকো প্রতিষ্ঠা — ১২৯৭', d:'৮ জানুয়ারি ১২৯৭ ফ্রাঁসোয়া গ্রিমাল্ডি মোনাকোর দুর্গ দখল করেন — গ্রিমাল্ডি পরিবারের শাসনের শুরু, আজও তারাই মোনাকোর শাসক।' },
+{ g:'1-8', h: null, b: null, t:'নিউ অরলিন্সের যুদ্ধ — ১৮১৫', d:'৮ জানুয়ারি ১৮১৫ অ্যান্ড্রু জ্যাকসনের নেতৃত্বে মার্কিন বাহিনী নিউ অরলিন্সে ব্রিটিশদের হারায় — শান্তিচুক্তি আগেই হলেও খবর পৌঁছায়নি।' },
+{ g:'1-9', h: null, b: null, t:'কেপটাউনে ব্রিটিশ দখল — ১৮০৬', d:'৯ জানুয়ারি ১৮০৬ ব্রিটিশ বাহিনী কেপটাউন দখল করে — দক্ষিণ আফ্রিকায় ব্রিটিশ শাসনের স্থায়ী শুরু হয়।' },
+{ g:'1-9', h: null, b: null, t:'লুজন অভিযান শুরু — ১৯৪৫', d:'৯ জানুয়ারি ১৯৪৫ ম্যাকআর্থারের নেতৃত্বে মার্কিন বাহিনী ফিলিপাইনের লুজন দ্বীপে নামে — ফিলিপাইন পুনরুদ্ধারের অভিযান শুরু হয়।' },
+{ g:'1-10', h: null, b: null, t:'লন্ডনে প্রথম ভূগর্ভস্থ রেল — ১৮৬৩', d:'১০ জানুয়ারি ১৮৬৩ লন্ডনে বিশ্বের প্রথম ভূগর্ভস্থ রেল (আন্ডারগ্রাউন্ড) চালু হয় — প্যাডিংটন থেকে ফ্যারিংডন পর্যন্ত চলে প্রথম ট্রেন।' },
+{ g:'1-10', h: null, b: null, t:'জাতিসংঘ সাধারণ পরিষদের প্রথম অধিবেশন — ১৯৪৬', d:'১০ জানুয়ারি ১৯৪৬ লন্ডনে জাতিসংঘের সাধারণ পরিষদের প্রথম অধিবেশন বসে — যুদ্ধের পর বিশ্বশান্তির নতুন সংস্থার যাত্রা শুরু হয়।' },
+{ g:'1-11', h: null, b: null, t:'ইংল্যান্ডে প্রথম রাষ্ট্রীয় লটারি — ১৫৬৯', d:'১১ জানুয়ারি ১৫৬৯ ইংল্যান্ডে প্রথম রাষ্ট্রীয় লটারির ড্র শুরু হয় — সেন্ট পলস গির্জার সামনে টিকিট বিক্রি হয়।' },
+{ g:'1-11', h: null, b: null, t:'ধূমপান সতর্কতা প্রতিবেদন — ১৯৬৪', d:'১১ জানুয়ারি ১৯৬৪ মার্কিন সার্জন জেনারেল ঘোষণা দেন — ধূমপান ফুসফুসের ক্যানসারের কারণ, ধূমপানবিরোধী আন্দোলনের মোড় ঘোরে।' },
+{ g:'1-12', h: null, b: null, t:'অ্যাংলো-জুলু যুদ্ধ শুরু — ১৮৭৯', d:'১২ জানুয়ারি ১৮৭৯ ব্রিটিশ বাহিনী জুলু রাজ্যে প্রবেশ করে — অ্যাংলো-জুলু যুদ্ধের শুরু হয়।' },
+{ g:'1-12', h: null, b: null, t:'হাইতি ভূমিকম্প — ২০১০', d:'১২ জানুয়ারি ২০১০ হাইতিতে ভয়াবহ ভূমিকম্পে দুই লাখের বেশি মানুষের মৃত্যু হয় — রাজধানী পোর্ট-অ-প্রিন্স ধ্বংসস্তূপে পরিণত হয়।' },
+{ g:'1-13', h: null, b: null, t:'জোলার "আমি অভিযুক্ত করছি" — ১৮৯৮', d:'১৩ জানুয়ারি ১৮৯৮ এমিল জোলা "জাকুজ" (আমি অভিযুক্ত করছি) খোলা চিঠি প্রকাশ করেন — ড্রেফাস মামলায় সেনাবাহিনীর অন্যায়ের বিরুদ্ধে এই চিঠি ইতিহাস বদলে দেয়।' },
+{ g:'1-13', h: null, b: null, t:'মিকি মাউস কমিক স্ট্রিপে — ১৯৩০', d:'১৩ জানুয়ারি ১৯৩০ মিকি মাউস প্রথমবার সংবাদপত্রের কমিক স্ট্রিপে আসে — ডিজনির এই চরিত্র ঘরে ঘরে পৌঁছে যায়।' },
+{ g:'1-14', h: null, b: null, t:'কানেকটিকাটের মৌলিক আদেশ — ১৬৩৯', d:'১৪ জানুয়ারি ১৬৩৯ কানেকটিকাটে "ফান্ডামেন্টাল অর্ডারস" গৃহীত হয় — অনেকে একে আধুনিক বিশ্বের প্রথম লিখিত সংবিধান বলে মনে করেন।' },
+{ g:'1-14', h: null, b: null, t:'কাসাব্লাঙ্কা সম্মেলন — ১৯৪৩', d:'১৪ জানুয়ারি ১৯৪৩ কাসাব্লাঙ্কায় রুজভেল্ট ও চার্চিলের সম্মেলন শুরু হয় — অক্ষশক্তির "নিঃশর্ত আত্মসমর্পণ" দাবির সিদ্ধান্ত হয়।' },
+{ g:'1-15', h: null, b: null, t:'রানি প্রথম এলিজাবেথের অভিষেক — ১৫৫৯', d:'১৫ জানুয়ারি ১৫৫৯ এলিজাবেথ প্রথম ইংল্যান্ডের রানি হিসেবে মুকুট পরেন — তার ৪৫ বছরের শাসনকে ইংল্যান্ডের স্বর্ণযুগ বলা হয়।' },
+{ g:'1-15', h: null, b: null, t:'মার্টিন লুথার কিং জুনিয়রের জন্ম — ১৯২৯', d:'১৫ জানুয়ারি ১৯২৯ জর্জিয়ায় জন্ম নেন মার্টিন লুথার কিং জুনিয়র — অহিংস নাগরিক অধিকার আন্দোলনের নেতা, নোবেল শান্তি পুরস্কার বিজয়ী।' },
+{ g:'1-16', h: null, b: null, t:'মদ নিষেধাজ্ঞার সংশোধনী অনুমোদন — ১৯১৯', d:'১৬ জানুয়ারি ১৯১৯ যুক্তরাষ্ট্রে ১৮তম সংশোধনী অনুমোদিত হয় — মদ নিষেধাজ্ঞার (Prohibition) পথ খুলে যায়।' },
+{ g:'1-16', h: null, b: null, t:'শাহের ইরান ত্যাগ — ১৯৭৯', d:'১৬ জানুয়ারি ১৯৭৯ গণবিক্ষোভের মুখে ইরানের শাহ মোহাম্মদ রেজা পাহলভি দেশ ছেড়ে পালান — দুই সপ্তাহ পর ইসলামি বিপ্লবের বিজয় হয়।' },
+{ g:'1-17', h: null, b: null, t:'কুক আন্টার্কটিক বৃত্ত অতিক্রম — ১৭৭৩', d:'১৭ জানুয়ারি ১৭৭৩ ক্যাপ্টেন জেমস কুক প্রথম মানুষ হিসেবে আন্টার্কটিক বৃত্ত অতিক্রম করেন — দক্ষিণ মহাদেশের খোঁজে তার অভিযান চলে।' },
+{ g:'1-17', h: null, b: null, t:'জাতিসংঘ নিরাপত্তা পরিষদের প্রথম বৈঠক — ১৯৪৬', d:'১৭ জানুয়ারি ১৯৪৬ জাতিসংঘ নিরাপত্তা পরিষদের প্রথম বৈঠক বসে — বিশ্বশান্তি রক্ষার সর্বোচ্চ এই সংস্থার কাজ শুরু হয়।' },
+{ g:'1-18', h: null, b: null, t:'কুক হাওয়াই পৌঁছান — ১৭৭৮', d:'১৮ জানুয়ারি ১৭৭৮ ক্যাপ্টেন কুক হাওয়াই দ্বীপে পৌঁছান — ইউরোপীয়দের কাছে হাওয়াই পরিচিত হয়, তিনি এর নাম দেন স্যান্ডউইচ দ্বীপপুঞ্জ।' },
+{ g:'1-18', h: null, b: null, t:'প্রথম বিমান থেকে জাহাজে অবতরণ — ১৯১১', d:'১৮ জানুয়ারি ১৯১১ ইউজিন এলি প্রথমবার চলন্ত জাহাজের ডেকে বিমান নামান — বিমানবাহী রণতরীর যুগের সূচনা হয়।' },
+{ g:'1-19', h: null, b: null, t:'ব্রিটিশরা এডেন দখল — ১৮৩৯', d:'১৯ জানুয়ারি ১৮৩৯ ব্রিটিশ বাহিনী ইয়েমেনের এডেন বন্দর দখল করে — প্রায় ১৩০ বছর এডেন ব্রিটিশদের হাতে থাকে।' },
+{ g:'1-19', h: null, b: null, t:'ব্রিটেনে প্রথম জেপেলিন হামলা — ১৯১৫', d:'১৯ জানুয়ারি ১৯১৫ প্রথম বিশ্বযুদ্ধে জার্মান জেপেলিন বিমান ব্রিটেনে প্রথম বোমা ফেলে — আকাশপথে বোমা হামলার যুগ শুরু হয়।' },
+{ g:'1-20', h: null, b: null, t:'রুজভেল্টের প্রথম ২০ জানুয়ারি শপথ — ১৯৩৭', d:'২০ জানুয়ারি ১৯৩৭ ফ্রাঙ্কলিন রুজভেল্ট প্রথমবার ২০ জানুয়ারি প্রেসিডেন্টের শপথ নেন — নতুন সংশোধনীর ফলে শপথের তারিখ বদলে যায়।' },
+{ g:'1-20', h: null, b: null, t:'কেনেডির "জিজ্ঞেস কোরো না" ভাষণ — ১৯৬১', d:'২০ জানুয়ারি ১৯৬১ জন এফ কেনেডি শপথ নিয়ে বলেন — "দেশ তোমার জন্য কী করতে পারে, তা জিজ্ঞেস কোরো না; তুমি দেশের জন্য কী করতে পারো, তা জিজ্ঞেস করো।"' },
+{ g:'1-21', h: null, b: null, t:'লেনিনের মৃত্যু — ১৯২৪', d:'২১ জানুয়ারি ১৯২৪ ভ্লাদিমির লেনিন মারা যান — সোভিয়েত ইউনিয়নের নেতৃত্ব নিয়ে ক্ষমতার লড়াই শুরু হয়, শেষে স্তালিন জয়ী হন।' },
+{ g:'1-21', h: null, b: null, t:'কনকর্ডের প্রথম বাণিজ্যিক উড্ডয়ন — ১৯৭৬', d:'২১ জানুয়ারি ১৯৭৬ সুপারসনিক যাত্রীবাহী বিমান কনকর্ডের প্রথম বাণিজ্যিক উড্ডয়ন হয় — লন্ডন-বাহরাইন ও প্যারিস-রিও রুটে চলে এটি।' },
+{ g:'1-22', h: null, b: null, t:'রো বনাম ওয়েড মামলার রায় — ১৯৭৩', d:'২২ জানুয়ারি ১৯৭৩ মার্কিন সুপ্রিম কোর্ট রো বনাম ওয়েড মামলায় গর্ভপাতের অধিকারের পক্ষে রায় দেয় — প্রায় ৫০ বছর পর ২০২২ সালে এই রায় বাতিল হয়।' },
+{ g:'1-22', h: null, b: null, t:'বোয়িং ৭৪৭ প্রথম বাণিজ্যিক উড্ডয়ন — ১৯৭০', d:'২২ জানুয়ারি ১৯৭০ প্যান অ্যামের বোয়িং ৭৪৭ প্রথম বাণিজ্যিক ফ্লাইটে ওড়ে — "জাম্বো জেট" যুগের শুরু হয়।' },
+{ g:'1-23', h: null, b: null, t:'স্কটল্যান্ডের রিজেন্ট মোরে হত্যা — ১৫৭০', d:'২৩ জানুয়ারি ১৫৭০ স্কটল্যান্ডের রিজেন্ট মোরে গুলিতে নিহত হন — আগ্নেয়াস্ত্রে কোনো সরকারপ্রধানের প্রথম হত্যাকাণ্ড বলে ধরা হয়।' },
+{ g:'1-23', h: null, b: null, t:'জেরুজালেমকে রাজধানী ঘোষণা — ১৯৫০', d:'২৩ জানুয়ারি ১৯৫০ ইসরায়েলের পার্লামেন্ট জেরুজালেমকে রাজধানী ঘোষণা করে — এই ঘোষণা আজও আন্তর্জাতিক বিতর্কের বিষয়।' },
+{ g:'1-24', h: null, b: null, t:'উইনস্টন চার্চিলের মৃত্যু — ১৯৬৫', d:'২৪ জানুয়ারি ১৯৬৫ দ্বিতীয় বিশ্বযুদ্ধের ব্রিটিশ প্রধানমন্ত্রী উইনস্টন চার্চিল মারা যান — রাষ্ট্রীয় মর্যাদায় তার শেষকৃত্য হয়।' },
+{ g:'1-24', h: null, b: null, t:'প্রথম অ্যাপল ম্যাকিনটোশ বিক্রি — ১৯৮৪', d:'২৪ জানুয়ারি ১৯৮৪ অ্যাপলের ম্যাকিনটোশ কম্পিউটার বাজারে আসে — মাউস ও গ্রাফিকাল স্ক্রিন নিয়ে ব্যক্তিগত কম্পিউটারের নতুন যুগ শুরু হয়।' },
+{ g:'1-25', h: null, b: null, t:'প্রথম ট্রান্সকন্টিনেন্টাল টেলিফোন কল — ১৯১৫', d:'২৫ জানুয়ারি ১৯১৫ নিউইয়র্ক থেকে সান ফ্রান্সিসকোতে প্রথম মহাদেশ-পারের টেলিফোন কল হয় — গ্রাহাম বেল নিজে এই কলে কথা বলেন।' },
+{ g:'1-25', h: null, b: null, t:'মিশরে ২৫ জানুয়ারি বিপ্লব শুরু — ২০১১', d:'২৫ জানুয়ারি ২০১১ মিশরে হোসনি মোবারকের বিরুদ্ধে গণবিক্ষোভ শুরু হয় — ১৮ দিনের আন্দোলনে মোবারকের পতন হয়।' },
+{ g:'1-26', h: null, b: null, t:'অস্ট্রেলিয়ায় প্রথম নৌবহর — ১৭৮৮', d:'২৬ জানুয়ারি ১৭৮৮ প্রথম নৌবহর সিডনি কোভে পৌঁছায় — এই দিনটি অস্ট্রেলিয়া দিবস হিসেবে পালিত হয়।' },
+{ g:'1-26', h: null, b: null, t:'মিশিগান অঙ্গরাজ্য — ১৮৩৭', d:'২৬ জানুয়ারি ১৮৩৭ মিশিগান যুক্তরাষ্ট্রের ২৬তম অঙ্গরাজ্য হয়।' },
+{ g:'1-27', h: null, b: null, t:'এডিসনের বৈদ্যুতিক বাতির পেটেন্ট — ১৮৮০', d:'২৭ জানুয়ারি ১৮৮০ টমাস এডিসন বৈদ্যুতিক বাতির পেটেন্ট পান — ঘরে ঘরে বৈদ্যুতিক আলোর যুগ শুরু হয়।' },
+{ g:'1-27', h: null, b: null, t:'অ্যাপোলো ১ অগ্নিকাণ্ড — ১৯৬৭', d:'২৭ জানুয়ারি ১৯৬৭ মহড়ার সময় অ্যাপোলো ১ যানে আগুন লেগে তিন নভোচারীর মৃত্যু হয় — নাসার চন্দ্র অভিযান থমকে যায়, পরে নিরাপত্তা বদলে যায়।' },
+{ g:'1-28', h: null, b: null, t:'প্যারিসের পতন — ১৮৭১', d:'২৮ জানুয়ারি ১৮৭১ ফ্রাঙ্কো-প্রুশিয়ান যুদ্ধে প্যারিসের পতনের পর যুদ্ধবিরতি হয় — ফ্রান্সে দ্বিতীয় সাম্রাজ্যের অবসান ঘটে।' },
+{ g:'1-28', h: null, b: null, t:'চ্যালেঞ্জার মহাকাশযান বিস্ফোরণ — ১৯৮৬', d:'২৮ জানুয়ারি ১৯৮৬ উৎক্ষেপণের ৭৩ সেকেন্ড পর চ্যালেঞ্জার মহাকাশযান বিস্ফোরিত হয় — সাত নভোচারীর সবাই নিহত হন।' },
+{ g:'1-29', h: null, b: null, t:'পোর "দ্য রেভেন" প্রকাশ — ১৮৪৫', d:'২৯ জানুয়ারি ১৮৪৫ এডগার অ্যালান পোর কবিতা "দ্য রেভেন" প্রকাশিত হয় — "নেভারমোর" লাইনটি দিয়ে পো রাতারাতি বিখ্যাত হন।' },
+{ g:'1-29', h: null, b: null, t:'ডিজনির "স্লিপিং বিউটি" মুক্তি — ১৯৫৯', d:'২৯ জানুয়ারি ১৯৫৯ ওয়াল্ট ডিজনির "স্লিপিং বিউটি" মুক্তি পায় — ডিজনির ক্লাসিক রাজকন্যা ছবিগুলোর একটি।' },
+{ g:'1-30', h: null, b: null, t:'হিটলার জার্মানির চ্যান্সেলর — ১৯৩৩', d:'৩০ জানুয়ারি ১৯৩৩ অ্যাডলফ হিটলার জার্মানির চ্যান্সেলর হন — নাৎসি শাসনের সূচনা, যা দ্বিতীয় বিশ্বযুদ্ধ ও হলোকস্টের দিকে নিয়ে যায়।' },
+{ g:'1-30', h: null, b: null, t:'বিটলসের শেষ প্রকাশ্য কনসার্ট — ১৯৬৯', d:'৩০ জানুয়ারি ১৯৬৯ বিটলস লন্ডনে তাদের অফিসের ছাদে শেষ প্রকাশ্য কনসার্ট করে — "রুফটপ কনসার্ট" নামে বিখ্যাত এই পরিবেশনা।' },
+{ g:'1-31', h: null, b: null, t:'তেত আক্রমণ — ১৯৬৮', d:'৩১ জানুয়ারি ১৯৬৮ ভিয়েতনাম যুদ্ধে উত্তর ভিয়েতনাম ও ভিয়েত কং তেত আক্রমণ শুরু করে — যুদ্ধের মোড় ঘুরিয়ে দেওয়া এই আক্রমণ।' },
+{ g:'1-31', h: null, b: null, t:'এক্সপ্লোরার ১ উৎক্ষেপণ — ১৯৫৮', d:'৩১ জানুয়ারি ১৯৫৮ যুক্তরাষ্ট্রের প্রথম কৃত্রিম উপগ্রহ এক্সপ্লোরার ১ উৎক্ষেপণ হয় — মহাকাশ প্রতিযোগিতায় যুক্তরাষ্ট্রের প্রবেশ।' },
+{ g:'2-1', h: null, b: null, t:'অক্সফোর্ড অভিধানের প্রথম খণ্ড — ১৮৮৪', d:'১ ফেব্রুয়ারি ১৮৮৪ অক্সফোর্ড ইংরেজি অভিধানের প্রথম খণ্ড প্রকাশিত হয় — A থেকে Ant পর্যন্ত, প্রায় ৪৪ বছরের কাজের শুরু।' },
+{ g:'2-1', h: null, b: null, t:'কলাম্বিয়া মহাকাশযান দুর্ঘটনা — ২০০৩', d:'১ ফেব্রুয়ারি ২০০৩ ফেরার পথে কলাম্বিয়া মহাকাশযান ভেঙে পড়ে — সাত নভোচারীর সবাই নিহত হন, শাটল কর্মসূচি দুই বছর বন্ধ থাকে।' },
+{ g:'2-2', h: null, b: null, t:'গুয়াদালুপে হিডালগো চুক্তি — ১৮৪৮', d:'২ ফেব্রুয়ারি ১৮৪৮ চুক্তিতে মেক্সিকো-আমেরিকা যুদ্ধ শেষ হয় — ক্যালিফোর্নিয়াসহ বিশাল ভূখণ্ড যুক্তরাষ্ট্রের হাতে যায়।' },
+{ g:'2-2', h: null, b: null, t:'স্টালিনগ্রাদে জার্মান আত্মসমর্পণ — ১৯৪৩', d:'২ ফেব্রুয়ারি ১৯৪৩ স্টালিনগ্রাদে জার্মান বাহিনী আত্মসমর্পণ করে — দ্বিতীয় বিশ্বযুদ্ধের পূর্ব ফ্রন্টের মোড় ঘুরে যায়।' },
+{ g:'2-3', h: null, b: null, t:'সুলতান দ্বিতীয় মুহাম্মদ সিংহাসনে — ১৪৫১', d:'৩ ফেব্রুয়ারি ১৪৫১ দ্বিতীয় মুহাম্মদ (ফাতিহ) উসমানি সিংহাসনে বসেন — দুই বছর পর তিনি কনস্টান্টিনোপল জয় করেন।' },
+{ g:'2-3', h: null, b: null, t:'"দ্য ডে দ্য মিউজিক ডায়েড" — ১৯৫৯', d:'৩ ফেব্রুয়ারি ১৯৫৯ বিমান দুর্ঘটনায় বাডি হলি, রিচি ভ্যালেন্স ও বিগ বপার নিহত হন — এই দিনটিকে "যেদিন সংগীত মরে গেল" বলা হয়।' },
+{ g:'2-4', h: null, b: null, t:'প্রথম মার্কিন রাষ্ট্রপতি নির্বাচন — ১৭৮৯', d:'৪ ফেব্রুয়ারি ১৭৮৯ ইলেক্টোরাল কলেজ সর্বসম্মতভাবে জর্জ ওয়াশিংটনকে প্রথম প্রেসিডেন্ট নির্বাচিত করে।' },
+{ g:'2-4', h: null, b: null, t:'ফেসবুক চালু — ২০০৪', d:'৪ ফেব্রুয়ারি ২০০৪ হার্ভার্ডের ছাত্রাবাস থেকে ফেসবুক চালু হয় — বিশ্বের সবচেয়ে বড় সামাজিক যোগাযোগমাধ্যমের যাত্রা শুরু।' },
+{ g:'2-5', h: null, b: null, t:'মেক্সিকোর সংবিধান — ১৯১৭', d:'৫ ফেব্রুয়ারি ১৯১৭ মেক্সিকোর নতুন সংবিধান গৃহীত হয় — ভূমি সংস্কার ও শ্রমিক অধিকারের প্রতিশ্রুতি ছিল এতে।' },
+{ g:'2-5', h: null, b: null, t:'অ্যাপোলো ১৪ চাঁদে অবতরণ — ১৯৭১', d:'৫ ফেব্রুয়ারি ১৯৭১ অ্যাপোলো ১৪ চাঁদে নামে — অ্যালান শেপার্ড চাঁদের বুকে গলফ খেলেন বলে বিখ্যাত।' },
+{ g:'2-6', h: null, b: null, t:'ওয়াইতাঙ্গি চুক্তি — ১৮৪০', d:'৬ ফেব্রুয়ারি ১৮৪০ নিউজিল্যান্ডে মাওরি প্রধানরা ব্রিটিশদের সাথে ওয়াইতাঙ্গি চুক্তি করেন — নিউজিল্যান্ডের প্রতিষ্ঠা-দলিল ধরা হয়।' },
+{ g:'2-6', h: null, b: null, t:'ইন্টিগ্রেটেড সার্কিটের পেটেন্ট আবেদন — ১৯৫৯', d:'৬ ফেব্রুয়ারি ১৯৫৯ জ্যাক কিলবি ইন্টিগ্রেটেড সার্কিটের পেটেন্টের আবেদন করেন — আধুনিক কম্পিউটার চিপের জন্ম।' },
+{ g:'2-7', h: null, b: null, t:'ফ্লোরেন্সে "বনফায়ার অফ দ্য ভ্যানিটিজ" — ১৪৯৭', d:'৭ ফেব্রুয়ারি ১৪৯৭ ফ্লোরেন্সে সাভোনারোলার অনুসারীরা বিলাসী জিনিসপত্র পুড়িয়ে দেয় — রেনেসাঁসের বিরুদ্ধে ধর্মীয় প্রতিক্রিয়ার চরম ঘটনা।' },
+{ g:'2-7', h: null, b: null, t:'সোভিয়েত কমিউনিস্ট পার্টির একচেটিয়া শেষ — ১৯৯০', d:'৭ ফেব্রুয়ারি ১৯৯০ সোভিয়েত কমিউনিস্ট পার্টি একদলীয় শাসনের একচেটিয়া অধিকার ছাড়তে সম্মত হয় — বহুদলীয় রাজনীতির দরজা খোলে।' },
+{ g:'2-8', h: null, b: null, t:'ইরাকে বাথ পার্টির ক্ষমতা দখল — ১৯৬৩', d:'৮ ফেব্রুয়ারি ১৯৬৩ ইরাকে সামরিক অভ্যুত্থানে বাথ পার্টি ক্ষমতায় আসে — আবদুল করিম কাসেমের শাসনের অবসান হয়।' },
+{ g:'2-8', h: null, b: null, t:'স্কাইল্যাব মহাকাশচারীদের প্রত্যাবর্তন — ১৯৭৪', d:'৮ ফেব্রুয়ারি ১৯৭৪ স্কাইল্যাবের শেষ দল পৃথিবীতে ফেরে — ৮৪ দিন মহাকাশে থাকার রেকর্ড গড়ে তারা।' },
+{ g:'2-9', h: null, b: null, t:'জন কুইন্সি অ্যাডামস প্রেসিডেন্ট নির্বাচিত — ১৮২৫', d:'৯ ফেব্রুয়ারি ১৮২৫ হাউস অফ রিপ্রেজেন্টেটিভস জন কুইন্সি অ্যাডামসকে প্রেসিডেন্ট নির্বাচিত করে — ভোটে অ্যান্ড্রু জ্যাকসন এগিয়ে থাকলেও ইলেক্টোরাল ভোটে কেউ জেতেনি।' },
+{ g:'2-9', h: null, b: null, t:'বিটলসের এড সুলিভান শো — ১৯৬৪', d:'৯ ফেব্রুয়ারি ১৯৬৪ বিটলস মার্কিন টিভির এড সুলিভান শোতে গান গায় — প্রায় ৭ কোটি মানুষ দেখে, বিটলম্যানিয়া আমেরিকায় ছড়িয়ে পড়ে।' },
+{ g:'2-10', h: null, b: null, t:'প্যারিস চুক্তি — সাত বছরের যুদ্ধ শেষ — ১৭৬৩', d:'১০ ফেব্রুয়ারি ১৭৬৩ প্যারিস চুক্তিতে সাত বছরের যুদ্ধ শেষ হয় — ফ্রান্স কানাডা ব্রিটেনের হাতে ছেড়ে দেয়।' },
+{ g:'2-10', h: null, b: null, t:'ডিপ ব্লু কাসপারভকে হারায় — ১৯৯৬', d:'১০ ফেব্রুয়ারি ১৯৯৬ আইবিএমের ডিপ ব্লু কম্পিউটার বিশ্ব দাবা চ্যাম্পিয়ন গ্যারি কাসপারভকে এক গেমে হারায় — মানুষের বিরুদ্ধে মেশিনের প্রথম এমন জয়।' },
+{ g:'2-11', h: null, b: null, t:'টমাস এডিসনের জন্ম — ১৮৪৭', d:'১১ ফেব্রুয়ারি ১৮৪৭ ওহাইওতে জন্ম নেন টমাস এডিসন — বৈদ্যুতিক বাতি, ফোনোগ্রাফসহ ১,০৯৩টি পেটেন্টের মালিক।' },
+{ g:'2-11', h: null, b: null, t:'লুর্দেসে প্রথম দর্শন — ১৮৫৮', d:'১১ ফেব্রুয়ারি ১৮৫৮ বার্নাডেট সুবিরু লুর্দেসে প্রথম দর্শন পান বলে জানান — লুর্দেস ক্যাথলিক তীর্থস্থানে পরিণত হয়।' },
+{ g:'2-12', h: null, b: null, t:'আব্রাহাম লিংকনের জন্ম — ১৮০৯', d:'১২ ফেব্রুয়ারি ১৮০৯ কেন্টাকিতে জন্ম নেন আব্রাহাম লিংকন — দাসপ্রথা বিলোপ ও গৃহযুদ্ধে ইউনিয়ন রক্ষার নেতা।' },
+{ g:'2-12', h: null, b: null, t:'ক্লিনটনের অভিশংসন খারিজ — ১৯৯৯', d:'১২ ফেব্রুয়ারি ১৯৯৯ মার্কিন সিনেট প্রেসিডেন্ট বিল ক্লিনটনকে অভিশংসনের অভিযোগ থেকে খালাস দেয়।' },
+{ g:'2-13', h: null, b: null, t:'গ্যালিলিও রোমে বিচারের মুখোমুখি — ১৬৩৩', d:'১৩ ফেব্রুয়ারি ১৬৩৩ গ্যালিলিও রোমে পৌঁছান ইনকুইজিশনের বিচারের মুখোমুখি হতে — সূর্যকেন্দ্রিক তত্ত্বের জন্য তাকে দোষী সাব্যস্ত করা হয়।' },
+{ g:'2-13', h: null, b: null, t:'ড্রেসডেনে বোমা হামলা — ১৯৪৫', d:'১৩ ফেব্রুয়ারি ১৯৪৫ মিত্রবাহিনীর বোমা হামলায় জার্মান শহর ড্রেসডেন ধ্বংসস্তূপে পরিণত হয় — হাজার হাজার বেসামরিক মানুষের মৃত্যু হয়।' },
+{ g:'2-14', h: null, b: null, t:'অরেগন অঙ্গরাজ্য — ১৮৫৯', d:'১৪ ফেব্রুয়ারি ১৮৫৯ অরেগন যুক্তরাষ্ট্রের ৩৩তম অঙ্গরাজ্য হয়।' },
+{ g:'2-14', h: null, b: null, t:'ইউটিউব চালু — ২০০৫', d:'১৪ ফেব্রুয়ারি ২০০৫ ইউটিউবের ডোমেইন চালু হয় — বিশ্বের সবচেয়ে বড় ভিডিও প্ল্যাটফর্মের যাত্রা শুরু।' },
+{ g:'2-15', h: null, b: null, t:'ইউএসএস মেইন বিস্ফোরণ — ১৮৯৮', d:'১৫ ফেব্রুয়ারি ১৮৯৮ হাভানা বন্দরে মার্কিন যুদ্ধজাহাজ মেইন বিস্ফোরিত হয় — এর জেরে স্পেন-আমেরিকা যুদ্ধ শুরু হয়।' },
+{ g:'2-15', h: null, b: null, t:'ইরাক যুদ্ধের বিরুদ্ধে বিশ্বব্যাপী বিক্ষোভ — ২০০৩', d:'১৫ ফেব্রুয়ারি ২০০৩ বিশ্বের শত শত শহরে ইরাক যুদ্ধের বিরুদ্ধে কোটি মানুষ রাস্তায় নামে — ইতিহাসের অন্যতম বড় একদিনের বিক্ষোভ।' },
+{ g:'2-16', h: null, b: null, t:'ফিদেল কাস্ত্রো কিউবার প্রধানমন্ত্রী — ১৯৫৯', d:'১৬ ফেব্রুয়ারি ১৯৫৯ ফিদেল কাস্ত্রো কিউবার প্রধানমন্ত্রী হন — প্রায় পাঁচ দশক কিউবার নেতৃত্ব দেন তিনি।' },
+{ g:'2-16', h: null, b: null, t:'প্রথম ৯১১ জরুরি কল — ১৯৬৮', d:'১৬ ফেব্রুয়ারি ১৯৬৮ আলাবামার হ্যালিভিলে প্রথম ৯১১ জরুরি কল করা হয় — বিশ্বজুড়ে জরুরি নম্বরের মডেল হয়ে ওঠে।' },
+{ g:'2-17', h: null, b: null, t:'হানলি সাবমেরিনের হামলা — ১৮৬৪', d:'১৭ ফেব্রুয়ারি ১৮৬৪ কনফেডারেট সাবমেরিন হানলি প্রথমবার সাবমেরিন থেকে যুদ্ধজাহাজ ডুবিয়ে দেয় — নিজেও ফেরার পথে ডুবে যায়।' },
+{ g:'2-17', h: null, b: null, t:'চীন-ভিয়েতনাম যুদ্ধ শুরু — ১৯৭৯', d:'১৭ ফেব্রুয়ারি ১৯৭৯ চীন ভিয়েতনামে হামলা চালায় — এক মাসের এই সীমান্ত যুদ্ধে দুই পক্ষেরই ব্যাপক ক্ষয়ক্ষতি হয়।' },
+{ g:'2-18', h: null, b: null, t:'"হাকলবেরি ফিন" প্রকাশ — ১৮৮৫', d:'১৮ ফেব্রুয়ারি ১৮৮৫ মার্ক টোয়েনের "অ্যাডভেঞ্চারস অফ হাকলবেরি ফিন" প্রকাশিত হয় — মার্কিন সাহিত্যের অন্যতম শ্রেষ্ঠ উপন্যাস ধরা হয়।' },
+{ g:'2-18', h: null, b: null, t:'এফবিআই এজেন্ট হ্যানসেন গ্রেপ্তার — ২০০১', d:'১৮ ফেব্রুয়ারি ২০০১ এফবিআই এজেন্ট রবার্ট হ্যানসেন সোভিয়েত/রুশদের হয়ে গুপ্তচরবৃত্তির অভিযোগে গ্রেপ্তার হন — মার্কিন ইতিহাসের অন্যতম বড় গুপ্তচর কেলেঙ্কারি।' },
+{ g:'2-19', h: null, b: null, t:'গ্যালিপলি অভিযানে নৌ হামলা — ১৯১৫', d:'১৯ ফেব্রুয়ারি ১৯১৫ প্রথম বিশ্বযুদ্ধে মিত্রবাহিনী গ্যালিপলিতে নৌ হামলা শুরু করে — পরে স্থল অভিযান ভয়াবহ ব্যর্থতায় শেষ হয়।' },
+{ g:'2-19', h: null, b: null, t:'রুজভেল্টের নির্বাহী আদেশ ৯০৬৬ — ১৯৪২', d:'১৯ ফেব্রুয়ারি ১৯৪২ রুজভেল্টের আদেশে জাপানি-আমেরিকানদের বন্দিশিবিরে পাঠানো শুরু হয় — যুদ্ধকালীন নাগরিক অধিকার লঙ্ঘনের কালো অধ্যায়।' },
+{ g:'2-20', h: null, b: null, t:'মাউন্টব্যাটেন শেষ ভাইসরয় — ১৯৪৭', d:'২০ ফেব্রুয়ারি ১৯৪৭ লর্ড মাউন্টব্যাটেনকে ভারতের শেষ ভাইসরয় হিসেবে ঘোষণা করা হয় — ভারত বিভাগ ও স্বাধীনতার পথ তৈরি হয়।' },
+{ g:'2-20', h: null, b: null, t:'মির মহাকাশ স্টেশন উৎক্ষেপণ — ১৯৮৬', d:'২০ ফেব্রুয়ারি ১৯৮৬ সোভিয়েত মির মহাকাশ স্টেশন উৎক্ষেপণ হয় — ১৫ বছর ধরে মহাকাশে গবেষণার ঘর ছিল এটি।' },
+{ g:'2-21', h: null, b: null, t:'কমিউনিস্ট ইশতেহার প্রকাশ — ১৮৪৮', d:'২১ ফেব্রুয়ারি ১৮৪৮ লন্ডনে মার্ক্স ও এঙ্গেলসের "কমিউনিস্ট ইশতেহার" প্রকাশিত হয় — "দুনিয়ার মজদুর এক হও" স্লোগানে শেষ হয় এই পুস্তিকা।' },
+{ g:'2-21', h: null, b: null, t:'ম্যালকম এক্স হত্যা — ১৯৬৫', d:'২১ ফেব্রুয়ারি ১৯৬৫ নিউইয়র্কে ভাষণ দেওয়ার সময় ম্যালকম এক্স গুলিবিদ্ধ হয়ে নিহত হন।' },
+{ g:'2-22', h: null, b: null, t:'"মিরাকল অন আইস" — ১৯৮০', d:'২২ ফেব্রুয়ারি ১৯৮০ শীতকালীন অলিম্পিকে মার্কিন হকি দল অপরাজেয় সোভিয়েত দলকে হারায় — "মিরাকল অন আইস" নামে বিখ্যাত।' },
+{ g:'2-22', h: null, b: null, t:'ক্লোন ভেড়া ডলির ঘোষণা — ১৯৯৭', d:'২২ ফেব্রুয়ারি ১৯৯৭ বিজ্ঞানীরা ক্লোন করা প্রথম স্তন্যপায়ী ভেড়া ডলির কথা ঘোষণা করেন — জিনবিজ্ঞানে বিতর্কের ঝড় ওঠে।' },
+{ g:'2-23', h: null, b: null, t:'আলামো দুর্গ অবরোধ শুরু — ১৮৩৬', d:'২৩ ফেব্রুয়ারি ১৮৩৬ মেক্সিকান বাহিনী টেক্সাসের আলামো দুর্গ অবরোধ করে — ১৩ দিন পর দুর্গের পতন হয়, টেক্সাসের স্বাধীনতা আন্দোলন জোরদার হয়।' },
+{ g:'2-23', h: null, b: null, t:'গুয়ানতানামো ইজারা চুক্তি — ১৯০৩', d:'২৩ ফেব্রুয়ারি ১৯০৩ কিউবা গুয়ানতানামো উপসাগর যুক্তরাষ্ট্রকে ইজারা দেয় — আজও এই নৌঘাঁটি নিয়ে বিতর্ক চলে।' },
+{ g:'2-24', h: null, b: null, t:'গ্রেগরিয়ান ক্যালেন্ডারের পোপের বুল — ১৫৮২', d:'২৪ ফেব্রুয়ারি ১৫৮২ পোপ ত্রয়োদশ গ্রেগরি বুল জারি করে গ্রেগরিয়ান ক্যালেন্ডার প্রবর্তন করেন — আজ বিশ্বের প্রায় সব দেশ এই ক্যালেন্ডার ব্যবহার করে।' },
+{ g:'2-24', h: null, b: null, t:'উপসাগরীয় যুদ্ধে স্থল অভিযান — ১৯৯১', d:'২৪ ফেব্রুয়ারি ১৯৯১ উপসাগরীয় যুদ্ধে মিত্রবাহিনীর স্থল অভিযান শুরু হয় — ১০০ ঘণ্টার মধ্যে কুয়েত মুক্ত হয়।' },
+{ g:'2-25', h: null, b: null, t:'কোল্ট রিভলবারের পেটেন্ট — ১৮৩৬', d:'২৫ ফেব্রুয়ারি ১৮৩৬ স্যামুয়েল কোল্ট রিভলবারের পেটেন্ট পান — ঘূর্ণায়মান সিলিন্ডার নিয়ে আগ্নেয়াস্ত্রের যুগ বদলে যায়।' },
+{ g:'2-25', h: null, b: null, t:'খ্রুশ্চেভের "গোপন ভাষণ" — ১৯৫৬', d:'২৫ ফেব্রুয়ারি ১৯৫৬ নিকিতা খ্রুশ্চেভ গোপন ভাষণে স্তালিনের ব্যক্তিপূজা ও দমন-পীড়নের সমালোচনা করেন — সোভিয়েত বিশ্বে আলোড়ন ওঠে।' },
+{ g:'2-26', h: null, b: null, t:'নেপোলিয়ন এলবা থেকে পালান — ১৮১৫', d:'২৬ ফেব্রুয়ারি ১৮১৫ নির্বাসিত নেপোলিয়ন এলবা দ্বীপ থেকে পালিয়ে ফ্রান্সে ফেরেন — "শত দিন"-এর শাসনের শুরু হয়।' },
+{ g:'2-26', h: null, b: null, t:'ওয়ার্ল্ড ট্রেড সেন্টারে বোমা হামলা — ১৯৯৩', d:'২৬ ফেব্রুয়ারি ১৯৯৩ নিউইয়র্কের ওয়ার্ল্ড ট্রেড সেন্টারের বেসমেন্টে বোমা বিস্ফোরণে ৬ জন নিহত হন।' },
+{ g:'2-27', h: null, b: null, t:'কুয়েত সিটি মুক্ত — ১৯৯১', d:'২৭ ফেব্রুয়ারি ১৯৯১ উপসাগরীয় যুদ্ধে কুয়েত সিটি ইরাকি দখল থেকে মুক্ত হয়।' },
+{ g:'2-27', h: null, b: null, t:'ব্রিটিশ লেবার পার্টি প্রতিষ্ঠা — ১৯০০', d:'২৭ ফেব্রুয়ারি ১৯০০ লন্ডনে লেবার পার্টি প্রতিষ্ঠিত হয় — ব্রিটেনের শ্রমিক আন্দোলনের রাজনৈতিক দল হিসেবে যাত্রা শুরু।' },
+{ g:'2-28', h: null, b: null, t:'মিসরের স্বাধীনতা — ১৯২২', d:'২৮ ফেব্রুয়ারি ১৯২২ ব্রিটেন মিসরকে আনুষ্ঠানিক স্বাধীনতা দেয় — যদিও সুয়েজ খালসহ গুরুত্বপূর্ণ বিষয়ে ব্রিটিশ নিয়ন্ত্রণ থেকে যায়।' },
+{ g:'2-28', h: null, b: null, t:'নাইলনের পেটেন্ট আবেদন — ১৯৩৫', d:'২৮ ফেব্রুয়ারি ১৯৩৫ ওয়ালেস ক্যারোথার্স নাইলনের পেটেন্টের আবেদন করেন — কৃত্রিম তন্তুর যুগ শুরু হয়।' },
+{ g:'2-29', h: null, b: null, t:'প্রথম প্লেবয় ক্লাব — ১৯৬০', d:'২৯ ফেব্রুয়ারি ১৯৬০ শিকাগোতে প্রথম প্লেবয় ক্লাব খোলে — বিনোদন শিল্পে নতুন অধ্যায় শুরু হয়।' },
+{ g:'2-29', h: null, b: null, t:'হাইতির প্রেসিডেন্ট আরিস্তিদের পদত্যাগ — ২০০৪', d:'২৯ ফেব্রুয়ারি ২০০৪ বিদ্রোহের মুখে হাইতির প্রেসিডেন্ট জঁ-বের্ট্রান্ড আরিস্তিদে পদত্যাগ করে দেশ ছাড়েন।' },
+{ g:'3-1', h: null, b: null, t:'ওহাইও অঙ্গরাজ্য — ১৮০৩', d:'১ মার্চ ১৮০৩ ওহাইও যুক্তরাষ্ট্রের ১৭তম অঙ্গরাজ্য হয়।' },
+{ g:'3-1', h: null, b: null, t:'বিকিনিতে হাইড্রোজেন বোমা পরীক্ষা — ১৯৫৪', d:'১ মার্চ ১৯৫৪ বিকিনি প্রবালপ্রাচীরে মার্কিন হাইড্রোজেন বোমা পরীক্ষায় প্রত্যাশার চেয়ে অনেক বড় বিস্ফোরণ হয় — জাপানি মৎস্যজীবীরাও তেজস্ক্রিয়তায় আক্রান্ত হন।' },
+{ g:'3-2', h: null, b: null, t:'টেক্সাস স্বাধীনতা ঘোষণা — ১৮৩৬', d:'২ মার্চ ১৮৩৬ টেক্সাস মেক্সিকো থেকে স্বাধীনতা ঘোষণা করে — টেক্সাস প্রজাতন্ত্রের জন্ম হয়।' },
+{ g:'3-2', h: null, b: null, t:'মিয়ানমারে সেনা অভ্যুত্থান — ১৯৬২', d:'২ মার্চ ১৯৬২ নে উইনের নেতৃত্বে মিয়ানমারে সেনা অভ্যুত্থান হয় — প্রায় অর্ধ শতাব্দীর সামরিক শাসনের শুরু।' },
+{ g:'3-3', h: null, b: null, t:'ফ্লোরিডা অঙ্গরাজ্য — ১৮৪৫', d:'৩ মার্চ ১৮৪৫ ফ্লোরিডা যুক্তরাষ্ট্রের ২৭তম অঙ্গরাজ্য হয়।' },
+{ g:'3-3', h: null, b: null, t:'"স্টার-স্প্যাংল্ড ব্যানার" জাতীয় সংগীত — ১৯৩১', d:'৩ মার্চ ১৯৩১ "দ্য স্টার-স্প্যাংল্ড ব্যানার" আনুষ্ঠানিকভাবে যুক্তরাষ্ট্রের জাতীয় সংগীত হয়।' },
+{ g:'3-4', h: null, b: null, t:'ফ্রাঙ্কলিন রুজভেল্টের প্রথম শপথ — ১৯৩৩', d:'৪ মার্চ ১৯৩৩ ফ্রাঙ্কলিন রুজভেল্ট প্রেসিডেন্টের শপথ নিয়ে বলেন — "ভয় পাওয়ার মতো একমাত্র জিনিস হলো ভয় নিজেই।"' },
+{ g:'3-4', h: null, b: null, t:'শিকাগো শহর হিসেবে অন্তর্ভুক্ত — ১৮৩৭', d:'৪ মার্চ ১৮৩৭ শিকাগো শহর হিসেবে অন্তর্ভুক্ত হয় — তখন জনসংখ্যা ছিল মাত্র চার হাজারের মতো।' },
+{ g:'3-5', h: null, b: null, t:'চার্চিলের "আয়রন কার্টেন" ভাষণ — ১৯৪৬', d:'৫ মার্চ ১৯৪৬ উইনস্টন চার্চিল ফুলটনে ভাষণে বলেন — স্তেত্তিন থেকে ত্রিয়েস্তে পর্যন্ত "লোহার পর্দা" নেমে এসেছে। স্নায়ুযুদ্ধের সূচনার প্রতীকী ভাষণ।' },
+{ g:'3-5', h: null, b: null, t:'পারমাণবিক অস্ত্র বিস্তার রোধ চুক্তি কার্যকর — ১৯৭০', d:'৫ মার্চ ১৯৭০ পারমাণবিক অস্ত্র বিস্তার রোধ চুক্তি (NPT) কার্যকর হয় — পারমাণবিক অস্ত্রের বিস্তার ঠেকানো এর লক্ষ্য।' },
+{ g:'3-6', h: null, b: null, t:'আলামোর পতন — ১৮৩৬', d:'৬ মার্চ ১৮৩৬ মেক্সিকান বাহিনী আলামো দুর্গ দখল করে — দুর্গের প্রায় সব রক্ষী নিহত হন, "আলামো মনে রেখো" টেক্সাসের রণধ্বনি হয়।' },
+{ g:'3-6', h: null, b: null, t:'হেরাল্ড অফ ফ্রি এন্টারপ্রাইজ ফেরি ডুবে — ১৯৮৭', d:'৬ মার্চ ১৯৮৭ বেলজিয়ামের জিব্রাগের কাছে ফেরি ডুবে ১৯৩ জন নিহত হন — বো-ডোর খোলা রেখে ফেরি ছেড়ে দেওয়াই কারণ ছিল।' },
+{ g:'3-7', h: null, b: null, t:'গ্রাহাম বেল টেলিফোনের পেটেন্ট — ১৮৭৬', d:'৭ মার্চ ১৮৭৬ আলেকজান্ডার গ্রাহাম বেল টেলিফোনের পেটেন্ট পান — তিন দিন পর প্রথম টেলিফোন কল হয়।' },
+{ g:'3-7', h: null, b: null, t:'সেলমা "রক্তাক্ত রবিবার" — ১৯৬৫', d:'৭ মার্চ ১৯৬৫ সেলমায় ভোটাধিকার মিছিলে পুলিশের লাঠিচার্জে বহু মানুষ আহত হন — "রক্তাক্ত রবিবার" নামে পরিচিত এই দিনটি ভোটাধিকার আইনের পথ খোলে।' },
+{ g:'3-8', h: null, b: null, t:'রাশিয়ায় ফেব্রুয়ারি বিপ্লব শুরু — ১৯১৭', d:'৮ মার্চ ১৯১৭ পেট্রোগ্রাদে নারী শ্রমিকদের বিক্ষোভ থেকে ফেব্রুয়ারি বিপ্লব শুরু হয় — জার শাসনের পতনের শুরু।' },
+{ g:'3-8', h: null, b: null, t:'জাতিসংঘ প্রথম নারী দিবস পালন — ১৯৭৫', d:'৮ মার্চ ১৯৭৫ জাতিসংঘ প্রথমবার আন্তর্জাতিক নারী দিবস পালন করে।' },
+{ g:'3-9', h: null, b: null, t:'স্পুটনিক ৯ উৎক্ষেপণ — ১৯৬১', d:'৯ মার্চ ১৯৬১ সোভিয়েত স্পুটনিক ৯ উৎক্ষেপণ হয় — কুকুর চের্নুশকাসহ একটি পরীক্ষামূলক মহাকাশযান নিরাপদে ফিরে আসে।' },
+{ g:'3-9', h: null, b: null, t:'ইউরি গ্যাগারিনের জন্ম — ১৯৩৪', d:'৯ মার্চ ১৯৩৪ জন্ম নেন ইউরি গ্যাগারিন — মহাকাশে যাওয়া প্রথম মানুষ।' },
+{ g:'3-10', h: null, b: null, t:'টোকিওতে বোমা হামলা — ১৯৪৫', d:'১০ মার্চ ১৯৪৫ টোকিওতে মার্কিন অগ্নিবোমা হামলায় প্রায় এক লাখ মানুষের মৃত্যু হয় — দ্বিতীয় বিশ্বযুদ্ধের অন্যতম ভয়াবহ এক রাতের হামলা।' },
+{ g:'3-10', h: null, b: null, t:'কিউবায় বাতিস্তার অভ্যুত্থান — ১৯৫২', d:'১০ মার্চ ১৯৫২ ফুলহেনসিও বাতিস্তা কিউবায় সামরিক অভ্যুত্থানে ক্ষমতা দখল করেন — সাত বছর পর ফিদেল কাস্ত্রোর বিপ্লবে তার পতন হয়।' },
+{ g:'3-11', h: null, b: null, t:'ভার্দির "রিগোলেত্তো" প্রিমিয়ার — ১৮৫১', d:'১১ মার্চ ১৮৫১ ভেনিসে ভার্দির অপেরা "রিগোলেত্তো" প্রথম মঞ্চস্থ হয় — বিশ্বের সবচেয়ে জনপ্রিয় অপেরাগুলোর একটি।' },
+{ g:'3-11', h: null, b: null, t:'গর্বাচেভ সোভিয়েত নেতা নির্বাচিত — ১৯৮৫', d:'১১ মার্চ ১৯৮৫ মিখাইল গর্বাচেভ সোভিয়েত কমিউনিস্ট পার্টির নেতা নির্বাচিত হন — পেরেস্ত্রোইকা ও গ্লাসনস্তের যুগ শুরু হয়।' },
+{ g:'3-12', h: null, b: null, t:'ক্যানবেরা রাজধানী নামকরণ — ১৯১৩', d:'১২ মার্চ ১৯১৩ অস্ট্রেলিয়ার নতুন রাজধানীর নাম রাখা হয় ক্যানবেরা — "সাক্ষাতের স্থান" অর্থের এই নাম।' },
+{ g:'3-12', h: null, b: null, t:'অস্ট্রিয়ায় জার্মান প্রবেশ — ১৯৩৮', d:'১২ মার্চ ১৯৩৮ জার্মান বাহিনী অস্ট্রিয়ায় প্রবেশ করে — আনশ্লুসের মাধ্যমে অস্ট্রিয়া জার্মানির সাথে যুক্ত হয়।' },
+{ g:'3-13', h: null, b: null, t:'জার দ্বিতীয় আলেকজান্ডার হত্যা — ১৮৮১', d:'১৩ মার্চ ১৮৮১ রাশিয়ার জার দ্বিতীয় আলেকজান্ডার বোমা হামলায় নিহত হন — সংস্কারক জারের মৃত্যুতে রাশিয়ায় দমন-পীড়ন বাড়ে।' },
+{ g:'3-13', h: null, b: null, t:'টেনেসিতে বানর বিচার আইন — ১৯২৫', d:'১৩ মার্চ ১৯২৫ টেনেসিতে বিবর্তন তত্ত্ব পড়ানো নিষিদ্ধ করে আইন হয় — বিখ্যাত "স্কোপস বানর বিচার"-এর সূত্রপাত।' },
+{ g:'3-14', h: null, b: null, t:'কার্ল মার্ক্সের মৃত্যু — ১৮৮৩', d:'১৪ মার্চ ১৮৮৩ লন্ডনে মারা যান কার্ল মার্ক্স — "কমিউনিস্ট ইশতেহার" ও "দাস ক্যাপিটাল"-এর লেখক।' },
+{ g:'3-14', h: null, b: null, t:'লিনাক্স কার্নেল ১.০ প্রকাশ — ১৯৯৪', d:'১৪ মার্চ ১৯৯৪ লিনাক্স কার্নেলের ১.০ সংস্করণ প্রকাশিত হয় — বিনামূল্যের এই অপারেটিং সিস্টেম বিশ্বজুড়ে ছড়িয়ে পড়ে।' },
+{ g:'3-15', h: null, b: null, t:'জার্মানি চেকোস্লোভাকিয়া দখল — ১৯৩৯', d:'১৫ মার্চ ১৯৩৯ জার্মানি চেকোস্লোভাকিয়ার বাকি অংশ দখল করে — মিউনিখ চুক্তির পরও হিটলারের সম্প্রসারণ থামেনি।' },
+{ g:'3-15', h: null, b: null, t:'প্রথম ইন্টারনেট ডোমেইন নিবন্ধন — ১৯৮৫', d:'১৫ মার্চ ১৯৮৫ প্রথম ইন্টারনেট ডোমেইন symbolics.com নিবন্ধিত হয় — ইন্টারনেটের বাণিজ্যিক যুগের সূচনা।' },
+{ g:'3-16', h: null, b: null, t:'নেদারল্যান্ডস রাজতন্ত্র প্রতিষ্ঠা — ১৮১৫', d:'১৬ মার্চ ১৮১৫ নেদারল্যান্ডস রাজতন্ত্র ঘোষিত হয় — উইলিয়াম প্রথম রাজা হন।' },
+{ g:'3-16', h: null, b: null, t:'মাই লাই গণহত্যা — ১৯৬৮', d:'১৬ মার্চ ১৯৬৮ ভিয়েতনাম যুদ্ধে মার্কিন সেনারা মাই লাই গ্রামে শত শত বেসামরিক মানুষকে হত্যা করে — যুদ্ধের নৃশংসতার প্রতীক হয়ে ওঠে এই ঘটনা।' },
+{ g:'3-17', h: null, b: null, t:'ভ্যানগার্ড ১ উৎক্ষেপণ — ১৯৫৮', d:'১৭ মার্চ ১৯৫৮ যুক্তরাষ্ট্রের ভ্যানগার্ড ১ উপগ্রহ উৎক্ষেপণ হয় — মহাকাশে সবচেয়ে পুরনো মানবনির্মিত বস্তু, আজও কক্ষপথে আছে।' },
+{ g:'3-17', h: null, b: null, t:'গোল্ডা মেয়ার ইসরায়েলের প্রধানমন্ত্রী — ১৯৬৯', d:'১৭ মার্চ ১৯৬৯ গোল্ডা মেয়ার ইসরায়েলের প্রধানমন্ত্রী হন — ইসরায়েলের প্রথম নারী প্রধানমন্ত্রী।' },
+{ g:'3-18', h: null, b: null, t:'প্যারিস কমিউন শুরু — ১৮৭১', d:'১৮ মার্চ ১৮৭১ প্যারিসে শ্রমিকদের সরকার প্যারিস কমিউন প্রতিষ্ঠিত হয় — দুই মাস পর রক্তাক্তভাবে দমন করা হয়।' },
+{ g:'3-18', h: null, b: null, t:'ভিসুভিয়াসের অগ্ন্যুৎপাত — ১৯৪৪', d:'১৮ মার্চ ১৯৪৪ ইতালির ভিসুভিয়াস আগ্নেয়গিরিতে অগ্ন্যুৎপাত শুরু হয় — দ্বিতীয় বিশ্বযুদ্ধের মাঝে গ্রামগুলো লাভায় ঢেকে যায়।' },
+{ g:'3-19', h: null, b: null, t:'প্লুটোর প্রথম ছবি তোলা — ১৯১৫', d:'১৯ মার্চ ১৯১৫ লোয়েল মানমন্দিরে প্লুটোর প্রথম ছবি তোলা হয় — কিন্তু তখন কেউ বুঝতে পারেনি, ১৫ বছর পর এটি গ্রহ হিসেবে চিহ্নিত হয়।' },
+{ g:'3-19', h: null, b: null, t:'নেভাদায় জুয়া বৈধ — ১৯৩১', d:'১৯ মার্চ ১৯৩১ নেভাদায় জুয়া বৈধ হয় — লাস ভেগাসের উত্থানের পথ খুলে যায়।' },
+{ g:'3-20', h: null, b: null, t:'নেপোলিয়ন প্যারিসে ফিরে আসেন — ১৮১৫', d:'২০ মার্চ ১৮১৫ নেপোলিয়ন এলবা থেকে পালিয়ে প্যারিসে ফিরে ক্ষমতা নেন — "শত দিন"-এর শাসন শুরু হয়।' },
+{ g:'3-20', h: null, b: null, t:'ইরাক যুদ্ধ শুরু — ২০০৩', d:'২০ মার্চ ২০০৩ যুক্তরাষ্ট্রের নেতৃত্বে মিত্রবাহিনী ইরাকে হামলা চালায় — সাদ্দাম হোসেনের শাসনের পতন হয়।' },
+{ g:'3-21', h: null, b: null, t:'শার্পভিল গণহত্যা — ১৯৬০', d:'২১ মার্চ ১৯৬০ দক্ষিণ আফ্রিকার শার্পভিলে বর্ণবাদবিরোধী বিক্ষোভে পুলিশের গুলিতে ৬৯ জন নিহত হন — বর্ণবাদবিরোধী সংগ্রামের মোড় ঘোরে।' },
+{ g:'3-21', h: null, b: null, t:'টুইটার প্রতিষ্ঠা — ২০০৬', d:'২১ মার্চ ২০০৬ টুইটার প্রতিষ্ঠিত হয় — প্রথম টুইট ছিল "just setting up my twttr"।' },
+{ g:'3-22', h: null, b: null, t:'প্রথম স্ট্যানলি কাপ — ১৮৯৪', d:'২২ মার্চ ১৮৯৪ প্রথম স্ট্যানলি কাপ হকি খেলা হয় — মন্ট্রিল হকি ক্লাব জয়ী হয়, আইস হকির সবচেয়ে মর্যাদার ট্রফির যাত্রা শুরু।' },
+{ g:'3-22', h: null, b: null, t:'বিটলসের প্রথম অ্যালবাম — ১৯৬৩', d:'২২ মার্চ ১৯৬৩ বিটলসের প্রথম অ্যালবাম "প্লিজ প্লিজ মি" মুক্তি পায় — বিটলম্যানিয়ার শুরু।' },
+{ g:'3-23', h: null, b: null, t:'রাশিয়ার জার প্রথম পল হত্যা — ১৮০১', d:'২৩ মার্চ ১৮০১ রাশিয়ার জার প্রথম পল প্রাসাদ ষড়যন্ত্রে নিহত হন — ছেলে প্রথম আলেকজান্ডার সিংহাসনে বসেন।' },
+{ g:'3-23', h: null, b: null, t:'ভগৎ সিংয়ের ফাঁসি — ১৯৩১', d:'২৩ মার্চ ১৯৩১ ভারতের স্বাধীনতা সংগ্রামী ভগৎ সিং, রাজগুরু ও সুখদেবের ফাঁসি হয় — ভারতজুড়ে শোক ও ক্ষোভ ছড়িয়ে পড়ে।' },
+{ g:'3-24', h: null, b: null, t:'কখের যক্ষ্মার জীবাণু আবিষ্কার — ১৮৮২', d:'২৪ মার্চ ১৮৮২ রবার্ট কখ ঘোষণা করেন — যক্ষ্মার জীবাণু খুঁজে পাওয়া গেছে, চিকিৎসাবিজ্ঞানে নতুন যুগ শুরু হয়।' },
+{ g:'3-24', h: null, b: null, t:'আর্জেন্টিনায় সামরিক অভ্যুত্থান — ১৯৭৬', d:'২৪ মার্চ ১৯৭৬ আর্জেন্টিনায় সামরিক অভ্যুত্থানে জান্তা ক্ষমতা নেয় — সাত বছরের "নোংরা যুদ্ধ"-এ হাজার হাজার মানুষ নিখোঁজ হন।' },
+{ g:'3-25', h: null, b: null, t:'ব্রিটেনে দাস ব্যবসা নিষিদ্ধ — ১৮০৭', d:'২৫ মার্চ ১৮০৭ ব্রিটেনে আটলান্টিক দাস ব্যবসা নিষিদ্ধ হয় — দাসপ্রথা বিলোপের দীর্ঘ লড়াইয়ে বড় পদক্ষেপ।' },
+{ g:'3-25', h: null, b: null, t:'ট্রায়াঙ্গল শার্টওয়েস্ট অগ্নিকাণ্ড — ১৯১১', d:'২৫ মার্চ ১৯১১ নিউইয়র্কের পোশাক কারখানায় আগুনে ১৪৬ জন শ্রমিকের মৃত্যু হয় — শ্রমিক নিরাপত্তা আইনের সংস্কারের সূত্রপাত।' },
+{ g:'3-26', h: null, b: null, t:'মিসর-ইসরায়েল শান্তিচুক্তি — ১৯৭৯', d:'২৬ মার্চ ১৯৭৯ মিসর ও ইসরায়েল ক্যাম্প ডেভিড শান্তিচুক্তিতে সই করে — আরব রাষ্ট্র ও ইসরায়েলের মধ্যে প্রথম শান্তিচুক্তি।' },
+{ g:'3-26', h: null, b: null, t:'"বুক অফ মরমন" প্রকাশ — ১৮৩০', d:'২৬ মার্চ ১৮৩০ জোসেফ স্মিথের "বুক অফ মরমন" প্রকাশিত হয় — মরমন ধর্মের পবিত্র গ্রন্থ।' },
+{ g:'3-27', h: null, b: null, t:'আলাস্কায় ভূমিকম্প — ১৯৬৪', d:'২৭ মার্চ ১৯৬৪ আলাস্কায় ইতিহাসের দ্বিতীয় শক্তিশালী ভূমিকম্প হয় — অ্যাংকরেজ শহর ব্যাপক ক্ষতিগ্রস্ত হয়।' },
+{ g:'3-27', h: null, b: null, t:'ভায়াগ্রা অনুমোদন — ১৯৯৮', d:'২৭ মার্চ ১৯৯৮ মার্কিন খাদ্য ও ওষুধ প্রশাসন ভায়াগ্রা অনুমোদন করে — পুরুষদের যৌন অক্ষমতার চিকিৎসায় নতুন ওষুধ।' },
+{ g:'3-28', h: null, b: null, t:'কনস্টান্টিনোপল হলো ইস্তাম্বুল — ১৯৩০', d:'২৮ মার্চ ১৯৩০ তুরস্ক আনুষ্ঠানিকভাবে কনস্টান্টিনোপল শহরের নাম বদলে ইস্তাম্বুল করে।' },
+{ g:'3-28', h: null, b: null, t:'ভার্জিনিয়া উলফের মৃত্যু — ১৯৪১', d:'২৮ মার্চ ১৯৪১ ইংরেজ লেখিকা ভার্জিনিয়া উলফ নদীতে ডুবে আত্মহত্যা করেন — আধুনিক সাহিত্যের অন্যতম প্রভাবশালী লেখিকা ছিলেন তিনি।' },
+{ g:'3-29', h: null, b: null, t:'ব্রিটেন পাঞ্জাব সংযুক্ত করে — ১৮৪৯', d:'২৯ মার্চ ১৮৪৯ দ্বিতীয় অ্যাংলো-শিখ যুদ্ধের পর ব্রিটেন পাঞ্জাব সংযুক্ত করে — শিখ সাম্রাজ্যের অবসান হয়।' },
+{ g:'3-29', h: null, b: null, t:'মেরিনার ১০ বুধ গ্রহে — ১৯৭৪', d:'২৯ মার্চ ১৯৭৪ মেরিনার ১০ প্রথমবার বুধ গ্রহের কাছ দিয়ে উড়ে যায় — বুধের প্রথম কাছের ছবি পাঠায়।' },
+{ g:'3-30', h: null, b: null, t:'প্যারিস চুক্তি — ক্রিমিয়ান যুদ্ধ শেষ — ১৮৫৬', d:'৩০ মার্চ ১৮৫৬ প্যারিস চুক্তিতে ক্রিমিয়ান যুদ্ধ শেষ হয় — কৃষ্ণসাগরকে নিরপেক্ষ অঞ্চল ঘোষণা করা হয়।' },
+{ g:'3-30', h: null, b: null, t:'রেগানের উপর হত্যাচেষ্টা — ১৯৮১', d:'৩০ মার্চ ১৯৮১ ওয়াশিংটনে প্রেসিডেন্ট রোনাল্ড রেগানকে গুলি করা হয় — তিনি বেঁচে যান, তার প্রেস সচিব জেমস ব্রেডি গুরুতর আহত হন।' },
+{ g:'3-31', h: null, b: null, t:'দালাই লামা ভারতে পৌঁছান — ১৯৫৯', d:'৩১ মার্চ ১৯৫৯ দালাই লামা তিব্বত ছেড়ে ভারতে পৌঁছান — নির্বাসিত তিব্বতি সরকারের যাত্রা শুরু হয়।' },
+{ g:'3-31', h: null, b: null, t:'লুনা ১০ উৎক্ষেপণ — ১৯৬৬', d:'৩১ মার্চ ১৯৬৬ সোভিয়েত লুনা ১০ উৎক্ষেপণ হয় — চাঁদের কক্ষপথে যাওয়া প্রথম কৃত্রিম উপগ্রহ।' },
+{ g:'4-1', h: null, b: null, t:'অ্যাপল কোম্পানি প্রতিষ্ঠা — ১৯৭৬', d:'১ এপ্রিল ১৯৭৬ স্টিভ জবস, স্টিভ ওজনিয়াক ও রোনাল্ড ওয়েন অ্যাপল প্রতিষ্ঠা করেন — গ্যারেজ থেকে শুরু হওয়া কোম্পানি বিশ্বের অন্যতম বড় প্রযুক্তি প্রতিষ্ঠান হয়।' },
+{ g:'4-1', h: null, b: null, t:'ওকিনাওয়া যুদ্ধ শুরু — ১৯৪৫', d:'১ এপ্রিল ১৯৪৫ মিত্রবাহিনী জাপানের ওকিনাওয়া দ্বীপে নামে — প্রশান্ত মহাসাগরীয় যুদ্ধের সবচেয়ে রক্তক্ষয়ী স্থলযুদ্ধগুলোর একটি শুরু হয়।' },
+{ g:'4-2', h: null, b: null, t:'মার্কিন মুদ্রা আইন — ১৭৯২', d:'২ এপ্রিল ১৭৯২ মার্কিন কংগ্রেস মুদ্রা আইন পাস করে — ডলার ও মার্কিন টাকশালের ভিত্তি তৈরি হয়।' },
+{ g:'4-2', h: null, b: null, t:'ফকল্যান্ড যুদ্ধ শুরু — ১৯৮২', d:'২ এপ্রিল ১৯৮২ আর্জেন্টিনা ফকল্যান্ড দ্বীপপুঞ্জ দখল করে — ব্রিটেনের সাথে ১০ সপ্তাহের যুদ্ধ শুরু হয়।' },
+{ g:'4-3', h: null, b: null, t:'মার্শাল পরিকল্পনা স্বাক্ষর — ১৯৪৮', d:'৩ এপ্রিল ১৯৪৮ ট্রুম্যান মার্শাল পরিকল্পনায় সই করেন — যুদ্ধবিধ্বস্ত ইউরোপ পুনর্গঠনে যুক্তরাষ্ট্র ১৩ বিলিয়ন ডলার দেয়।' },
+{ g:'4-3', h: null, b: null, t:'স্তালিন পার্টির সাধারণ সম্পাদক — ১৯২২', d:'৩ এপ্রিল ১৯২২ স্তালিন সোভিয়েত কমিউনিস্ট পার্টির সাধারণ সম্পাদক হন — এই পদ থেকেই তিনি একনায়কতন্ত্র গড়ে তোলেন।' },
+{ g:'4-4', h: null, b: null, t:'ন্যাটো প্রতিষ্ঠা — ১৯৪৯', d:'৪ এপ্রিল ১৯৪৯ ওয়াশিংটনে ন্যাটো চুক্তি স্বাক্ষরিত হয় — স্নায়ুযুদ্ধের পশ্চিমা সামরিক জোটের জন্ম।' },
+{ g:'4-4', h: null, b: null, t:'মাইক্রোসফট প্রতিষ্ঠা — ১৯৭৫', d:'৪ এপ্রিল ১৯৭৫ বিল গেটস ও পল অ্যালেন মাইক্রোসফট প্রতিষ্ঠা করেন — ব্যক্তিগত কম্পিউটারের যুগের অন্যতম চালক।' },
+{ g:'4-5', h: null, b: null, t:'পোকাহন্টাসের বিয়ে — ১৬১৪', d:'৫ এপ্রিল ১৬১৪ পোকাহন্টাস জন রলফকে বিয়ে করেন — ইংরেজ বসতি ও পোহাটানদের মধ্যে কয়েক বছরের শান্তি আসে।' },
+{ g:'4-5', h: null, b: null, t:'রোজেনবার্গ দম্পতির মৃত্যুদণ্ডের রায় — ১৯৫১', d:'৫ এপ্রিল ১৯৫১ জুলিয়াস ও এথেল রোজেনবার্গকে গুপ্তচরবৃত্তির দায়ে মৃত্যুদণ্ড দেওয়া হয় — স্নায়ুযুদ্ধের অন্যতম বিতর্কিত বিচার।' },
+{ g:'4-6', h: null, b: null, t:'মার্কিন কংগ্রেস যুদ্ধ ঘোষণা — ১৯১৭', d:'৬ এপ্রিল ১৯১৭ যুক্তরাষ্ট্র জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা করে — প্রথম বিশ্বযুদ্ধে আমেরিকার প্রবেশ।' },
+{ g:'4-6', h: null, b: null, t:'জার্মানির যুগোস্লাভিয়া ও গ্রিসে হামলা — ১৯৪১', d:'৬ এপ্রিল ১৯৪১ জার্মানি যুগোস্লাভিয়া ও গ্রিসে হামলা চালায় — বলকান দ্রুত জার্মান দখলে চলে যায়।' },
+{ g:'4-7', h: null, b: null, t:'বিথোভেনের এরোইকা সিম্ফনি — ১৮০৫', d:'৭ এপ্রিল ১৮০৫ ভিয়েনায় বিথোভেনের তৃতীয় সিম্ফনি "এরোইকা" প্রথম পরিবেশিত হয় — সিম্ফনি সংগীতের ইতিহাস বদলে যায়।' },
+{ g:'4-7', h: null, b: null, t:'প্রথম দূরবর্তী টেলিভিশন সম্প্রচার — ১৯২৭', d:'৭ এপ্রিল ১৯২৭ বেল ল্যাবস ওয়াশিংটন থেকে নিউইয়র্কে প্রথম দূরবর্তী টেলিভিশন সম্প্রচার দেখায়।' },
+{ g:'4-8', h: null, b: null, t:'আঁতাত কর্দিয়াল — ১৯০৪', d:'৮ এপ্রিল ১৯০৪ ব্রিটেন ও ফ্রান্স আঁতাত কর্দিয়াল চুক্তি করে — শত বছরের বৈরিতার পর দুই দেশ মিত্র হয়।' },
+{ g:'4-8', h: null, b: null, t:'লিগ অফ নেশনসের শেষ অধিবেশন — ১৯৪৬', d:'৮ এপ্রিল ১৯৪৬ জেনেভায় লিগ অফ নেশনসের শেষ অধিবেশন বসে — জাতিসংঘের কাছে দায়িত্ব হস্তান্তর করে লিগ বিলুপ্ত হয়।' },
+{ g:'4-9', h: null, b: null, t:'জার্মানির ডেনমার্ক ও নরওয়ে আক্রমণ — ১৯৪০', d:'৯ এপ্রিল ১৯৪০ জার্মানি ডেনমার্ক ও নরওয়েতে হামলা চালায় — ডেনমার্ক একদিনেই পতন হয়, নরওয়েতে লড়াই চলে।' },
+{ g:'4-9', h: null, b: null, t:'প্রথম বোয়িং ৭৩৭ উড্ডয়ন — ১৯৬৭', d:'৯ এপ্রিল ১৯৬৭ বোয়িং ৭৩৭ প্রথম আকাশে ওড়ে — ইতিহাসের সবচেয়ে বেশি বিক্রি হওয়া জেট বিমান।' },
+{ g:'4-10', h: null, b: null, t:'সাপাতা হত্যা — ১৯১৯', d:'১০ এপ্রিল ১৯১৯ মেক্সিকান বিপ্লবী নেতা এমিলিয়ানো সাপাতা অতর্কিত হামলায় নিহত হন — কৃষকদের ভূমি অধিকার আন্দোলনের প্রতীক ছিলেন তিনি।' },
+{ g:'4-10', h: null, b: null, t:'জীবাণু অস্ত্র চুক্তি স্বাক্ষর — ১৯৭২', d:'১০ এপ্রিল ১৯৭২ জীবাণু অস্ত্র নিষিদ্ধকরণ চুক্তি স্বাক্ষরের জন্য খোলা হয় — জীবাণু অস্ত্র তৈরি ও মজুদ নিষিদ্ধ করা হয়।' },
+{ g:'4-11', h: null, b: null, t:'নেপোলিয়নের পদত্যাগ — ১৮১৪', d:'১১ এপ্রিল ১৮১৪ ফন্টেনব্লো চুক্তিতে নেপোলিয়ন পদত্যাগ করেন — তাকে এলবা দ্বীপে নির্বাসনে পাঠানো হয়।' },
+{ g:'4-11', h: null, b: null, t:'আইখম্যানের বিচার শুরু — ১৯৬১', d:'১১ এপ্রিল ১৯৬১ জেরুজালেমে নাৎসি কর্মকর্তা অ্যাডলফ আইখম্যানের বিচার শুরু হয় — হলোকস্টের বাস্তবতা বিশ্বের সামনে আসে।' },
+{ g:'4-12', h: null, b: null, t:'মার্কিন গৃহযুদ্ধ শুরু — ১৮৬১', d:'১২ এপ্রিল ১৮৬১ কনফেডারেট বাহিনী ফোর্ট সামটারে গোলাবর্ষণ করে — চার বছরের রক্তক্ষয়ী গৃহযুদ্ধ শুরু হয়।' },
+{ g:'4-12', h: null, b: null, t:'প্রথম স্পেস শাটল উৎক্ষেপণ — ১৯৮১', d:'১২ এপ্রিল ১৯৮১ কলাম্বিয়া স্পেস শাটল প্রথম উৎক্ষেপণ হয় — পুনঃব্যবহারযোগ্য মহাকাশযানের যুগ শুরু হয়।' },
+{ g:'4-13', h: null, b: null, t:'জেফারসন মেমোরিয়াল উন্মোচন — ১৯৪৩', d:'১৩ এপ্রিল ১৯৪৩ ওয়াশিংটনে টমাস জেফারসনের স্মৃতিসৌধ উন্মোচিত হয় — স্বাধীনতার ঘোষণাপত্রের লেখকের প্রতি শ্রদ্ধা।' },
+{ g:'4-13', h: null, b: null, t:'অ্যাপোলো ১৩-এ বিস্ফোরণ — ১৯৭০', d:'১৩ এপ্রিল ১৯৭০ চাঁদের পথে অ্যাপোলো ১৩ যানে অক্সিজেন ট্যাংক বিস্ফোরিত হয় — "হিউস্টন, আমাদের সমস্যা হয়েছে" বার্তার পর নভোচারীরা অলৌকিকভাবে ফিরে আসেন।' },
+{ g:'4-14', h: null, b: null, t:'লিংকনের উপর হত্যাচেষ্টা — ১৮৬৫', d:'১৪ এপ্রিল ১৮৬৫ ওয়াশিংটনের ফোর্ড থিয়েটারে জন উইলকস বুথ প্রেসিডেন্ট লিংকনকে গুলি করে — পরদিন লিংকনের মৃত্যু হয়।' },
+{ g:'4-14', h: null, b: null, t:'প্রথম ভলভো গাড়ি — ১৯২৭', d:'১৪ এপ্রিল ১৯২৭ সুইডেনে প্রথম ভলভো গাড়ি কারখানা থেকে বের হয় — নিরাপত্তার জন্য বিখ্যাত এই ব্র্যান্ডের যাত্রা শুরু।' },
+{ g:'4-15', h: null, b: null, t:'জ্যাকি রবিনসনের প্রথম ম্যাচ — ১৯৪৭', d:'১৫ এপ্রিল ১৯৪৭ জ্যাকি রবিনসন প্রথম কৃষ্ণাঙ্গ হিসেবে মেজর লিগ বেসবলে খেলেন — বর্ণবৈষম্যের দেয়াল ভাঙার ঐতিহাসিক দিন।' },
+{ g:'4-15', h: null, b: null, t:'হিলসবোরো ট্র্যাজেডি — ১৯৮৯', d:'১৫ এপ্রিল ১৯৮৯ শেফিল্ডের হিলসবোরো স্টেডিয়ামে ভিড়ের চাপে ৯৭ জন ফুটবল দর্শকের মৃত্যু হয় — ইংলিশ ফুটবলের সবচেয়ে ভয়াবহ বিপর্যয়।' },
+{ g:'4-16', h: null, b: null, t:'কুলোডেনের যুদ্ধ — ১৭৪৬', d:'১৬ এপ্রিল ১৭৪৬ কুলোডেনের যুদ্ধে ব্রিটিশ বাহিনী জ্যাকোবাইটদের হারায় — স্কটল্যান্ডের শেষ বড় বিদ্রোহের অবসান হয়।' },
+{ g:'4-16', h: null, b: null, t:'টেক্সাস সিটি বিস্ফোরণ — ১৯৪৭', d:'১৬ এপ্রিল ১৯৪৭ টেক্সাস সিটিতে সারবাহী জাহাজে বিস্ফোরণে ৫৮১ জন নিহত হন — মার্কিন ইতিহাসের অন্যতম ভয়াবহ শিল্প দুর্ঘটনা।' },
+{ g:'4-17', h: null, b: null, t:'বেনজামিন ফ্রাঙ্কলিনের মৃত্যু — ১৭৯০', d:'১৭ এপ্রিল ১৭৯০ ফিলাডেলফিয়ায় মারা যান বেঞ্জামিন ফ্রাঙ্কলিন — বিজ্ঞানী, কূটনীতিক ও আমেরিকার প্রতিষ্ঠাতা জনকদের একজন।' },
+{ g:'4-17', h: null, b: null, t:'বে অফ পিগস অভিযান — ১৯৬১', d:'১৭ এপ্রিল ১৯৬১ সিআইএর সমর্থনে কিউবান নির্বাসিতরা কিউবায় অবতরণ করে — বে অফ পিগস অভিযান তিন দিনেই ব্যর্থ হয়।' },
+{ g:'4-18', h: null, b: null, t:'সান ফ্রান্সিসকো ভূমিকম্প — ১৯০৬', d:'১৮ এপ্রিল ১৯০৬ সান ফ্রান্সিসকোতে ভয়াবহ ভূমিকম্প ও আগুনে প্রায় ৩,০০০ মানুষের মৃত্যু হয় — শহরের বড় অংশ ধ্বংস হয়।' },
+{ g:'4-18', h: null, b: null, t:'ডুলিটল রেইড — ১৯৪২', d:'১৮ এপ্রিল ১৯৪২ মার্কিন বোমারু বিমান প্রথমবার টোকিওতে বোমা ফেলে — ডুলিটল রেইড নামে পরিচিত এই অভিযান।' },
+{ g:'4-19', h: null, b: null, t:'লন্ডন চুক্তি — বেলজিয়ামের নিরপেক্ষতা — ১৮৩৯', d:'১৯ এপ্রিল ১৮৩৯ লন্ডন চুক্তিতে বেলজিয়াম স্বাধীন ও নিরপেক্ষ রাষ্ট্র হিসেবে স্বীকৃতি পায়।' },
+{ g:'4-19', h: null, b: null, t:'ওয়ারশ ঘেটো বিদ্রোহ — ১৯৪৩', d:'১৯ এপ্রিল ১৯৪৩ ওয়ারশ ঘেটোতে ইহুদি যোদ্ধারা নাৎসিদের বিরুদ্ধে বিদ্রোহ শুরু করেন — প্রায় এক মাস চলে এই বীরত্বপূর্ণ প্রতিরোধ।' },
+{ g:'4-20', h: null, b: null, t:'হিটলারের জন্ম — ১৮৮৯', d:'২০ এপ্রিল ১৮৮৯ অস্ট্রিয়ায় জন্ম নেন অ্যাডলফ হিটলার — নাৎসি জার্মানির নেতা, দ্বিতীয় বিশ্বযুদ্ধ ও হলোকস্টের জন্য দায়ী।' },
+{ g:'4-20', h: null, b: null, t:'কলম্বাইন স্কুল হামলা — ১৯৯৯', d:'২০ এপ্রিল ১৯৯৯ কলোরাডোর কলম্বাইন স্কুলে দুই ছাত্রের গুলিতে ১৩ জন নিহত হন — মার্কিন স্কুলে গুলি চালানোর ঘটনাগুলোর মধ্যে অন্যতম আলোচিত।' },
+{ g:'4-21', h: null, b: null, t:'সান জাসিন্তোর যুদ্ধ — ১৮৩৬', d:'২১ এপ্রিল ১৮৩৬ সান জাসিন্তোর যুদ্ধে স্যাম হিউস্টনের বাহিনী মেক্সিকান বাহিনীকে হারায় — টেক্সাসের স্বাধীনতা নিশ্চিত হয়।' },
+{ g:'4-21', h: null, b: null, t:'রেড ব্যারন নিহত — ১৯১৮', d:'২১ এপ্রিল ১৯১৮ প্রথম বিশ্বযুদ্ধের জার্মান বৈমানিক রেড ব্যারন (ম্যানফ্রেড ফন রিখটহোফেন) যুদ্ধে নিহত হন — ৮০টি বিমান ভূপাতিত করার কৃতিত্ব ছিল তার।' },
+{ g:'4-22', h: null, b: null, t:'"ইন গড উই ট্রাস্ট" — ১৮৬৪', d:'২২ এপ্রিল ১৮৬৪ মার্কিন মুদ্রায় "ইন গড উই ট্রাস্ট" লেখার আইন হয় — পরে এটি যুক্তরাষ্ট্রের জাতীয় নীতিবাক্য হয়।' },
+{ g:'4-22', h: null, b: null, t:'ইপ্রেসে বিষাক্ত গ্যাস — ১৯১৫', d:'২২ এপ্রিল ১৯১৫ ইপ্রেসে জার্মানি প্রথমবার ব্যাপকভাবে ক্লোরিন গ্যাস ব্যবহার করে — রাসায়নিক যুদ্ধের ভয়াবহ যুগ শুরু হয়।' },
+{ g:'4-23', h: null, b: null, t:'কলম্বিয়া বিশ্ববিদ্যালয়ে ছাত্র বিক্ষোভ — ১৯৬৮', d:'২৩ এপ্রিল ১৯৬৮ কলম্বিয়া বিশ্ববিদ্যালয়ে ভিয়েতনাম যুদ্ধবিরোধী ছাত্র বিক্ষোভ শুরু হয় — মার্কিন ছাত্র আন্দোলনের প্রতীকী ঘটনা।' },
+{ g:'4-23', h: null, b: null, t:'"নিউ কোক" চালু — ১৯৮৫', d:'২৩ এপ্রিল ১৯৮৫ কোকা-কোলা "নিউ কোক" চালু করে — ভোক্তাদের তীব্র প্রতিবাদে তিন মাসের মধ্যে পুরনো কোক ফিরিয়ে আনতে হয়।' },
+{ g:'4-24', h: null, b: null, t:'লাইব্রেরি অফ কংগ্রেস প্রতিষ্ঠা — ১৮০০', d:'২৪ এপ্রিল ১৮০০ মার্কিন কংগ্রেসের গ্রন্থাগার প্রতিষ্ঠিত হয় — আজ বিশ্বের সবচেয়ে বড় গ্রন্থাগার।' },
+{ g:'4-24', h: null, b: null, t:'ডাবলিনে ইস্টার বিদ্রোহ — ১৯১৬', d:'২৪ এপ্রিল ১৯১৬ ডাবলিনে আইরিশ জাতীয়তাবাদীরা ইস্টার বিদ্রোহ শুরু করেন — আয়ারল্যান্ডের স্বাধীনতা সংগ্রামের মোড় ঘোরানো ঘটনা।' },
+{ g:'4-25', h: null, b: null, t:'সুয়েজ খাল নির্মাণ শুরু — ১৮৫৯', d:'২৫ এপ্রিল ১৮৫৯ সুয়েজ খালের নির্মাণকাজ শুরু হয় — দশ বছর পর ভূমধ্যসাগর ও লোহিত সাগর যুক্ত হয়।' },
+{ g:'4-25', h: null, b: null, t:'গ্যালিপলিতে আনজাক অবতরণ — ১৯১৫', d:'২৫ এপ্রিল ১৯১৫ গ্যালিপলিতে অস্ট্রেলীয় ও নিউজিল্যান্ডীয় (আনজাক) সেনারা অবতরণ করে — আনজাক দিবস হিসেবে পালিত হয়।' },
+{ g:'4-26', h: null, b: null, t:'গুয়ের্নিকা বোমা হামলা — ১৯৩৭', d:'২৬ এপ্রিল ১৯৩৭ স্পেনের গৃহযুদ্ধে জার্মান বিমান গুয়ের্নিকা শহরে বোমা ফেলে — পিকাসোর বিখ্যাত চিত্রকর্মের বিষয় হয় এই হামলা।' },
+{ g:'4-26', h: null, b: null, t:'তানজানিয়া গঠন — ১৯৬৪', d:'২৬ এপ্রিল ১৯৬৪ টাঙ্গানিকা ও জাঞ্জিবার মিলে তানজানিয়া গঠিত হয়।' },
+{ g:'4-27', h: null, b: null, t:'ডার্নের যুদ্ধ — ১৮০৫', d:'২৭ এপ্রিল ১৮০৫ প্রথম বার্বারি যুদ্ধে মার্কিন মেরিনরা লিবিয়ার ডার্না শহর দখল করে — "ত্রিপলির তীরে" গানের পটভূমি।' },
+{ g:'4-27', h: null, b: null, t:'প্রথম নারী স্পিকার — ১৯৯২', d:'২৭ এপ্রিল ১৯৯২ বেটি বুথরয়েড ব্রিটিশ হাউস অফ কমন্সের প্রথম নারী স্পিকার নির্বাচিত হন।' },
+{ g:'4-28', h: null, b: null, t:'বাউন্টি বিদ্রোহ — ১৭৮৯', d:'২৮ এপ্রিল ১৭৮৯ এইচএমএস বাউন্টি জাহাজে নাবিকরা বিদ্রোহ করে ক্যাপ্টেন ব্লাইকে নৌকায় ভাসিয়ে দেয় — সমুদ্র অভিযানের সবচেয়ে বিখ্যাত বিদ্রোহ।' },
+{ g:'4-28', h: null, b: null, t:'কন-টিকি অভিযান শুরু — ১৯৪৭', d:'২৮ এপ্রিল ১৯৪৭ থর হেয়ারডাল বালসা কাঠের ভেলায় পেরু থেকে যাত্রা শুরু করেন — প্রশান্ত মহাসাগর পাড়ি দিয়ে প্রমাণ করেন প্রাচীন মানুষের সমুদ্রযাত্রা সম্ভব ছিল।' },
+{ g:'4-29', h: null, b: null, t:'হিটলার ইভা ব্রাউনকে বিয়ে — ১৯৪৫', d:'২৯ এপ্রিল ১৯৪৫ বার্লিনের বাঙ্কারে হিটলার তার সঙ্গী ইভা ব্রাউনকে বিয়ে করেন — পরদিন দুজনেই আত্মহত্যা করেন।' },
+{ g:'4-29', h: null, b: null, t:'লস অ্যাঞ্জেলেস দাঙ্গা শুরু — ১৯৯২', d:'২৯ এপ্রিল ১৯৯২ রডনি কিংকে মারধরের মামলায় পুলিশদের খালাসের পর লস অ্যাঞ্জেলেসে দাঙ্গা শুরু হয় — ছয় দিনে ৬৩ জনের মৃত্যু হয়।' },
+{ g:'4-30', h: null, b: null, t:'লুইজিয়ানা ক্রয় চুক্তি — ১৮০৩', d:'৩০ এপ্রিল ১৮০৩ ফ্রান্সের কাছ থেকে লুইজিয়ানা ভূখণ্ড কেনার চুক্তি হয় — যুক্তরাষ্ট্রের আয়তন প্রায় দ্বিগুণ হয়।' },
+{ g:'4-30', h: null, b: null, t:'হিটলারের আত্মহত্যা — ১৯৪৫', d:'৩০ এপ্রিল ১৯৪৫ বার্লিনের বাঙ্কারে হিটলার আত্মহত্যা করেন — ইউরোপে যুদ্ধ শেষ হওয়ার এক সপ্তাহ আগে।' },
+{ g:'5-1', h: null, b: null, t:'গ্রেট ব্রিটেনের ইউনিয়ন আইন কার্যকর — ১৭০৭', d:'১ মে ১৭০৭ ইংল্যান্ড ও স্কটল্যান্ডের ইউনিয়ন আইন কার্যকর হয় — গ্রেট ব্রিটেন রাজ্যের জন্ম হয়।' },
+{ g:'5-1', h: null, b: null, t:'হিটলারের মৃত্যুর ঘোষণা — ১৯৪৫', d:'১ মে ১৯৪৫ জার্মান বেতারে হিটলারের মৃত্যুর ঘোষণা আসে — বার্লিনের পতন তখন সময়ের ব্যাপার।' },
+{ g:'5-2', h: null, b: null, t:'লিওনার্দো দা ভিঞ্চির মৃত্যু — ১৫১৯', d:'২ মে ১৫১৯ ফ্রান্সে মারা যান লিওনার্দো দা ভিঞ্চি — মোনা লিসা ও লাস্ট সাপারের শিল্পী, রেনেসাঁসের প্রতিভা।' },
+{ g:'5-2', h: null, b: null, t:'নাৎসিরা শ্রমিক ইউনিয়ন ভেঙে দেয় — ১৯৩৩', d:'২ মে ১৯৩৩ নাৎসিরা জার্মানির সব শ্রমিক ইউনিয়ন ভেঙে নেতাদের গ্রেপ্তার করে — শ্রমিক আন্দোলনের উপর দমন শুরু হয়।' },
+{ g:'5-3', h: null, b: null, t:'ম্যাকিয়াভেলির জন্ম — ১৪৬৯', d:'৩ মে ১৪৬৯ ফ্লোরেন্সে জন্ম নেন নিকোলো ম্যাকিয়াভেলি — "দ্য প্রিন্স" বইয়ের লেখক, আধুনিক রাষ্ট্রবিজ্ঞানের জনকদের একজন।' },
+{ g:'5-3', h: null, b: null, t:'"গন উইথ দ্য উইন্ড" পুলিৎজার — ১৯৩৭', d:'৩ মে ১৯৩৭ মার্গারেট মিচেলের "গন উইথ দ্য উইন্ড" পুলিৎজার পুরস্কার পায় — মার্কিন গৃহযুদ্ধের পটভূমির এই উপন্যাস বিশ্ববিখ্যাত হয়।' },
+{ g:'5-4', h: null, b: null, t:'হে মার্কেট বোমা হামলা — ১৮৮৬', d:'৪ মে ১৮৮৬ শিকাগোর হে মার্কেটে শ্রমিক সমাবেশে বোমা বিস্ফোরণে পুলিশসহ ১১ জন নিহত হন — মে দিবস আন্দোলনের ইতিহাসে কালো দিন।' },
+{ g:'5-4', h: null, b: null, t:'কেন্ট স্টেট গুলি — ১৯৭০', d:'৪ মে ১৯৭০ ওহাইওর কেন্ট স্টেট বিশ্ববিদ্যালয়ে ন্যাশনাল গার্ডের গুলিতে চার ছাত্র নিহত হন — ভিয়েতনাম যুদ্ধবিরোধী আন্দোলনে মোড় ঘোরে।' },
+{ g:'5-5', h: null, b: null, t:'নেপোলিয়নের মৃত্যু — ১৮২১', d:'৫ মে ১৮২১ সেন্ট হেলেনা দ্বীপে নির্বাসনে মারা যান নেপোলিয়ন বোনাপার্ট — ইউরোপ কাঁপানো সম্রাটের শেষ অধ্যায়।' },
+{ g:'5-5', h: null, b: null, t:'ইতালির ইথিওপিয়া দখল — ১৯৩৬', d:'৫ মে ১৯৩৬ ইতালীয় বাহিনী ইথিওপিয়ার রাজধানী আদ্দিস আবাবায় প্রবেশ করে — মুসোলিনির আফ্রিকা সাম্রাজ্যের বিস্তার।' },
+{ g:'5-6', h: null, b: null, t:'পেনি ব্ল্যাক ব্যবহার শুরু — ১৮৪০', d:'৬ মে ১৮৪০ বিশ্বের প্রথম আঠালো ডাকটিকিট পেনি ব্ল্যাক ব্যবহার শুরু হয় — ডাক ব্যবস্থায় বিপ্লব আসে।' },
+{ g:'5-6', h: null, b: null, t:'হিন্ডেনবার্গ দুর্ঘটনা — ১৯৩৭', d:'৬ মে ১৯৩৭ নিউ জার্সিতে জার্মান বিমানজাহাজ হিন্ডেনবার্গে আগুন লেগে ৩৬ জন নিহত হন — বাণিজ্যিক বিমানজাহাজ যুগের সমাপ্তি হয়।' },
+{ g:'5-7', h: null, b: null, t:'লুসিতানিয়া ডুবে — ১৯১৫', d:'৭ মে ১৯১৫ জার্মান সাবমেরিনের টর্পেডোতে ব্রিটিশ জাহাজ লুসিতানিয়া ডুবে ১,১৯৮ জন নিহত হন — যুক্তরাষ্ট্রের যুদ্ধে প্রবেশের পথ তৈরি হয়।' },
+{ g:'5-7', h: null, b: null, t:'রেঁসে জার্মানির আত্মসমর্পণ স্বাক্ষর — ১৯৪৫', d:'৭ মে ১৯৪৫ ফ্রান্সের রেঁসে জার্মানি আত্মসমর্পণ দলিলে সই করে — ইউরোপে দ্বিতীয় বিশ্বযুদ্ধের সমাপ্তি।' },
+{ g:'5-8', h: null, b: null, t:'কোকা-কোলা প্রথম পরিবেশন — ১৮৮৬', d:'৮ মে ১৮৮৬ আটলান্টায় প্রথমবার কোকা-কোলা পরিবেশন করা হয় — ফার্মাসিস্ট জন পেম্বারটনের তৈরি পানীয় বিশ্বের সবচেয়ে পরিচিত ব্র্যান্ড হয়।' },
+{ g:'5-8', h: null, b: null, t:'গুটিবসন্ত নির্মূল ঘোষণা — ১৯৮০', d:'৮ মে ১৯৮০ বিশ্ব স্বাস্থ্য সংস্থা গুটিবসন্ত নির্মূলের ঘোষণা দেয় — টিকার মাধ্যমে নির্মূল হওয়া প্রথম রোগ।' },
+{ g:'5-9', h: null, b: null, t:'কলম্বাসের চতুর্থ অভিযান — ১৫০২', d:'৯ মে ১৫০২ কলম্বাস তার চতুর্থ ও শেষ আমেরিকা অভিযানে বের হন — মধ্য আমেরিকার উপকূল ঘুরে আসেন।' },
+{ g:'5-9', h: null, b: null, t:'প্রথম গর্ভনিরোধক বড়ি অনুমোদন — ১৯৬০', d:'৯ মে ১৯৬০ মার্কিন খাদ্য ও ওষুধ প্রশাসন প্রথম গর্ভনিরোধক বড়ি অনুমোদন করে — নারীর প্রজনন অধিকারে বড় পরিবর্তন আসে।' },
+{ g:'5-10', h: null, b: null, t:'প্রথম ট্রান্সকন্টিনেন্টাল রেলপথ সম্পন্ন — ১৮৬৯', d:'১০ মে ১৮৬৯ যুক্তরাষ্ট্রের পূর্ব ও পশ্চিম রেলপথ ইউটাহতে যুক্ত হয় — সোনার স্পাইক দিয়ে সম্পন্ন হয় প্রথম মহাদেশ-পারের রেলপথ।' },
+{ g:'5-10', h: null, b: null, t:'চার্চিল প্রধানমন্ত্রী — ১৯৪০', d:'১০ মে ১৯৪০ উইনস্টন চার্চিল ব্রিটেনের প্রধানমন্ত্রী হন — দ্বিতীয় বিশ্বযুদ্ধে ব্রিটেনের নেতৃত্ব দেন তিনি।' },
+{ g:'5-11', h: null, b: null, t:'ব্রিটিশ প্রধানমন্ত্রী হত্যা — ১৮১২', d:'১১ মে ১৮১২ ব্রিটিশ প্রধানমন্ত্রী স্পেন্সার পার্সিভাল লন্ডনে গুলিতে নিহত হন — দায়িত্বে থাকা অবস্থায় নিহত একমাত্র ব্রিটিশ প্রধানমন্ত্রী।' },
+{ g:'5-11', h: null, b: null, t:'আইখম্যান আর্জেন্টিনায় ধরা — ১৯৬০', d:'১১ মে ১৯৬০ ইসরায়েলি এজেন্টরা আর্জেন্টিনায় নাৎসি কর্মকর্তা অ্যাডলফ আইখম্যানকে ধরে — জেরুজালেমে তার বিচার হয়।' },
+{ g:'5-12', h: null, b: null, t:'লিন্ডবার্গ শিশুর মরদেহ পাওয়া — ১৯৩২', d:'১২ মে ১৯৩২ অপহৃত লিন্ডবার্গ শিশুর মরদেহ পাওয়া যায় — "শতাব্দীর অপরাধ" নামে পরিচিত এই মামলা।' },
+{ g:'5-12', h: null, b: null, t:'সিচুয়ান ভূমিকম্প — ২০০৮', d:'১২ মে ২০০৮ চীনের সিচুয়ানে ভয়াবহ ভূমিকম্পে প্রায় ৯০,০০০ মানুষের মৃত্যু হয়।' },
+{ g:'5-13', h: null, b: null, t:'মেক্সিকোর বিরুদ্ধে যুদ্ধ ঘোষণা — ১৮৪৬', d:'১৩ মে ১৮৪৬ যুক্তরাষ্ট্র মেক্সিকোর বিরুদ্ধে যুদ্ধ ঘোষণা করে — ক্যালিফোর্নিয়াসহ বিশাল ভূখণ্ড হাতবদল হয়।' },
+{ g:'5-13', h: null, b: null, t:'প্রথম ফর্মুলা ওয়ান রেস — ১৯৫০', d:'১৩ মে ১৯৫০ ইংল্যান্ডের সিলভারস্টোনে প্রথম ফর্মুলা ওয়ান বিশ্ব চ্যাম্পিয়নশিপ রেস হয়।' },
+{ g:'5-14', h: null, b: null, t:'লুই চতুর্দশ ফ্রান্সের রাজা — ১৬৪৩', d:'১৪ মে ১৬৪৩ মাত্র চার বছর বয়সে লুই চতুর্দশ ফ্রান্সের রাজা হন — ৭২ বছরের শাসন, ইউরোপের ইতিহাসে দীর্ঘতম।' },
+{ g:'5-14', h: null, b: null, t:'ওয়ারশ চুক্তি স্বাক্ষর — ১৯৫৫', d:'১৪ মে ১৯৫৫ সোভিয়েত জোটের দেশগুলো ওয়ারশ চুক্তিতে সই করে — ন্যাটোর বিপরীতে পূর্ব জোটের সামরিক সংস্থা।' },
+{ g:'5-15', h: null, b: null, t:'মস্কো মেট্রো চালু — ১৯৩৫', d:'১৫ মে ১৯৩৫ মস্কো মেট্রো চালু হয় — সুন্দর স্টেশন স্থাপত্যের জন্য বিখ্যাত এই পাতালরেল।' },
+{ g:'5-15', h: null, b: null, t:'ব্রিটেনের প্রথম হাইড্রোজেন বোমা — ১৯৫৭', d:'১৫ মে ১৯৫৭ ব্রিটেন প্রথম হাইড্রোজেন বোমা পরীক্ষা চালায় — পারমাণবিক শক্তিধর দেশগুলোর ক্লাবে যোগ দেয়।' },
+{ g:'5-16', h: null, b: null, t:'প্রথম অস্কার পুরস্কার — ১৯২৯', d:'১৬ মে ১৯২৯ হলিউডে প্রথম অস্কার পুরস্কার দেওয়া হয় — ১৫ মিনিটের অনুষ্ঠানে ১২টি পুরস্কার দেওয়া হয়েছিল।' },
+{ g:'5-16', h: null, b: null, t:'চীনে সাংস্কৃতিক বিপ্লব শুরু — ১৯৬৬', d:'১৬ মে ১৯৬৬ চীনে সাংস্কৃতিক বিপ্লবের নির্দেশনা জারি হয় — এক দশকের বিশৃঙ্খলার শুরু।' },
+{ g:'5-17', h: null, b: null, t:'ব্রাউন বনাম বোর্ড রায় — ১৯৫৪', d:'১৭ মে ১৯৫৪ মার্কিন সুপ্রিম কোর্ট স্কুলে বর্ণবৈষম্য অসাংবিধানিক ঘোষণা করে — নাগরিক অধিকার আন্দোলনের ভিত্তি তৈরি হয়।' },
+{ g:'5-17', h: null, b: null, t:'WHO সমকামিতাকে রোগের তালিকা থেকে বাদ — ১৯৯০', d:'১৭ মে ১৯৯০ বিশ্ব স্বাস্থ্য সংস্থা সমকামিতাকে মানসিক রোগের তালিকা থেকে বাদ দেয় — এই দিনটি এখন আন্তর্জাতিক সমকামভীতি-বিরোধী দিবস।' },
+{ g:'5-18', h: null, b: null, t:'মাউন্ট সেন্ট হেলেন্স অগ্ন্যুৎপাত — ১৯৮০', d:'১৮ মে ১৯৮০ ওয়াশিংটনে মাউন্ট সেন্ট হেলেন্স আগ্নেয়গিরিতে বিস্ফোরণে ৫৭ জন নিহত হন — পাহাড়ের চূড়া উড়ে যায়।' },
+{ g:'5-18', h: null, b: null, t:'সোমালিল্যান্ড স্বাধীনতা ঘোষণা — ১৯৯১', d:'১৮ মে ১৯৯১ সোমালিল্যান্ড সোমালিয়া থেকে স্বাধীনতা ঘোষণা করে — আন্তর্জাতিক স্বীকৃতি না পেলেও কার্যত স্বতন্ত্র রাষ্ট্র হিসেবে চলে।' },
+{ g:'5-19', h: null, b: null, t:'অ্যান বোলিনের মৃত্যুদণ্ড — ১৫৩৬', d:'১৯ মে ১৫৩৬ হেনরি অষ্টমের দ্বিতীয় স্ত্রী অ্যান বোলিনের শিরশ্ছেদ করা হয় — তার মেয়ে পরে রানি প্রথম এলিজাবেথ হন।' },
+{ g:'5-19', h: null, b: null, t:'মেরিলিন মনরোর "হ্যাপি বার্থডে" — ১৯৬২', d:'১৯ মে ১৯৬২ মেরিলিন মনরো কেনেডির জন্মদিনে "হ্যাপি বার্থডে মিস্টার প্রেসিডেন্ট" গান গেয়ে ইতিহাসে জায়গা নেন।' },
+{ g:'5-20', h: null, b: null, t:'হোমস্টেড আইন — ১৮৬২', d:'২০ মে ১৮৬২ লিংকন হোমস্টেড আইনে সই করেন — পাঁচ বছর চাষ করলেই ১৬০ একর সরকারি জমি পাওয়া যেত।' },
+{ g:'5-20', h: null, b: null, t:'ইয়ারহার্ট আটলান্টিক পাড়ি শুরু — ১৯৩২', d:'২০ মে ১৯৩২ অ্যামেলিয়া ইয়ারহার্ট এককভাবে আটলান্টিক পাড়ি দিতে রওনা হন — নারী বৈমানিক হিসেবে প্রথম এই কৃতিত্ব।' },
+{ g:'5-21', h: null, b: null, t:'আমেরিকান রেড ক্রস প্রতিষ্ঠা — ১৮৮১', d:'২১ মে ১৮৮১ ক্লারা বার্টন আমেরিকান রেড ক্রস প্রতিষ্ঠা করেন — যুদ্ধ ও দুর্যোগে মানবিক সাহায্যের সংস্থা।' },
+{ g:'5-21', h: null, b: null, t:'লিন্ডবার্গ প্যারিসে নামেন — ১৯২৭', d:'২১ মে ১৯২৭ চার্লস লিন্ডবার্গ এককভাবে আটলান্টিক পাড়ি দিয়ে প্যারিসে নামেন — বিশ্বব্যাপী নায়ক হয়ে ওঠেন।' },
+{ g:'5-22', h: null, b: null, t:'ইতিহাসের শক্তিশালী ভূমিকম্প — ১৯৬০', d:'২২ মে ১৯৬০ চিলির ভালদিভিয়ায় ৯.৫ মাত্রার ভূমিকম্প হয় — যন্ত্রে মাপা ইতিহাসের সবচেয়ে শক্তিশালী ভূমিকম্প।' },
+{ g:'5-22', h: null, b: null, t:'আর্থার কোনান ডয়েলের জন্ম — ১৮৫৯', d:'২২ মে ১৮৫৯ স্কটল্যান্ডে জন্ম নেন আর্থার কোনান ডয়েল — শার্লক হোমসের স্রষ্টা।' },
+{ g:'5-23', h: null, b: null, t:'বনি ও ক্লাইড নিহত — ১৯৩৪', d:'২৩ মে ১৯৩৪ পুলিশের অতর্কিত গুলিতে কুখ্যাত অপরাধী জুটি বনি পার্কার ও ক্লাইড ব্যারো নিহত হন।' },
+{ g:'5-23', h: null, b: null, t:'পশ্চিম জার্মানি প্রতিষ্ঠা — ১৯৪৯', d:'২৩ মে ১৯৪৯ পশ্চিম জার্মানির সংবিধান (বেসিক ল) কার্যকর হয় — ফেডারেল রিপাবলিক অফ জার্মানির জন্ম।' },
+{ g:'5-24', h: null, b: null, t:'ব্রুকলিন ব্রিজ উদ্বোধন — ১৮৮৩', d:'২৪ মে ১৮৮৩ নিউইয়র্কে ব্রুকলিন ব্রিজ উদ্বোধন হয় — তখনকার বিশ্বের দীর্ঘতম ঝুলন্ত সেতু।' },
+{ g:'5-24', h: null, b: null, t:'প্রথম ইউরোভিশন গানের প্রতিযোগিতা — ১৯৫৬', d:'২৪ মে ১৯৫৬ সুইজারল্যান্ডে প্রথম ইউরোভিশন গানের প্রতিযোগিতা হয় — সাতটি দেশ অংশ নেয়।' },
+{ g:'5-25', h: null, b: null, t:'কেনেডির চন্দ্রাভিযান ঘোষণা — ১৯৬১', d:'২৫ মে ১৯৬১ কেনেডি ঘোষণা করেন — দশকের শেষের আগে মানুষ চাঁদে যাবে ও নিরাপদে ফিরবে।' },
+{ g:'5-25', h: null, b: null, t:'স্টার ওয়ার্স মুক্তি — ১৯৭৭', d:'২৫ মে ১৯৭৭ প্রথম স্টার ওয়ার্স ছবি মুক্তি পায় — চলচ্চিত্র ও জনপ্রিয় সংস্কৃতি বদলে যায়।' },
+{ g:'5-26', h: null, b: null, t:'শেষ রুশ জারের অভিষেক — ১৮৯৬', d:'২৬ মে ১৮৯৬ দ্বিতীয় নিকোলাস রাশিয়ার শেষ জার হিসেবে অভিষিক্ত হন — ২১ বছর পর বিপ্লবে তার পতন হয়।' },
+{ g:'5-26', h: null, b: null, t:'ডানকার্ক থেকে উদ্ধার শুরু — ১৯৪০', d:'২৬ মে ১৯৪০ ডানকার্ক থেকে মিত্রবাহিনীর উদ্ধার অভিযান (অপারেশন ডায়নামো) শুরু হয় — প্রায় ৩,৩৮,০০০ সেনাকে উদ্ধার করা হয়।' },
+{ g:'5-27', h: null, b: null, t:'গোল্ডেন গেট ব্রিজ উদ্বোধন — ১৯৩৭', d:'২৭ মে ১৯৩৭ গোল্ডেন গেট ব্রিজ পথচারীদের জন্য খুলে দেওয়া হয় — পরদিন যান চলাচল শুরু হয়।' },
+{ g:'5-27', h: null, b: null, t:'জওহরলাল নেহরুর মৃত্যু — ১৯৬৪', d:'২৭ মে ১৯৬৪ ভারতের প্রথম প্রধানমন্ত্রী জওহরলাল নেহরু মারা যান — ১৭ বছর প্রধানমন্ত্রী ছিলেন তিনি।' },
+{ g:'5-28', h: null, b: null, t:'ডিওন পাঁচ যমজের জন্ম — ১৯৩৪', d:'২৮ মে ১৯৩৪ কানাডায় ডিওন পাঁচ যমজের জন্ম হয় — বেঁচে থাকা প্রথম একসাথে জন্মানো পাঁচ যমজ।' },
+{ g:'5-28', h: null, b: null, t:'রুস্ত মস্কোতে বিমান নামান — ১৯৮৭', d:'২৮ মে ১৯৮৭ পশ্চিম জার্মান তরুণ ম্যাথিয়াস রুস্ত ছোট বিমান নিয়ে মস্কোর রেড স্কয়ারে নামেন — সোভিয়েত বিমান প্রতিরক্ষার দুর্বলতা প্রকাশ পায়।' },
+{ g:'5-29', h: null, b: null, t:'কনস্টান্টিনোপলের পতন — ১৪৫৩', d:'২৯ মে ১৪৫৩ উসমানি সুলতান দ্বিতীয় মুহাম্মদ কনস্টান্টিনোপল জয় করেন — বাইজেন্টাইন সাম্রাজ্যের অবসান, মধ্যযুগের সমাপ্তি ধরা হয়।' },
+{ g:'5-29', h: null, b: null, t:'জন এফ কেনেডির জন্ম — ১৯১৭', d:'২৯ মে ১৯১৭ ম্যাসাচুসেটসে জন্ম নেন জন এফ কেনেডি — যুক্তরাষ্ট্রের ৩৫তম প্রেসিডেন্ট।' },
+{ g:'5-30', h: null, b: null, t:'প্রথম ইন্ডিয়ানাপলিস ৫০০ — ১৯১১', d:'৩০ মে ১৯১১ প্রথম ইন্ডিয়ানাপলিস ৫০০ গাড়ি রেস হয় — বিশ্বের অন্যতম বিখ্যাত মোটর রেসের শুরু।' },
+{ g:'5-30', h: null, b: null, t:'তিয়ানানমেনে গণতন্ত্রের দেবী মূর্তি — ১৯৮৯', d:'৩০ মে ১৯৮৯ তিয়ানানমেন স্কয়ারে ছাত্ররা "গণতন্ত্রের দেবী" মূর্তি স্থাপন করে — গণতন্ত্র আন্দোলনের প্রতীক হয়ে ওঠে।' },
+{ g:'5-31', h: null, b: null, t:'জুটল্যান্ডের যুদ্ধ — ১৯১৬', d:'৩১ মে ১৯১৬ প্রথম বিশ্বযুদ্ধে ব্রিটিশ ও জার্মান নৌবহরের মধ্যে জুটল্যান্ডের যুদ্ধ শুরু হয় — ইতিহাসের সবচেয়ে বড় নৌযুদ্ধগুলোর একটি।' },
+{ g:'5-31', h: null, b: null, t:'আইখম্যানের ফাঁসি — ১৯৬২', d:'৩১ মে ১৯৬২ ইসরায়েলে নাৎসি কর্মকর্তা অ্যাডলফ আইখম্যানের ফাঁসি কার্যকর হয়।' },
+{ g:'6-1', h: null, b: null, t:'কেন্টাকি অঙ্গরাজ্য — ১৭৯২', d:'১ জুন ১৭৯২ কেন্টাকি যুক্তরাষ্ট্রের ১৫তম অঙ্গরাজ্য হয়।' },
+{ g:'6-1', h: null, b: null, t:'সিএনএন চালু — ১৯৮০', d:'১ জুন ১৯৮০ সিএনএন সম্প্রচার শুরু করে — বিশ্বের প্রথম ২৪ ঘণ্টার সংবাদ চ্যানেল।' },
+{ g:'6-2', h: null, b: null, t:'মেইনে প্রথম মদ নিষেধাজ্ঞা আইন — ১৮৫১', d:'২ জুন ১৮৫১ মেইনে যুক্তরাষ্ট্রের প্রথম রাজ্যব্যাপী মদ নিষেধাজ্ঞা আইন হয় — "মেইন ল" নামে পরিচিত।' },
+{ g:'6-2', h: null, b: null, t:'আদিবাসীদের মার্কিন নাগরিকত্ব — ১৯২৪', d:'২ জুন ১৯২৪ যুক্তরাষ্ট্রে জন্ম নেওয়া সব আদিবাসীকে নাগরিকত্ব দেওয়ার আইন হয়।' },
+{ g:'6-3', h: null, b: null, t:'"কেসি অ্যাট দ্য ব্যাট" প্রকাশ — ১৮৮৮', d:'৩ জুন ১৮৮৮ "কেসি অ্যাট দ্য ব্যাট" কবিতা প্রকাশিত হয় — বেসবল নিয়ে সবচেয়ে বিখ্যাত কবিতা।' },
+{ g:'6-3', h: null, b: null, t:'পোপ ২৩তম জনের মৃত্যু — ১৯৬৩', d:'৩ জুন ১৯৬৩ পোপ ২৩তম জন মারা যান — দ্বিতীয় ভ্যাটিকান কাউন্সিল ডাকা পোপ, "ভালো পোপ" নামে পরিচিত।' },
+{ g:'6-4', h: null, b: null, t:'মিডওয়ে যুদ্ধ শুরু — ১৯৪২', d:'৪ জুন ১৯৪২ মিডওয়ের যুদ্ধ শুরু হয় — প্রশান্ত মহাসাগরে জাপানি নৌশক্তির মেরুদণ্ড ভেঙে যায়।' },
+{ g:'6-4', h: null, b: null, t:'তিয়ানানমেনে দমন — ১৯৮৯', d:'৪ জুন ১৯৮৯ বেইজিংয়ের তিয়ানানমেন স্কয়ারে গণতন্ত্রপন্থী বিক্ষোভকারীদের উপর সেনাবাহিনী গুলি চালায় — শত শত মানুষের মৃত্যু হয়।' },
+{ g:'6-5', h: null, b: null, t:'মার্শাল পরিকল্পনা ঘোষণা — ১৯৪৭', d:'৫ জুন ১৯৪৭ হার্ভার্ডে ভাষণে জর্জ মার্শাল ইউরোপ পুনর্গঠন পরিকল্পনা ঘোষণা করেন — যুদ্ধবিধ্বস্ত ইউরোপের পুনর্জন্ম।' },
+{ g:'6-5', h: null, b: null, t:'রবার্ট কেনেডি গুলিবিদ্ধ — ১৯৬৮', d:'৫ জুন ১৯৬৮ ক্যালিফোর্নিয়া প্রাইমারি জয়ের রাতে রবার্ট কেনেডিকে গুলি করা হয় — পরদিন তার মৃত্যু হয়।' },
+{ g:'6-6', h: null, b: null, t:'ওয়াইএমসিএ প্রতিষ্ঠা — ১৮৪৪', d:'৬ জুন ১৮৪৪ লন্ডনে ওয়াইএমসিএ প্রতিষ্ঠিত হয় — যুবকদের কল্যাণে কাজ করা এই সংস্থা বিশ্বজুড়ে ছড়িয়ে পড়ে।' },
+{ g:'6-6', h: null, b: null, t:'প্রথম ড্রাইভ-ইন সিনেমা — ১৯৩৩', d:'৬ জুন ১৯৩৩ নিউ জার্সিতে বিশ্বের প্রথম ড্রাইভ-ইন সিনেমা খোলে — গাড়িতে বসে সিনেমা দেখার যুগ শুরু হয়।' },
+{ g:'6-7', h: null, b: null, t:'ভ্যাটিকান সিটি প্রতিষ্ঠা — ১৯২৯', d:'৭ জুন ১৯২৯ ল্যাটেরান চুক্তি কার্যকর হয় — ভ্যাটিকান সিটি স্বাধীন রাষ্ট্র হিসেবে প্রতিষ্ঠিত হয়।' },
+{ g:'6-7', h: null, b: null, t:'বেনেসের পদত্যাগ — ১৯৪৮', d:'৭ জুন ১৯৪৮ চেকোস্লোভাকিয়ার প্রেসিডেন্ট এডভার্ড বেনেস পদত্যাগ করেন — কমিউনিস্টদের ক্ষমতা দখল সম্পন্ন হয়।' },
+{ g:'6-8', h: null, b: null, t:'ফ্রাঙ্ক লয়েড রাইটের জন্ম — ১৮৬৯', d:'৮ জুন ১৮৬৯ উইসকনসিনে জন্ম নেন স্থপতি ফ্রাঙ্ক লয়েড রাইট — আধুনিক স্থাপত্যের অন্যতম প্রভাবশালী স্থপতি।' },
+{ g:'6-8', h: null, b: null, t:'অরওয়েলের "১৯৮৪" প্রকাশ — ১৯৪৯', d:'৮ জুন ১৯৪৯ জর্জ অরওয়েলের "নাইনটিন এইটি-ফোর" প্রকাশিত হয় — সর্বগ্রাসী শাসনের বিরুদ্ধে চিরকালের সতর্কবাণী।' },
+{ g:'6-9', h: null, b: null, t:'চার্লস ডিকেন্সের মৃত্যু — ১৮৭০', d:'৯ জুন ১৮৭০ লন্ডনে মারা যান চার্লস ডিকেন্স — "অলিভার টুইস্ট" ও "আ টেল অফ টু সিটিজ"-এর লেখক।' },
+{ g:'6-9', h: null, b: null, t:'ডোনাল্ড ডাকের আত্মপ্রকাশ — ১৯৩৪', d:'৯ জুন ১৯৩৪ ডিজনির কার্টুনে প্রথমবার ডোনাল্ড ডাক আসে — মিকি মাউসের পর সবচেয়ে জনপ্রিয় ডিজনি চরিত্র।' },
+{ g:'6-10', h: null, b: null, t:'সালেম ডাইনি বিচারে প্রথম ফাঁসি — ১৬৯২', d:'১০ জুন ১৬৯২ সালেমে ডাইনি অভিযোগে প্রথম ব্যক্তিকে ফাঁসি দেওয়া হয় — কুসংস্কারের বিচারের কালো অধ্যায়।' },
+{ g:'6-10', h: null, b: null, t:'ছয় দিনের যুদ্ধ শেষ — ১৯৬৭', d:'১০ জুন ১৯৬৭ ছয় দিনের যুদ্ধে যুদ্ধবিরতি হয় — ইসরায়েল সিনাই, গাজা, পশ্চিম তীর ও গোলান দখল করে।' },
+{ g:'6-11', h: null, b: null, t:'হেনরি অষ্টমের বিয়ে — ১৫০৯', d:'১১ জুন ১৫০৯ হেনরি অষ্টম ক্যাথরিন অফ অ্যারাগনকে বিয়ে করেন — এই বিয়ে ভাঙা নিয়ে পরে ইংল্যান্ডের গির্জা রোম থেকে আলাদা হয়।' },
+{ g:'6-11', h: null, b: null, t:'বৌদ্ধ ভিক্ষুর আত্মাহুতি — ১৯৬৩', d:'১১ জুন ১৯৬৩ সায়গনে বৌদ্ধ ভিক্ষু থিচ কুয়াং ডুক আগুনে আত্মাহুতি দেন — দক্ষিণ ভিয়েতনাম সরকারের ধর্মীয় দমন-পীড়নের প্রতিবাদে।' },
+{ g:'6-12', h: null, b: null, t:'আনা ফ্রাঙ্ক ডায়েরি লেখা শুরু — ১৯৪২', d:'১২ জুন ১৯৪২ তেরোতম জন্মদিনে আনা ফ্রাঙ্ক ডায়েরি লেখা শুরু করেন — হলোকস্টের সবচেয়ে মর্মস্পর্শী দলিল হয়ে ওঠে।' },
+{ g:'6-12', h: null, b: null, t:'রেগানের "এই প্রাচীর ভেঙে ফেলুন" — ১৯৮৭', d:'১২ জুন ১৯৮৭ বার্লিনে রেগান গর্বাচেভকে উদ্দেশ্য করে বলেন — "মিস্টার গর্বাচেভ, এই প্রাচীর ভেঙে ফেলুন!"' },
+{ g:'6-13', h: null, b: null, t:'কৃষক বিদ্রোহ লন্ডনে পৌঁছে — ১৩৮১', d:'১৩ জুন ১৩৮১ ওয়াট টাইলারের নেতৃত্বে কৃষক বিদ্রোহীরা লন্ডনে প্রবেশ করে — মধ্যযুগীয় ইংল্যান্ডের সবচেয়ে বড় গণবিদ্রোহ।' },
+{ g:'6-13', h: null, b: null, t:'পেন্টাগন পেপারস প্রকাশ — ১৯৭১', d:'১৩ জুন ১৯৭১ নিউইয়র্ক টাইমস পেন্টাগন পেপারস প্রকাশ শুরু করে — ভিয়েতনাম যুদ্ধ নিয়ে সরকারের গোপন দলিল ফাঁস হয়।' },
+{ g:'6-14', h: null, b: null, t:'ব্যাবেজ ডিফারেন্স ইঞ্জিন প্রস্তাব — ১৮২২', d:'১৪ জুন ১৮২২ চার্লস ব্যাবেজ ডিফারেন্স ইঞ্জিনের প্রস্তাব দেন — আধুনিক কম্পিউটারের পূর্বসূরি।' },
+{ g:'6-14', h: null, b: null, t:'প্যারিসে জার্মান প্রবেশ — ১৯৪০', d:'১৪ জুন ১৯৪০ জার্মান বাহিনী প্যারিসে প্রবেশ করে — ফ্রান্সের পতন প্রায় সম্পন্ন হয়।' },
+{ g:'6-15', h: null, b: null, t:'ওয়াশিংটন সেনাপ্রধান নিযুক্ত — ১৭৭৫', d:'১৫ জুন ১৭৭৫ কংগ্রেস জর্জ ওয়াশিংটনকে মহাদেশীয় বাহিনীর প্রধান সেনাপতি নিযুক্ত করে।' },
+{ g:'6-15', h: null, b: null, t:'মাউন্ট পিনাটুবো অগ্ন্যুৎপাত — ১৯৯১', d:'১৫ জুন ১৯৯১ ফিলিপাইনে পিনাটুবো আগ্নেয়গিরিতে শতাব্দীর অন্যতম বড় অগ্ন্যুৎপাত হয় — বৈশ্বিক তাপমাত্রা সাময়িক কমে যায়।' },
+{ g:'6-16', h: null, b: null, t:'লিংকনের "বিভক্ত বাড়ি" ভাষণ — ১৮৫৮', d:'১৬ জুন ১৮৫৮ লিংকন বলেন — "নিজের বিরুদ্ধে বিভক্ত বাড়ি দাঁড়িয়ে থাকতে পারে না" — দাসপ্রথা নিয়ে জাতির বিভক্তির ইঙ্গিত।' },
+{ g:'6-16', h: null, b: null, t:'ফোর্ড মোটর কোম্পানি প্রতিষ্ঠা — ১৯০৩', d:'১৬ জুন ১৯০৩ হেনরি ফোর্ড ফোর্ড মোটর কোম্পানি প্রতিষ্ঠা করেন — গাড়ি সাধারণ মানুষের নাগালে আনার বিপ্লব শুরু হয়।' },
+{ g:'6-17', h: null, b: null, t:'স্ট্যাচু অব লিবার্টি নিউইয়র্কে পৌঁছে — ১৮৮৫', d:'১৭ জুন ১৮৮৫ ফ্রান্সের উপহার স্ট্যাচু অব লিবার্টি টুকরো টুকরো হয়ে নিউইয়র্ক বন্দরে পৌঁছায়।' },
+{ g:'6-17', h: null, b: null, t:'ফ্রান্সে পেতেঁর যুদ্ধবিরতি আবেদন — ১৯৪০', d:'১৭ জুন ১৯৪০ মার্শাল পেতেঁ ফ্রান্সের হয়ে জার্মানির কাছে যুদ্ধবিরতি চান — ভিশি ফ্রান্সের যুগ শুরু হয়।' },
+{ g:'6-18', h: null, b: null, t:'সুসান বি অ্যান্থনির বিচার — ১৮৭৩', d:'১৮ জুন ১৮৭৩ নারীদের ভোটাধিকার কর্মী সুসান বি অ্যান্থনিকে অবৈধভাবে ভোট দেওয়ার দায়ে দোষী সাব্যস্ত করা হয়।' },
+{ g:'6-18', h: null, b: null, t:'সল্ট-২ চুক্তি — ১৯৭৯', d:'১৮ জুন ১৯৭৯ ভিয়েনায় যুক্তরাষ্ট্র ও সোভিয়েত ইউনিয়ন সল্ট-২ পারমাণবিক অস্ত্র সীমিতকরণ চুক্তিতে সই করে।' },
+{ g:'6-19', h: null, b: null, t:'রোজেনবার্গ দম্পতির ফাঁসি — ১৯৫৩', d:'১৯ জুন ১৯৫৩ জুলিয়াস ও এথেল রোজেনবার্গের ফাঁসি কার্যকর হয় — স্নায়ুযুদ্ধের গুপ্তচর মামলার মর্মান্তিক সমাপ্তি।' },
+{ g:'6-19', h: null, b: null, t:'গারফিল্ড কমিক স্ট্রিপ — ১৯৭৮', d:'১৯ জুন ১৯৭৮ জিম ডেভিসের গারফিল্ড কমিক স্ট্রিপ প্রথম প্রকাশিত হয় — বিশ্বের সবচেয়ে বেশি ছাপা কমিক স্ট্রিপ।' },
+{ g:'6-20', h: null, b: null, t:'টেনিস কোর্ট শপথ — ১৭৮৯', d:'২০ জুন ১৭৮৯ ফরাসি তৃতীয় এস্টেটের প্রতিনিধিরা টেনিস কোর্টে শপথ নেন — সংবিধান না হওয়া পর্যন্ত ভাঙবেন না, ফরাসি বিপ্লবের সূচনা।' },
+{ g:'6-20', h: null, b: null, t:'মস্কো-ওয়াশিংটন হটলাইন চুক্তি — ১৯৬৩', d:'২০ জুন ১৯৬৩ কিউবা ক্ষেপণাস্ত্র সংকটের পর মস্কো-ওয়াশিংটন সরাসরি যোগাযোগ লাইন (হটলাইন) স্থাপনের চুক্তি হয়।' },
+{ g:'6-21', h: null, b: null, t:'নিউ হ্যাম্পশায়ার অঙ্গরাজ্য — ১৭৮৮', d:'২১ জুন ১৭৮৮ নিউ হ্যাম্পশায়ার নবম রাজ্য হিসেবে মার্কিন সংবিধান অনুমোদন করে — সংবিধান কার্যকর হওয়ার শর্ত পূরণ হয়।' },
+{ g:'6-21', h: null, b: null, t:'মিসিসিপিতে তিন কর্মী নিখোঁজ — ১৯৬৪', d:'২১ জুন ১৯৬৪ মিসিসিপিতে তিন নাগরিক অধিকার কর্মী নিখোঁজ হন — পরে তাদের হত্যার ঘটনা প্রকাশ পায়, নাগরিক অধিকার আইনের পথ খোলে।' },
+{ g:'6-22', h: null, b: null, t:'জো লুইস বিশ্ব চ্যাম্পিয়ন — ১৯৩৭', d:'২২ জুন ১৯৩৭ জো লুইস বিশ্ব হেভিওয়েট বক্সিং চ্যাম্পিয়ন হন — বর্ণবাদী যুগে কৃষ্ণাঙ্গ নায়ক হিসেবে প্রতীক হয়ে ওঠেন।' },
+{ g:'6-22', h: null, b: null, t:'জিআই বিল স্বাক্ষর — ১৯৪৪', d:'২২ জুন ১৯৪৪ রুজভেল্ট জিআই বিলে সই করেন — ফেরত আসা সেনাদের শিক্ষা ও বাড়ির ঋণের সুযোগ, মার্কিন মধ্যবিত্তের উত্থান।' },
+{ g:'6-23', h: null, b: null, t:'টাইপরাইটার পেটেন্ট — ১৮৬৮', d:'২৩ জুন ১৮৬৮ ক্রিস্টোফার শোলস টাইপরাইটারের পেটেন্ট পান — লেখালেখি ও অফিসের কাজ বদলে যায়।' },
+{ g:'6-23', h: null, b: null, t:'টাইটেল নাইন আইন — ১৯৭২', d:'২৩ জুন ১৯৭২ যুক্তরাষ্ট্রে টাইটেল নাইন আইন হয় — শিক্ষায় লিঙ্গ বৈষম্য নিষিদ্ধ, নারী ক্রীড়ার বিপ্লব আসে।' },
+{ g:'6-24', h: null, b: null, t:'ক্যাবট উত্তর আমেরিকায় পৌঁছান — ১৪৯৭', d:'২৪ জুন ১৪৯৭ জন ক্যাবট উত্তর আমেরিকার উপকূলে পৌঁছান — ইংল্যান্ডের জন্য নতুন মহাদেশের দাবির ভিত্তি।' },
+{ g:'6-24', h: null, b: null, t:'প্রথম উড়ন্ত সসার প্রতিবেদন — ১৯৪৭', d:'২৪ জুন ১৯৪৭ কেনেথ আর্নল্ড ওয়াশিংটনের আকাশে রহস্যময় বস্তু দেখার কথা জানান — "ফ্লাইং সসার" শব্দের জন্ম হয়।' },
+{ g:'6-25', h: null, b: null, t:'লিটল বিগহর্নের যুদ্ধ — ১৮৭৬', d:'২৫ জুন ১৮৭৬ লিটল বিগহর্নে সিউক্স ও শেয়েন যোদ্ধারা জেনারেল কাস্টারের বাহিনীকে নিশ্চিহ্ন করে দেন।' },
+{ g:'6-25', h: null, b: null, t:'মোজাম্বিক স্বাধীনতা — ১৯৭৫', d:'২৫ জুন ১৯৭৫ মোজাম্বিক পর্তুগালের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'6-26', h: null, b: null, t:'প্রথম গ্র্যান্ড প্রি রেস — ১৯০৬', d:'২৬ জুন ১৯০৬ ফ্রান্সে প্রথম গ্র্যান্ড প্রি গাড়ি রেস হয় — ফর্মুলা ওয়ান রেসিংয়ের সূচনা।' },
+{ g:'6-26', h: null, b: null, t:'এলভিস প্রিসলির শেষ কনসার্ট — ১৯৭৭', d:'২৬ জুন ১৯৭৭ এলভিস প্রিসলি তার শেষ কনসার্ট করেন — দুই মাস পর তার মৃত্যু হয়।' },
+{ g:'6-27', h: null, b: null, t:'বিশ্বের প্রথম পারমাণবিক বিদ্যুৎকেন্দ্র — ১৯৫৪', d:'২৭ জুন ১৯৫৪ সোভিয়েত ইউনিয়নের ওবনিনস্কে বিশ্বের প্রথম পারমাণবিক বিদ্যুৎকেন্দ্র চালু হয়।' },
+{ g:'6-27', h: null, b: null, t:'জিবুতি স্বাধীনতা — ১৯৭৭', d:'২৭ জুন ১৯৭৭ জিবুতি ফ্রান্সের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'6-28', h: null, b: null, t:'ভার্সাই চুক্তি স্বাক্ষর — ১৯১৯', d:'২৮ জুন ১৯১৯ ভার্সাই চুক্তিতে প্রথম বিশ্বযুদ্ধ আনুষ্ঠানিকভাবে শেষ হয় — জার্মানির উপর কঠোর শর্ত চাপানো হয়।' },
+{ g:'6-28', h: null, b: null, t:'স্টোনওয়াল দাঙ্গা শুরু — ১৯৬৯', d:'২৮ জুন ১৯৬৯ নিউইয়র্কের স্টোনওয়াল ইন-এ পুলিশি অভিযানের বিরুদ্ধে প্রতিবাদ শুরু হয় — আধুনিক সমকামী অধিকার আন্দোলনের জন্ম।' },
+{ g:'6-29', h: null, b: null, t:'মেরিলিন মনরো ও আর্থার মিলারের বিয়ে — ১৯৫৬', d:'২৯ জুন ১৯৫৬ মেরিলিন মনরো নাট্যকার আর্থার মিলারকে বিয়ে করেন — হলিউড ও সাহিত্য জগতের আলোচিত বিয়ে।' },
+{ g:'6-29', h: null, b: null, t:'প্রথম আইফোন বিক্রি — ২০০৭', d:'২৯ জুন ২০০৭ প্রথম আইফোন বাজারে আসে — স্মার্টফোনের যুগ শুরু হয়।' },
+{ g:'6-30', h: null, b: null, t:'তুংগুসকা বিস্ফোরণ — ১৯০৮', d:'৩০ জুন ১৯০৮ সাইবেরিয়ার তুংগুসকায় বিশাল বিস্ফোরণে দুই হাজার বর্গকিলোমিটার বন ধ্বংস হয় — উল্কাপিণ্ডের আঘাত বলে ধরা হয়।' },
+{ g:'6-30', h: null, b: null, t:'"দীর্ঘ ছুরির রাত" — ১৯৩৪', d:'৩০ জুন ১৯৩৪ হিটলার তার নিজের দলের প্রতিদ্বন্দ্বীদের হত্যা শুরু করেন — "দীর্ঘ ছুরির রাত" নামে পরিচিত এই শুদ্ধি অভিযান।' },
+{ g:'7-1', h: null, b: null, t:'সোমের যুদ্ধ শুরু — ১৯১৬', d:'১ জুলাই ১৯১৬ প্রথম বিশ্বযুদ্ধে সোমের যুদ্ধ শুরু হয় — প্রথম দিনেই ব্রিটিশদের ৬০,০০০ হতাহত, ইতিহাসের রক্তক্ষয়ী দিনগুলোর একটি।' },
+{ g:'7-1', h: null, b: null, t:'সোমালিয়া স্বাধীনতা — ১৯৬০', d:'১ জুলাই ১৯৬০ সোমালিয়া স্বাধীনতা পায় — ইতালীয় ও ব্রিটিশ সোমালিল্যান্ড মিলে নতুন রাষ্ট্র গঠিত হয়।' },
+{ g:'7-2', h: null, b: null, t:'প্রেসিডেন্ট গারফিল্ডের উপর গুলি — ১৮৮১', d:'২ জুলাই ১৮৮১ ওয়াশিংটনে প্রেসিডেন্ট গারফিল্ডকে গুলি করা হয় — দুই মাস পর তার মৃত্যু হয়।' },
+{ g:'7-2', h: null, b: null, t:'মার্কিন নাগরিক অধিকার আইন — ১৯৬৪', d:'২ জুলাই ১৯৬৪ জনসন নাগরিক অধিকার আইনে সই করেন — বর্ণ, ধর্ম ও লিঙ্গের ভিত্তিতে বৈষম্য নিষিদ্ধ হয়।' },
+{ g:'7-3', h: null, b: null, t:'"ব্যাক টু দ্য ফিউচার" মুক্তি — ১৯৮৫', d:'৩ জুলাই ১৯৮৫ "ব্যাক টু দ্য ফিউচার" মুক্তি পায় — সময় ভ্রমণ নিয়ে সবচেয়ে জনপ্রিয় ছবিগুলোর একটি।' },
+{ g:'7-3', h: null, b: null, t:'ইরান এয়ার ফ্লাইট ৬৫৫ ভূপাতিত — ১৯৮৮', d:'৩ জুলাই ১৯৮৮ মার্কিন যুদ্ধজাহাজের ক্ষেপণাস্ত্রে ইরানি যাত্রীবাহী বিমান ভূপাতিত হয়ে ২৯০ জন নিহত হন।' },
+{ g:'7-4', h: null, b: null, t:'"অ্যালিস ইন ওয়ান্ডারল্যান্ড" প্রকাশ — ১৮৬৫', d:'৪ জুলাই ১৮৬৫ লুইস ক্যারলের "অ্যালিস ইন ওয়ান্ডারল্যান্ড" প্রকাশিত হয় — শিশুসাহিত্যের চিরকালের ক্লাসিক।' },
+{ g:'7-4', h: null, b: null, t:'ফিলিপাইন স্বাধীনতা — ১৯৪৬', d:'৪ জুলাই ১৯৪৬ ফিলিপাইন যুক্তরাষ্ট্রের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'7-5', h: null, b: null, t:'বিকিনি পোশাকের আত্মপ্রকাশ — ১৯৪৬', d:'৫ জুলাই ১৯৪৬ প্যারিসে বিকিনি সাঁতারের পোশাক প্রথম দেখানো হয় — বিকিনি প্রবালপ্রাচীরের নামে নামকরণ করা হয়।' },
+{ g:'7-5', h: null, b: null, t:'এলভিসের প্রথম রেকর্ডিং — ১৯৫৪', d:'৫ জুলাই ১৯৫৪ এলভিস প্রিসলি প্রথম গান রেকর্ড করেন — রক অ্যান্ড রোলের রাজার যাত্রা শুরু।' },
+{ g:'7-6', h: null, b: null, t:'আলথিয়া গিবসন উইম্বলডন জয় — ১৯৫৭', d:'৬ জুলাই ১৯৫৭ আলথিয়া গিবসন প্রথম কৃষ্ণাঙ্গ হিসেবে উইম্বলডন জয় করেন — টেনিসে বর্ণবৈষম্যের দেয়াল ভাঙেন।' },
+{ g:'7-6', h: null, b: null, t:'লেনন ও ম্যাককার্টনির প্রথম সাক্ষাৎ — ১৯৫৭', d:'৬ জুলাই ১৯৫৭ লিভারপুলের এক মেলায় জন লেনন ও পল ম্যাককার্টনির প্রথম দেখা হয় — বিটলসের জন্মের সূত্রপাত।' },
+{ g:'7-7', h: null, b: null, t:'যুক্তরাষ্ট্র হাওয়াই সংযুক্ত করে — ১৮৯৮', d:'৭ জুলাই ১৮৯৮ যুক্তরাষ্ট্র হাওয়াই সংযুক্ত করে — দুই বছর পর হাওয়াই মার্কিন অঞ্চল হয়।' },
+{ g:'7-7', h: null, b: null, t:'রেগান সুপ্রিম কোর্টে প্রথম নারী মনোনয়ন — ১৯৮১', d:'৭ জুলাই ১৯৮১ রেগান স্যান্ড্রা ডে ওকনরকে সুপ্রিম কোর্টে মনোনয়ন দেন — প্রথম নারী বিচারপতি।' },
+{ g:'7-8', h: null, b: null, t:'ওয়াল স্ট্রিট জার্নাল প্রথম প্রকাশ — ১৮৮৯', d:'৮ জুলাই ১৮৮৯ ওয়াল স্ট্রিট জার্নালের প্রথম সংখ্যা প্রকাশিত হয় — বিশ্বের অন্যতম প্রভাবশালী ব্যবসায়িক সংবাদপত্র।' },
+{ g:'7-8', h: null, b: null, t:'রসওয়েল ঘটনা — ১৯৪৭', d:'৮ জুলাই ১৯৪৭ মার্কিন সেনাবাহিনী রসওয়েলে "উড়ন্ত ডিস্ক" উদ্ধারের খবর দেয়, পরে অস্বীকার করে — ইউএফও কিংবদন্তির জন্ম হয়।' },
+{ g:'7-9', h: null, b: null, t:'আর্জেন্টিনা স্বাধীনতা ঘোষণা — ১৮১৬', d:'৯ জুলাই ১৮১৬ আর্জেন্টিনা স্পেনের কাছ থেকে স্বাধীনতা ঘোষণা করে।' },
+{ g:'7-9', h: null, b: null, t:'রাসেল-আইনস্টাইন ইশতেহার — ১৯৫৫', d:'৯ জুলাই ১৯৫৫ রাসেল-আইনস্টাইন ইশতেহারে পারমাণবিক যুদ্ধের বিপদ নিয়ে বিজ্ঞানীদের সতর্কবাণী প্রকাশিত হয়।' },
+{ g:'7-10', h: null, b: null, t:'টেলস্টার উৎক্ষেপণ — ১৯৬২', d:'১০ জুলাই ১৯৬২ প্রথম বেসরকারি যোগাযোগ উপগ্রহ টেলস্টার উৎক্ষেপণ হয় — আটলান্টিক-পারের প্রথম টিভি সম্প্রচার সম্ভব হয়।' },
+{ g:'7-10', h: null, b: null, t:'বাহামা স্বাধীনতা — ১৯৭৩', d:'১০ জুলাই ১৯৭৩ বাহামা ব্রিটেনের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'7-11', h: null, b: null, t:'হ্যামিল্টন-বার ডুয়েল — ১৮০৪', d:'১১ জুলাই ১৮০৪ ডুয়েলে ভাইস প্রেসিডেন্ট অ্যারন বার আলেকজান্ডার হ্যামিল্টনকে গুলি করেন — পরদিন হ্যামিল্টনের মৃত্যু হয়।' },
+{ g:'7-11', h: null, b: null, t:'"টু কিল আ মকিংবার্ড" প্রকাশ — ১৯৬০', d:'১১ জুলাই ১৯৬০ হার্পার লির "টু কিল আ মকিংবার্ড" প্রকাশিত হয় — বর্ণবাদ ও ন্যায়বিচার নিয়ে মার্কিন সাহিত্যের শ্রেষ্ঠ উপন্যাসগুলোর একটি।' },
+{ g:'7-12', h: null, b: null, t:'সাও টোমে ও প্রিন্সিপে স্বাধীনতা — ১৯৭৫', d:'১২ জুলাই ১৯৭৫ সাও টোমে ও প্রিন্সিপে পর্তুগালের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'7-12', h: null, b: null, t:'ফ্রান্স বিশ্বকাপ জয় — ১৯৯৮', d:'১২ জুলাই ১৯৯৮ ফ্রান্স প্রথমবার বিশ্বকাপ ফুটবল জয় করে — ফাইনালে ব্রাজিলকে ৩-০ গোলে হারায়।' },
+{ g:'7-13', h: null, b: null, t:'লাইভ এইড কনসার্ট — ১৯৮৫', d:'১৩ জুলাই ১৯৮৫ লন্ডন ও ফিলাডেলফিয়ায় একসঙ্গে লাইভ এইড কনসার্ট হয় — ইথিওপিয়ার দুর্ভিক্ষের জন্য কোটি ডলার তোলা হয়।' },
+{ g:'7-13', h: null, b: null, t:'নিউইয়র্ক ব্ল্যাকআউট — ১৯৭৭', d:'১৩ জুলাই ১৯৭৭ নিউইয়র্কে ২৫ ঘণ্টার বিদ্যুৎ বিভ্রাটে শহর অন্ধকারে ডুবে যায় — লুটপাট ও বিশৃঙ্খলা ছড়িয়ে পড়ে।' },
+{ g:'7-14', h: null, b: null, t:'ইরাকে বিপ্লব — ১৯৫৮', d:'১৪ জুলাই ১৯৫৮ ইরাকে সামরিক অভ্যুত্থানে রাজতন্ত্রের পতন হয় — রাজা দ্বিতীয় ফয়সাল নিহত হন।' },
+{ g:'7-14', h: null, b: null, t:'মেরিনার ৪ মঙ্গলের ছবি — ১৯৬৫', d:'১৪ জুলাই ১৯৬৫ মেরিনার ৪ মঙ্গল গ্রহের প্রথম কাছের ছবি পাঠায় — মঙ্গলে খাল থাকার ধারণা ভেঙে যায়।' },
+{ g:'7-15', h: null, b: null, t:'রোজেটা পাথর পাওয়া — ১৭৯৯', d:'১৫ জুলাই ১৭৯৯ মিসরে রোজেটা পাথর পাওয়া যায় — এই পাথরের সাহায্যেই পরে মিসরীয় হায়ারোগ্লিফ পড়া সম্ভব হয়।' },
+{ g:'7-15', h: null, b: null, t:'অ্যাপোলো-সয়ুজ মিলন — ১৯৭৫', d:'১৫ জুলাই ১৯৭৫ মার্কিন অ্যাপোলো ও সোভিয়েত সয়ুজ মহাকাশযান কক্ষপথে মিলিত হয় — স্নায়ুযুদ্ধের মাঝে মহাকাশে হাত মেলানো।' },
+{ g:'7-16', h: null, b: null, t:'ওয়াশিংটন ডিসি রাজধানী আইন — ১৭৯০', d:'১৬ জুলাই ১৭৯০ কংগ্রেস পোটোম্যাক নদীর তীরে নতুন রাজধানী স্থাপনের আইন পাস করে — ওয়াশিংটন ডিসির জন্ম।' },
+{ g:'7-16', h: null, b: null, t:'ট্রিনিটি পারমাণবিক পরীক্ষা — ১৯৪৫', d:'১৬ জুলাই ১৯৪৫ নিউ মেক্সিকোতে প্রথম পারমাণবিক বোমা বিস্ফোরণ ঘটে — পারমাণবিক যুগের সূচনা।' },
+{ g:'7-17', h: null, b: null, t:'রোমানভ পরিবার হত্যা — ১৯১৮', d:'১৭ জুলাই ১৯১৮ বলশেভিকরা রাশিয়ার শেষ জার দ্বিতীয় নিকোলাসসহ পুরো পরিবারকে হত্যা করে।' },
+{ g:'7-17', h: null, b: null, t:'পটসডাম সম্মেলন শুরু — ১৯৪৫', d:'১৭ জুলাই ১৯৪৫ পটসডামে মিত্র নেতারা যুদ্ধোত্তর জার্মানির ভবিষ্যৎ নিয়ে সম্মেলনে বসেন — ইউরোপের নতুন মানচিত্র আঁকা হয়।' },
+{ g:'7-18', h: null, b: null, t:'স্প্যানিশ গৃহযুদ্ধ শুরু — ১৯৩৬', d:'১৮ জুলাই ১৯৩৬ স্পেনে সামরিক অভ্যুত্থান ছড়িয়ে পড়ে — তিন বছরের রক্তক্ষয়ী গৃহযুদ্ধ শুরু হয়।' },
+{ g:'7-18', h: null, b: null, t:'ইন্টেল প্রতিষ্ঠা — ১৯৬৮', d:'১৮ জুলাই ১৯৬৮ রবার্ট নয়েস ও গর্ডন মুর ইন্টেল প্রতিষ্ঠা করেন — কম্পিউটার চিপের যুগের চালক।' },
+{ g:'7-19', h: null, b: null, t:'ফ্রান্স-প্রুশিয়া যুদ্ধ শুরু — ১৮৭০', d:'১৯ জুলাই ১৮৭০ ফ্রান্স প্রুশিয়ার বিরুদ্ধে যুদ্ধ ঘোষণা করে — পরাজয়ে ফরাসি সাম্রাজ্যের পতন হয়, জার্মানি একীভূত হয়।' },
+{ g:'7-19', h: null, b: null, t:'নিকারাগুয়ায় সান্দিনিস্তা বিজয় — ১৯৭৯', d:'১৯ জুলাই ১৯৭৯ নিকারাগুয়ায় সান্দিনিস্তা বিদ্রোহীরা সোমোসা শাসনের পতন ঘটায়।' },
+{ g:'7-20', h: null, b: null, t:'হিটলারের উপর হত্যাচেষ্টা — ১৯৪৪', d:'২০ জুলাই ১৯৪৪ জার্মান কর্মকর্তারা হিটলারকে হত্যার চেষ্টা করেন (২০ জুলাই ষড়যন্ত্র) — হিটলার বেঁচে যান, ষড়যন্ত্রকারীদের ফাঁসি হয়।' },
+{ g:'7-20', h: null, b: null, t:'ভাইকিং ১ মঙ্গলে অবতরণ — ১৯৭৬', d:'২০ জুলাই ১৯৭৬ ভাইকিং ১ মঙ্গলে সফলভাবে অবতরণ করে — মঙ্গলের মাটি থেকে প্রথম ছবি পাঠায়।' },
+{ g:'7-21', h: null, b: null, t:'স্কোপস বিচার রায় — ১৯২৫', d:'২১ জুলাই ১৯২৫ "বানর বিচারে" শিক্ষক স্কোপসকে দোষী সাব্যস্ত করা হয় — বিবর্তন তত্ত্ব পড়ানো নিয়ে ঐতিহাসিক বিচার।' },
+{ g:'7-21', h: null, b: null, t:'হ্যারি পটার শেষ বই — ২০০৭', d:'২১ জুলাই ২০০৭ "হ্যারি পটার অ্যান্ড দ্য ডেথলি হ্যালোজ" প্রকাশিত হয় — প্রকাশের প্রথম দিনেই ১ কোটির বেশি কপি বিক্রি হয়।' },
+{ g:'7-22', h: null, b: null, t:'ডিলিঞ্জার নিহত — ১৯৩৪', d:'২২ জুলাই ১৯৩৪ শিকাগোতে এফবিআইয়ের গুলিতে কুখ্যাত ব্যাংক ডাকাত জন ডিলিঞ্জার নিহত হন।' },
+{ g:'7-22', h: null, b: null, t:'ওয়াইলি পোস্ট একক বিশ্ব পরিক্রমা — ১৯৩৩', d:'২২ জুলাই ১৯৩৩ ওয়াইলি পোস্ট একা বিমানে বিশ্ব পরিক্রমা সম্পন্ন করেন — মাত্র ৭ দিন ১৯ ঘণ্টায়।' },
+{ g:'7-23', h: null, b: null, t:'ফোর্ড প্রথম গাড়ি বিক্রি — ১৯০৩', d:'২৩ জুলাই ১৯০৩ ফোর্ড মোটর কোম্পানি প্রথম গাড়ি বিক্রি করে — মডেল এ, দাম ৮৫০ ডলার।' },
+{ g:'7-23', h: null, b: null, t:'ডেট্রয়েট দাঙ্গা — ১৯৬৭', d:'২৩ জুলাই ১৯৬৭ ডেট্রয়েটে দাঙ্গা শুরু হয় — পাঁচ দিনে ৪৩ জনের মৃত্যু হয়, মার্কিন ইতিহাসের ভয়াবহ শহুরে দাঙ্গাগুলোর একটি।' },
+{ g:'7-24', h: null, b: null, t:'অ্যাপোলো ১১ পৃথিবীতে ফেরে — ১৯৬৯', d:'২৪ জুলাই ১৯৬৯ অ্যাপোলো ১১ প্রশান্ত মহাসাগরে অবতরণ করে — চাঁদে যাওয়া তিন নভোচারী নিরাপদে ফিরে আসেন।' },
+{ g:'7-24', h: null, b: null, t:'কিচেন ডিবেট — ১৯৫৯', d:'২৪ জুলাই ১৯৫৯ মস্কোতে নিক্সন ও খ্রুশ্চেভ "কিচেন ডিবেট"-এ পুঁজিবাদ বনাম কমিউনিজম নিয়ে বিতর্ক করেন।' },
+{ g:'7-25', h: null, b: null, t:'বিকিনিতে পারমাণবিক পরীক্ষা — ১৯৪৬', d:'২৫ জুলাই ১৯৪৬ বিকিনি প্রবালপ্রাচীরে পানির নিচে পারমাণবিক বোমা পরীক্ষা হয় — ৭০টির বেশি জাহাজ ডুবে যায়।' },
+{ g:'7-25', h: null, b: null, t:'মুসোলিনি গ্রেপ্তার — ১৯৪৩', d:'২৫ জুলাই ১৯৪৩ ইতালির ফ্যাসিস্ট কাউন্সিল মুসোলিনিকে ক্ষমতাচ্যুত করে — রাজার নির্দেশে তাকে গ্রেপ্তার করা হয়।' },
+{ g:'7-26', h: null, b: null, t:'কাস্ত্রোর মনকাদা হামলা — ১৯৫৩', d:'২৬ জুলাই ১৯৫৩ ফিদেল কাস্ত্রো মনকাদা ব্যারাকে হামলা করেন — ব্যর্থ হলেও কিউবান বিপ্লবের সূচনা ধরা হয়।' },
+{ g:'7-26', h: null, b: null, t:'কিউবায় মনকাডা ব্যারাক হামলা — ১৯৫৩', d:'২৬ জুলাই ১৯৫৩ ফিদেল কাস্ত্রোর নেতৃত্বে মনকাডা ব্যারাকে হামলা হয় — ব্যর্থ হলেও কিউবা বিপ্লবের সূচনা হয়।' },
+{ g:'7-27', h: null, b: null, t:'কোরীয় যুদ্ধবিরতি — ১৯৫৩', d:'২৭ জুলাই ১৯৫৩ কোরীয় যুদ্ধে যুদ্ধবিরতি চুক্তি হয় — উত্তর ও দক্ষিণ কোরিয়া আজও আনুষ্ঠানিকভাবে যুদ্ধাবস্থায় আছে।' },
+{ g:'7-27', h: null, b: null, t:'বেলারুশ সার্বভৌমত্ব ঘোষণা — ১৯৯০', d:'২৭ জুলাই ১৯৯০ বেলারুশ সার্বভৌমত্ব ঘোষণা করে — সোভিয়েত ইউনিয়ন ভাঙার পথে আরেক ধাপ।' },
+{ g:'7-28', h: null, b: null, t:'অস্ট্রিয়া সার্বিয়ার বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯১৪', d:'২৮ জুলাই ১৯১৪ অস্ট্রিয়া-হাঙ্গেরি সার্বিয়ার বিরুদ্ধে যুদ্ধ ঘোষণা করে — প্রথম বিশ্বযুদ্ধের আনুষ্ঠানিক শুরু।' },
+{ g:'7-28', h: null, b: null, t:'তাংশান ভূমিকম্প — ১৯৭৬', d:'২৮ জুলাই ১৯৭৬ চীনের তাংশানে ভয়াবহ ভূমিকম্পে প্রায় আড়াই লাখ মানুষের মৃত্যু হয়।' },
+{ g:'7-29', h: null, b: null, t:'আর্ক দ্য ট্রিয়ম্ফ উদ্বোধন — ১৮৩৬', d:'২৯ জুলাই ১৮৩৬ প্যারিসে আর্ক দ্য ট্রিয়ম্ফ উদ্বোধন হয় — নেপোলিয়নের বিজয়ের স্মৃতিস্তম্ভ।' },
+{ g:'7-29', h: null, b: null, t:'প্রিন্স চার্লস ও ডায়ানার বিয়ে — ১৯৮১', d:'২৯ জুলাই ১৯৮১ প্রিন্স চার্লস ও লেডি ডায়ানার বিয়ে দেখে বিশ্বজুড়ে প্রায় ৭৫ কোটি মানুষ — শতাব্দীর বিয়ে নামে পরিচিত।' },
+{ g:'7-30', h: null, b: null, t:'প্রথম বিশ্বকাপ ফাইনাল — ১৯৩০', d:'৩০ জুলাই ১৯৩০ উরুগুয়েতে প্রথম বিশ্বকাপ ফাইনালে উরুগুয়ে আর্জেন্টিনাকে ৪-২ গোলে হারায়।' },
+{ g:'7-30', h: null, b: null, t:'অ্যাপোলো ১৫ চাঁদে অবতরণ — ১৯৭১', d:'৩০ জুলাই ১৯৭১ অ্যাপোলো ১৫ চাঁদে নামে — প্রথমবার চাঁদে লুনার রোভার চালানো হয়।' },
+{ g:'7-31', h: null, b: null, t:'K2 জয় — ১৯৫৪', d:'৩১ জুলাই ১৯৫৪ ইতালীয় পর্বতারোহীরা প্রথম K2 জয় করেন — বিশ্বের দ্বিতীয় সর্বোচ্চ শৃঙ্গ।' },
+{ g:'7-31', h: null, b: null, t:'চাঁদে প্রথম লুনার রোভার — ১৯৭১', d:'৩১ জুলাই ১৯৭১ নভোচারীরা চাঁদের বুকে প্রথমবার লুনার রোভার চালান — চাঁদে গাড়ি চালানোর ইতিহাস।' },
+{ g:'8-1', h: null, b: null, t:'ব্রিটিশ সাম্রাজ্যে দাসপ্রথা বিলোপ কার্যকর — ১৮৩৪', d:'১ আগস্ট ১৮৩৪ ব্রিটিশ সাম্রাজ্যে দাসপ্রথা বিলোপ আইন কার্যকর হয় — প্রায় ৮ লাখ দাস মুক্ত হন।' },
+{ g:'8-1', h: null, b: null, t:'বার্লিন অলিম্পিক উদ্বোধন — ১৯৩৬', d:'১ আগস্ট ১৯৩৬ বার্লিন অলিম্পিক উদ্বোধন হয় — নাৎসি প্রচারণার মঞ্চ হয়ে ওঠে এই অলিম্পিক।' },
+{ g:'8-2', h: null, b: null, t:'হিটলার ফুয়েহরার হন — ১৯৩৪', d:'২ আগস্ট ১৯৩৪ হিন্ডেনবার্গের মৃত্যুর পর হিটলার রাষ্ট্রপতি ও চ্যান্সেলর পদ এক করে "ফুয়েহরার" হন।' },
+{ g:'8-2', h: null, b: null, t:'আইনস্টাইনের চিঠি রুজভেল্টকে — ১৯৩৯', d:'২ আগস্ট ১৯৩৯ আইনস্টাইন রুজভেল্টকে চিঠি লিখে পারমাণবিক বোমার সম্ভাবনার কথা জানান — ম্যানহাটন প্রকল্পের সূত্রপাত।' },
+{ g:'8-3', h: null, b: null, t:'নটিলাস উত্তর মেরু পাড়ি — ১৯৫৮', d:'৩ আগস্ট ১৯৫৮ পারমাণবিক সাবমেরিন নটিলাস বরফের নিচ দিয়ে উত্তর মেরু পাড়ি দেয় — সাবমেরিন যুদ্ধের নতুন যুগ।' },
+{ g:'8-3', h: null, b: null, t:'নাইজার স্বাধীনতা — ১৯৬০', d:'৩ আগস্ট ১৯৬০ নাইজার ফ্রান্সের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'8-4', h: null, b: null, t:'ব্রিটেন জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯১৪', d:'৪ আগস্ট ১৯১৪ বেলজিয়ামে জার্মান আক্রমণের পর ব্রিটেন যুদ্ধ ঘোষণা করে — প্রথম বিশ্বযুদ্ধ পূর্ণ মাত্রায় শুরু হয়।' },
+{ g:'8-4', h: null, b: null, t:'টনকিন উপসাগর ঘটনা — ১৯৬৪', d:'৪ আগস্ট ১৯৬৪ টনকিন উপসাগরে মার্কিন জাহাজে হামলার দাবিতে ভিয়েতনাম যুদ্ধে যুক্তরাষ্ট্রের সরাসরি প্রবেশের পথ খোলে।' },
+{ g:'8-5', h: null, b: null, t:'মেরিলিন মনরোর মৃত্যু — ১৯৬২', d:'৫ আগস্ট ১৯৬২ লস অ্যাঞ্জেলেসে মেরিলিন মনরোর মরদেহ পাওয়া যায় — হলিউডের সবচেয়ে রহস্যময় মৃত্যুগুলোর একটি।' },
+{ g:'8-5', h: null, b: null, t:'স্ট্যাচু অব লিবার্টির ভিত্তিপ্রস্তর — ১৮৮৪', d:'৫ আগস্ট ১৮৮৪ নিউইয়র্কে স্ট্যাচু অব লিবার্টির ভিত্তিপ্রস্তর স্থাপিত হয়।' },
+{ g:'8-6', h: null, b: null, t:'প্রথম বৈদ্যুতিক চেয়ারে মৃত্যুদণ্ড — ১৮৯০', d:'৬ আগস্ট ১৮৯০ নিউইয়র্কে প্রথমবার বৈদ্যুতিক চেয়ারে মৃত্যুদণ্ড কার্যকর হয়।' },
+{ g:'8-6', h: null, b: null, t:'মার্কিন ভোটাধিকার আইন — ১৯৬৫', d:'৬ আগস্ট ১৯৬৫ জনসন ভোটাধিকার আইনে সই করেন — কৃষ্ণাঙ্গদের ভোটাধিকারের বাধা দূর হয়।' },
+{ g:'8-7', h: null, b: null, t:'গুয়াদালক্যানাল অভিযান — ১৯৪২', d:'৭ আগস্ট ১৯৪২ মার্কিন মেরিনরা গুয়াদালক্যানালে অবতরণ করে — প্রশান্ত মহাসাগরে মিত্রবাহিনীর প্রথম বড় পাল্টা আক্রমণ।' },
+{ g:'8-7', h: null, b: null, t:'কন-টিকি পৌঁছে — ১৯৪৭', d:'৭ আগস্ট ১৯৪৭ কন-টিকি ভেলা ১০১ দিন পর পলিনেশিয়ায় পৌঁছে — প্রাচীন সমুদ্রযাত্রা সম্ভব ছিল বলে প্রমাণ হয়।' },
+{ g:'8-8', h: null, b: null, t:'গ্রেভলিনের যুদ্ধ — ১৫৮৮', d:'৮ আগস্ট ১৫৮৮ ইংরেজ নৌবহর স্প্যানিশ আর্মাডাকে গ্রেভলিনের যুদ্ধে হারায় — স্পেনের সমুদ্র আধিপত্যের অবসান শুরু হয়।' },
+{ g:'8-8', h: null, b: null, t:'গ্রেট ট্রেন ডাকাতি — ১৯৬৩', d:'৮ আগস্ট ১৯৬৩ ইংল্যান্ডে ডাকাতরা চলন্ত ট্রেন থেকে ২৬ লাখ পাউন্ড লুট করে — "গ্রেট ট্রেন ডাকাতি" নামে বিখ্যাত।' },
+{ g:'8-9', h: null, b: null, t:'পিসার হেলানো টাওয়ার নির্মাণ শুরু — ১১৭৩', d:'৯ আগস্ট ১১৭৩ পিসার হেলানো টাওয়ারের নির্মাণ শুরু হয় — নরম মাটির কারণে টাওয়ার হেলতে শুরু করে।' },
+{ g:'8-10', h: null, b: null, t:'মিসৌরি অঙ্গরাজ্য — ১৮২১', d:'১০ আগস্ট ১৮২১ মিসৌরি যুক্তরাষ্ট্রের ২৪তম অঙ্গরাজ্য হয়।' },
+{ g:'8-10', h: null, b: null, t:'রেগান জাপানি-আমেরিকানদের কাছে ক্ষমা — ১৯৮৮', d:'১০ আগস্ট ১৯৮৮ রেগান যুদ্ধকালীন বন্দিশিবিরে পাঠানো জাপানি-আমেরিকানদের কাছে আনুষ্ঠানিক ক্ষমা চেয়ে আইনে সই করেন।' },
+{ g:'8-11', h: null, b: null, t:'ওয়াটস দাঙ্গা শুরু — ১৯৬৫', d:'১১ আগস্ট ১৯৬৫ লস অ্যাঞ্জেলেসের ওয়াটসে দাঙ্গা শুরু হয় — ছয় দিনে ৩৪ জনের মৃত্যু হয়।' },
+{ g:'8-11', h: null, b: null, t:'পূর্ণ সূর্যগ্রহণ — ১৯৯৯', d:'১১ আগস্ট ১৯৯৯ ইউরোপ ও এশিয়ার বড় অংশে পূর্ণ সূর্যগ্রহণ দেখা যায় — কোটি মানুষ রাস্তায় নেমে দেখে।' },
+{ g:'8-12', h: null, b: null, t:'প্রথম ফোর্ড মডেল টি — ১৯০৮', d:'১২ আগস্ট ১৯০৮ প্রথম ফোর্ড মডেল টি কারখানা থেকে বের হয় — সাধারণ মানুষের গাড়ির যুগ শুরু হয়।' },
+{ g:'8-12', h: null, b: null, t:'আইবিএম পিসি চালু — ১৯৮১', d:'১২ আগস্ট ১৯৮১ আইবিএম পার্সোনাল কম্পিউটার বাজারে আনে — ব্যক্তিগত কম্পিউটারের মানদণ্ড তৈরি হয়।' },
+{ g:'8-13', h: null, b: null, t:'আজটেক সাম্রাজ্যের পতন — ১৫২১', d:'১৩ আগস্ট ১৫২১ কর্তেস তেনোচতিতলান দখল করেন — আজটেক সাম্রাজ্যের পতন হয়।' },
+{ g:'8-13', h: null, b: null, t:'বার্লিন প্রাচীর নির্মাণ শুরু — ১৯৬১', d:'১৩ আগস্ট ১৯৬১ পূর্ব জার্মানি বার্লিনে প্রাচীর নির্মাণ শুরু করে — শহর দুই ভাগে বিভক্ত হয়।' },
+{ g:'8-14', h: null, b: null, t:'মার্কিন সামাজিক নিরাপত্তা আইন — ১৯৩৫', d:'১৪ আগস্ট ১৯৩৫ রুজভেল্ট সামাজিক নিরাপত্তা আইনে সই করেন — বয়স্কদের পেনশন ও বেকার ভাতার ভিত্তি তৈরি হয়।' },
+{ g:'8-14', h: null, b: null, t:'পোল্যান্ডে সংহতি ধর্মঘট — ১৯৮০', d:'১৪ আগস্ট ১৯৮০ গদানস্ক শিপইয়ার্ডে ধর্মঘট শুরু হয় — সংহতি (সলিডারিটি) আন্দোলনের জন্ম, কমিউনিস্ট শাসনের পতনের সূচনা।' },
+{ g:'8-15', h: null, b: null, t:'পানামা খাল উদ্বোধন — ১৯১৪', d:'১৫ আগস্ট ১৯১৪ পানামা খাল আনুষ্ঠানিকভাবে খুলে দেওয়া হয় — আটলান্টিক ও প্রশান্ত মহাসাগর যুক্ত হয়।' },
+{ g:'8-15', h: null, b: null, t:'বাহরাইন স্বাধীনতা — ১৯৭১', d:'১৫ আগস্ট ১৯৭১ বাহরাইন ব্রিটেনের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'8-16', h: null, b: null, t:'ক্লোনডাইক সোনার খনি আবিষ্কার — ১৮৯৬', d:'১৬ আগস্ট ১৮৯৬ কানাডার ক্লোনডাইকে সোনা পাওয়া যায় — হাজার হাজার মানুষ সোনার খোঁজে ছুটে যায়।' },
+{ g:'8-16', h: null, b: null, t:'স্পোর্টস ইলাস্ট্রেটেড প্রথম সংখ্যা — ১৯৫৪', d:'১৬ আগস্ট ১৯৫৪ স্পোর্টস ইলাস্ট্রেটেড ম্যাগাজিনের প্রথম সংখ্যা প্রকাশিত হয়।' },
+{ g:'8-17', h: null, b: null, t:'প্রথম বাণিজ্যিক স্টিমবোট — ১৮০৭', d:'১৭ আগস্ট ১৮০৭ রবার্ট ফুলটনের স্টিমবোট ক্লারমন্ট প্রথম বাণিজ্যিক যাত্রা করে — নদীপথে বাষ্পীয় জাহাজের যুগ শুরু হয়।' },
+{ g:'8-17', h: null, b: null, t:'ডাবল ঈগল বেলুন আটলান্টিক পাড়ি — ১৯৭৮', d:'১৭ আগস্ট ১৯৭৮ ডাবল ঈগল ২ বেলুন প্রথমবার আটলান্টিক পাড়ি দিয়ে প্যারিসে নামে।' },
+{ g:'8-18', h: null, b: null, t:'নারীদের ভোটাধিকার সংশোধনী অনুমোদন — ১৯২০', d:'১৮ আগস্ট ১৯২০ টেনেসি ১৯তম সংশোধনী অনুমোদন করে — মার্কিন নারীরা ভোটাধিকার পান।' },
+{ g:'8-18', h: null, b: null, t:'নাবোকভের "লোলিতা" প্রকাশ — ১৯৫৮', d:'১৮ আগস্ট ১৯৫৮ ভ্লাদিমির নাবোকভের "লোলিতা" প্রকাশিত হয় — বিতর্কিত এই উপন্যাস বিশ্বসাহিত্যের ক্লাসিক হয়।' },
+{ g:'8-19', h: null, b: null, t:'ড্যাগেরোটাইপ ফটোগ্রাফি ঘোষণা — ১৮৩৯', d:'১৯ আগস্ট ১৮৩৯ ফ্রান্সে ড্যাগেরোটাইপ ফটোগ্রাফি পদ্ধতি প্রকাশ্যে ঘোষণা করা হয় — ব্যবহারিক ফটোগ্রাফির জন্ম।' },
+{ g:'8-19', h: null, b: null, t:'সোভিয়েত অভ্যুত্থান চেষ্টা — ১৯৯১', d:'১৯ আগস্ট ১৯৯১ কট্টরপন্থীরা গর্বাচেভকে বন্দি করে অভ্যুত্থানের চেষ্টা করে — তিন দিনের মধ্যে ব্যর্থ হয়, সোভিয়েত ইউনিয়ন ভাঙার পথ প্রশস্ত হয়।' },
+{ g:'8-20', h: null, b: null, t:'ট্রটস্কি হত্যা — ১৯৪০', d:'২০ আগস্ট ১৯৪০ মেক্সিকোতে স্তালিনের এজেন্টের হাতে লিওন ট্রটস্কি নিহত হন।' },
+{ g:'8-20', h: null, b: null, t:'ভয়েজার ২ উৎক্ষেপণ — ১৯৭৭', d:'২০ আগস্ট ১৯৭৭ ভয়েজার ২ উৎক্ষেপণ হয় — চার গ্রহ ঘুরে আজ আন্তঃনাক্ষত্রিক মহাকাশে ভ্রমণ করছে।' },
+{ g:'8-21', h: null, b: null, t:'ন্যাট টার্নার বিদ্রোহ — ১৮৩১', d:'২১ আগস্ট ১৮৩১ ভার্জিনিয়ায় দাস ন্যাট টার্নারের নেতৃত্বে বিদ্রোহ শুরু হয় — দাসপ্রথা নিয়ে আমেরিকায় উত্তেজনা বাড়ে।' },
+{ g:'8-21', h: null, b: null, t:'হাওয়াই অঙ্গরাজ্য — ১৯৫৯', d:'২১ আগস্ট ১৯৫৯ হাওয়াই যুক্তরাষ্ট্রের ৫০তম অঙ্গরাজ্য হয়।' },
+{ g:'8-22', h: null, b: null, t:'মাইকেল কলিন্স হত্যা — ১৯২২', d:'২২ আগস্ট ১৯২২ আয়ারল্যান্ডের স্বাধীনতা সংগ্রামের নেতা মাইকেল কলিন্স অতর্কিত হামলায় নিহত হন।' },
+{ g:'8-22', h: null, b: null, t:'প্রথম জেনেভা কনভেনশন — ১৮৬৪', d:'২২ আগস্ট ১৮৬৪ প্রথম জেনেভা কনভেনশন স্বাক্ষরিত হয় — যুদ্ধে আহতদের সেবা ও রেড ক্রসের ভিত্তি তৈরি হয়।' },
+{ g:'8-23', h: null, b: null, t:'সাকো ও ভ্যানজেত্তির ফাঁসি — ১৯২৭', d:'২৩ আগস্ট ১৯২৭ সাকো ও ভ্যানজেত্তির ফাঁসি কার্যকর হয় — বিতর্কিত এই বিচার মার্কিন ইতিহাসে কালো দাগ হয়ে আছে।' },
+{ g:'8-23', h: null, b: null, t:'বাল্টিক মানবশৃঙ্খল — ১৯৮৯', d:'২৩ আগস্ট ১৯৮৯ প্রায় ২০ লাখ মানুষ এস্তোনিয়া, লাটভিয়া ও লিথুয়ানিয়া জুড়ে মানবশৃঙ্খল তৈরি করে — সোভিয়েত শাসন থেকে স্বাধীনতার দাবি।' },
+{ g:'8-24', h: null, b: null, t:'ব্রিটিশরা ওয়াশিংটন পোড়ায় — ১৮১৪', d:'২৪ আগস্ট ১৮১৪ ব্রিটিশ বাহিনী ওয়াশিংটন ডিসি পুড়িয়ে দেয় — হোয়াইট হাউস ও ক্যাপিটল আগুনে পোড়ে।' },
+{ g:'8-24', h: null, b: null, t:'ইউক্রেন স্বাধীনতা ঘোষণা — ১৯৯১', d:'২৪ আগস্ট ১৯৯১ ইউক্রেন সোভিয়েত ইউনিয়ন থেকে স্বাধীনতা ঘোষণা করে।' },
+{ g:'8-25', h: null, b: null, t:'প্যারিস মুক্ত — ১৯৪৪', d:'২৫ আগস্ট ১৯৪৪ প্যারিস জার্মান দখল থেকে মুক্ত হয় — জেনারেল দ্য গল বিজয় মিছিলে নেতৃত্ব দেন।' },
+{ g:'8-25', h: null, b: null, t:'বেলারুশ স্বাধীনতা ঘোষণা — ১৯৯১', d:'২৫ আগস্ট ১৯৯১ বেলারুশ সোভিয়েত ইউনিয়ন থেকে স্বাধীনতা ঘোষণা করে।' },
+{ g:'8-26', h: null, b: null, t:'ক্রাকাটোয়া বিস্ফোরণ — ১৮৮৩', d:'২৬ আগস্ট ১৮৮৩ ইন্দোনেশিয়ায় ক্রাকাটোয়া আগ্নেয়গিরিতে ভয়াবহ বিস্ফোরণ হয় — শব্দ পৃথিবীর দূরতম প্রান্তেও শোনা যায়।' },
+{ g:'8-26', h: null, b: null, t:'প্রথম পোপ জন পল নির্বাচিত — ১৯৭৮', d:'২৬ আগস্ট ১৯৭৮ প্রথম পোপ জন পল নির্বাচিত হন — মাত্র ৩৩ দিন পর তার মৃত্যু হয়।' },
+{ g:'8-27', h: null, b: null, t:'মেরিনার ২ উৎক্ষেপণ — ১৯৬২', d:'২৭ আগস্ট ১৯৬২ মেরিনার ২ উৎক্ষেপণ হয় — শুক্র গ্রহের কাছ দিয়ে যাওয়া প্রথম সফল মহাকাশযান।' },
+{ g:'8-27', h: null, b: null, t:'মঙ্গল সবচেয়ে কাছে — ২০০৩', d:'২৭ আগস্ট ২০০৩ মঙ্গল প্রায় ৬০,০০০ বছরের মধ্যে সবচেয়ে কাছে আসে — কোটি মানুষ টেলিস্কোপে দেখে।' },
+{ g:'8-28', h: null, b: null, t:'"আই হ্যাভ আ ড্রিম" ভাষণ — ১৯৬৩', d:'২৮ আগস্ট ১৯৬৩ ওয়াশিংটনে মার্টিন লুথার কিং জুনিয়র "আই হ্যাভ আ ড্রিম" ভাষণ দেন — নাগরিক অধিকার আন্দোলনের প্রতীকী মুহূর্ত।' },
+{ g:'8-28', h: null, b: null, t:'রামস্টাইন বিমান দুর্ঘটনা — ১৯৮৮', d:'২৮ আগস্ট ১৯৮৮ জার্মানির রামস্টাইন এয়ার শোতে তিনটি বিমানের সংঘর্ষে ৭০ জন নিহত হন।' },
+{ g:'8-29', h: null, b: null, t:'ফ্যারাডের তড়িৎচৌম্বক আবেশ আবিষ্কার — ১৮৩১', d:'২৯ আগস্ট ১৮৩১ মাইকেল ফ্যারাডে তড়িৎচৌম্বক আবেশ আবিষ্কার করেন — জেনারেটর ও বিদ্যুৎ যুগের ভিত্তি।' },
+{ g:'8-29', h: null, b: null, t:'ক্যাটরিনা হারিকেন — ২০০৫', d:'২৯ আগস্ট ২০০৫ ক্যাটরিনা হারিকেন নিউ অরলিন্সে আঘাত হানে — বাঁধ ভেঙে শহর প্লাবিত হয়, ১,২০০ জনের বেশি মানুষের মৃত্যু হয়।' },
+{ g:'8-30', h: null, b: null, t:'ট্যানেনবার্গের যুদ্ধ শেষ — ১৯১৪', d:'৩০ আগস্ট ১৯১৪ ট্যানেনবার্গের যুদ্ধ শেষ হয় — জার্মানি রাশিয়ার ২য় বাহিনীকে ধ্বংস করে দেয়।' },
+{ g:'8-30', h: null, b: null, t:'আজারবাইজান স্বাধীনতা ঘোষণা — ১৯৯১', d:'৩০ আগস্ট ১৯৯১ আজারবাইজান সোভিয়েত ইউনিয়ন থেকে স্বাধীনতা ঘোষণা করে।' },
+{ g:'8-31', h: null, b: null, t:'জ্যাক দ্য রিপারের প্রথম হত্যা — ১৮৮৮', d:'৩১ আগস্ট ১৮৮৮ লন্ডনে জ্যাক দ্য রিপারের প্রথম হত্যাকাণ্ড ঘটে — পরিচয় কখনো শনাক্ত হয়নি।' },
+{ g:'8-31', h: null, b: null, t:'প্রিন্সেস ডায়ানার মৃত্যু — ১৯৯৭', d:'৩১ আগস্ট ১৯৯৭ প্যারিসে গাড়ি দুর্ঘটনায় প্রিন্সেস ডায়ানার মৃত্যু হয় — বিশ্বজুড়ে শোক ছড়িয়ে পড়ে।' },
+{ g:'9-1', h: null, b: null, t:'গাদ্দাফি লিবিয়া ক্ষমতা নেন — ১৯৬৯', d:'১ সেপ্টেম্বর ১৯৬৯ তরুণ কর্নেল গাদ্দাফি লিবিয়ায় অভ্যুত্থানে ক্ষমতা নেন — ৪২ বছরের শাসন শুরু হয়।' },
+{ g:'9-1', h: null, b: null, t:'টাইটানিকের ধ্বংসাবশেষ পাওয়া — ১৯৮৫', d:'১ সেপ্টেম্বর ১৯৮৫ টাইটানিকের ধ্বংসাবশেষ আটলান্টিকের তলদেশে পাওয়া যায় — ৭৩ বছর পর রহস্যের সমাধান।' },
+{ g:'9-2', h: null, b: null, t:'লন্ডনের মহা অগ্নিকাণ্ড — ১৬৬৬', d:'২ সেপ্টেম্বর ১৬৬৬ লন্ডনে মহা অগ্নিকাণ্ড শুরু হয় — চার দিনে শহরের বড় অংশ পুড়ে যায়।' },
+{ g:'9-2', h: null, b: null, t:'ভারতে অন্তর্বর্তী সরকার — ১৯৪৬', d:'২ সেপ্টেম্বর ১৯৪৬ নেহরুর নেতৃত্বে ভারতের অন্তর্বর্তী সরকার গঠিত হয় — স্বাধীনতার পথে শেষ ধাপ।' },
+{ g:'9-3', h: null, b: null, t:'প্যারিস চুক্তি — মার্কিন স্বাধীনতা স্বীকৃত — ১৭৮৩', d:'৩ সেপ্টেম্বর ১৭৮৩ প্যারিস চুক্তিতে ব্রিটেন মার্কিন যুক্তরাষ্ট্রের স্বাধীনতা স্বীকার করে।' },
+{ g:'9-3', h: null, b: null, t:'ভাইকিং ২ মঙ্গলে অবতরণ — ১৯৭৬', d:'৩ সেপ্টেম্বর ১৯৭৬ ভাইকিং ২ মঙ্গলে অবতরণ করে — মঙ্গলের মাটির প্রথম রঙিন ছবি পাঠায়।' },
+{ g:'9-4', h: null, b: null, t:'কোডাক ক্যামেরা পেটেন্ট — ১৮৮৮', d:'৪ সেপ্টেম্বর ১৮৮৮ জর্জ ইস্টম্যান কোডাক ক্যামেরার পেটেন্ট পান — "আপনি বাটন চাপুন, বাকিটা আমরা করব" — ফটোগ্রাফি সবার হাতে আসে।' },
+{ g:'9-4', h: null, b: null, t:'ফোর্ড এডসেল চালু — ১৯৫৭', d:'৪ সেপ্টেম্বর ১৯৫৭ ফোর্ড এডসেল বাজারে আনে — ইতিহাসের সবচেয়ে বড় বাণিজ্যিক ব্যর্থতাগুলোর একটি হয়ে ওঠে।' },
+{ g:'9-5', h: null, b: null, t:'মিউনিখ অলিম্পিকে হামলা — ১৯৭২', d:'৫ সেপ্টেম্বর ১৯৭২ মিউনিখ অলিম্পিকে ফিলিস্তিনি বন্দুকধারীরা ইসরায়েলি ক্রীড়াবিদদের জিম্মি করে — ১১ জন ক্রীড়াবিদ নিহত হন।' },
+{ g:'9-5', h: null, b: null, t:'ভয়েজার ১ উৎক্ষেপণ — ১৯৭৭', d:'৫ সেপ্টেম্বর ১৯৭৭ ভয়েজার ১ উৎক্ষেপণ হয় — মানবনির্মিত সবচেয়ে দূরের বস্তু, আজ আন্তঃনাক্ষত্রিক মহাকাশে।' },
+{ g:'9-6', h: null, b: null, t:'সোয়াজিল্যান্ড স্বাধীনতা — ১৯৬৮', d:'৬ সেপ্টেম্বর ১৯৬৮ সোয়াজিল্যান্ড (বর্তমান এসওয়াতিনি) ব্রিটেনের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'9-6', h: null, b: null, t:'লেনিনগ্রাদ সেন্ট পিটার্সবার্গ — ১৯৯১', d:'৬ সেপ্টেম্বর ১৯৯১ লেনিনগ্রাদের নাম ফিরিয়ে সেন্ট পিটার্সবার্গ করা হয়।' },
+{ g:'9-7', h: null, b: null, t:'ব্লিটজ শুরু — ১৯৪০', d:'৭ সেপ্টেম্বর ১৯৪০ লন্ডনে জার্মান ব্লিটজ বোমা হামলা শুরু হয় — ৫৭ রাত ধরে চলে।' },
+{ g:'9-7', h: null, b: null, t:'ডেসমন্ড টুটু আর্চবিশপ — ১৯৮৬', d:'৭ সেপ্টেম্বর ১৯৮৬ ডেসমন্ড টুটু কেপ টাউনের আর্চবিশপ হন — বর্ণবাদবিরোধী সংগ্রামের নৈতিক কণ্ঠ।' },
+{ g:'9-8', h: null, b: null, t:'মাইকেলেঞ্জেলোর ডেভিড উন্মোচন — ১৫০৪', d:'৮ সেপ্টেম্বর ১৫০৪ ফ্লোরেন্সে মাইকেলেঞ্জেলোর ডেভিড ভাস্কর্য উন্মোচিত হয় — রেনেসাঁস শিল্পের শ্রেষ্ঠ কীর্তিগুলোর একটি।' },
+{ g:'9-8', h: null, b: null, t:'ফোর্ড নিক্সনকে ক্ষমা — ১৯৭৪', d:'৮ সেপ্টেম্বর ১৯৭৪ প্রেসিডেন্ট ফোর্ড নিক্সনকে ওয়াটারগেটের জন্য ক্ষমা করেন — বিতর্কিত সিদ্ধান্ত, ফোর্ডের জনপ্রিয়তা কমে যায়।' },
+{ g:'9-9', h: null, b: null, t:'উত্তর কোরিয়া প্রতিষ্ঠা — ১৯৪৮', d:'৯ সেপ্টেম্বর ১৯৪৮ উত্তর কোরিয়া প্রতিষ্ঠিত হয় — কিম ইল-সাং নেতা হন।' },
+{ g:'9-9', h: null, b: null, t:'মাও সেতুংয়ের মৃত্যু — ১৯৭৬', d:'৯ সেপ্টেম্বর ১৯৭৬ চীনের নেতা মাও সেতুং মারা যান — চীনে এক যুগের অবসান হয়।' },
+{ g:'9-10', h: null, b: null, t:'কানাডা জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯৩৯', d:'১০ সেপ্টেম্বর ১৯৩৯ কানাডা জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা করে — দ্বিতীয় বিশ্বযুদ্ধে কানাডার প্রবেশ।' },
+{ g:'9-10', h: null, b: null, t:'লার্জ হ্যাড্রন কলাইডার চালু — ২০০৮', d:'১০ সেপ্টেম্বর ২০০৮ বিশ্বের সবচেয়ে বড় কণা ত্বরক লার্জ হ্যাড্রন কলাইডার চালু হয় — হিগস বোসন আবিষ্কারের পথ খোলে।' },
+{ g:'9-11', h: null, b: null, t:'চিলিতে পিনোশে অভ্যুত্থান — ১৯৭৩', d:'১১ সেপ্টেম্বর ১৯৭৩ চিলিতে সামরিক অভ্যুত্থানে আলেন্দে সরকারের পতন হয় — পিনোশের ১৭ বছরের একনায়কতন্ত্র শুরু হয়।' },
+{ g:'9-11', h: null, b: null, t:'হাঙ্গেরি সীমান্ত খুলে দেয় — ১৯৮৯', d:'১১ সেপ্টেম্বর ১৯৮৯ হাঙ্গেরি অস্ট্রিয়ার সাথে সীমান্ত খুলে দেয় — পূর্ব জার্মানরা পশ্চিমে পালাতে শুরু করে, বার্লিন প্রাচীরের পতনের পথ খোলে।' },
+{ g:'9-12', h: null, b: null, t:'সেন্ট মিহিয়েলের যুদ্ধ শুরু — ১৯১৮', d:'১২ সেপ্টেম্বর ১৯১৮ প্রথম বিশ্বযুদ্ধে সেন্ট মিহিয়েলে মার্কিন বাহিনীর প্রথম বড় স্বতন্ত্র আক্রমণ শুরু হয়।' },
+{ g:'9-12', h: null, b: null, t:'লুনা ২ উৎক্ষেপণ — ১৯৫৯', d:'১২ সেপ্টেম্বর ১৯৫৯ সোভিয়েত লুনা ২ উৎক্ষেপণ হয় — চাঁদে পৌঁছানো প্রথম মানবনির্মিত বস্তু।' },
+{ g:'9-13', h: null, b: null, t:'নিউইয়র্ক প্রথম রাজধানী — ১৭৮৮', d:'১৩ সেপ্টেম্বর ১৭৮৮ কংগ্রেস নিউইয়র্ককে যুক্তরাষ্ট্রের প্রথম রাজধানী হিসেবে বেছে নেয়।' },
+{ g:'9-13', h: null, b: null, t:'ওসলো চুক্তি স্বাক্ষর — ১৯৯৩', d:'১৩ সেপ্টেম্বর ১৯৯৩ ওয়াশিংটনে ইসরায়েল ও পিএলও ওসলো চুক্তিতে সই করে — আরাফাত ও রবিনের ঐতিহাসিক করমর্দন।' },
+{ g:'9-14', h: null, b: null, t:'ম্যাককিনলির মৃত্যু, রুজভেল্ট প্রেসিডেন্ট — ১৯০১', d:'১৪ সেপ্টেম্বর ১৯০১ গুলিবিদ্ধ প্রেসিডেন্ট ম্যাককিনলির মৃত্যু হয় — থিওডোর রুজভেল্ট প্রেসিডেন্ট হন।' },
+{ g:'9-14', h: null, b: null, t:'ওপেক প্রতিষ্ঠা — ১৯৬০', d:'১৪ সেপ্টেম্বর ১৯৬০ বাগদাদে ওপেক প্রতিষ্ঠিত হয় — তেল রপ্তানিকারক দেশগুলোর সংগঠন।' },
+{ g:'9-15', h: null, b: null, t:'প্রথম যাত্রীবাহী রেলপথ — ১৮৩০', d:'১৫ সেপ্টেম্বর ১৮৩০ লিভারপুল-ম্যানচেস্টার রেলপথ খুলে দেওয়া হয় — বিশ্বের প্রথম সম্পূর্ণ যাত্রীবাহী রেলপথ।' },
+{ g:'9-15', h: null, b: null, t:'নুরেমবার্গ আইন — ১৯৩৫', d:'১৫ সেপ্টেম্বর ১৯৩৫ নাৎসি জার্মানি নুরেমবার্গ আইন জারি করে — ইহুদিদের নাগরিকত্ব কেড়ে নেওয়া হয়।' },
+{ g:'9-16', h: null, b: null, t:'মে ফ্লাওয়ার যাত্রা — ১৬২০', d:'১৬ সেপ্টেম্বর ১৬২০ মে ফ্লাওয়ার জাহাজ ইংল্যান্ড থেকে আমেরিকার উদ্দেশে যাত্রা করে — পিলগ্রিমদের যাত্রা।' },
+{ g:'9-17', h: null, b: null, t:'এনএফএল প্রতিষ্ঠা — ১৯২০', d:'১৭ সেপ্টেম্বর ১৯২০ আমেরিকান প্রফেশনাল ফুটবল অ্যাসোসিয়েশন প্রতিষ্ঠিত হয় — পরে এনএফএল নাম হয়।' },
+{ g:'9-17', h: null, b: null, t:'সোভিয়েত পোল্যান্ডে প্রবেশ — ১৯৩৯', d:'১৭ সেপ্টেম্বর ১৯৩৯ সোভিয়েত বাহিনী পূর্ব পোল্যান্ডে প্রবেশ করে — পোল্যান্ড দুই পরাশক্তির মধ্যে ভাগ হয়ে যায়।' },
+{ g:'9-18', h: null, b: null, t:'জিমি হেন্ড্রিক্সের মৃত্যু — ১৯৭০', d:'১৮ সেপ্টেম্বর ১৯৭০ মাত্র ২৭ বছর বয়সে গিটার কিংবদন্তি জিমি হেন্ড্রিক্স মারা যান।' },
+{ g:'9-18', h: null, b: null, t:'মুকডেন ঘটনা — ১৯৩১', d:'১৮ সেপ্টেম্বর ১৯৩১ মুকডেনে রেললাইন বিস্ফোরণের অজুহাতে জাপান মাঞ্চুরিয়া আক্রমণ করে — দ্বিতীয় বিশ্বযুদ্ধের পূর্বাভাস।' },
+{ g:'9-19', h: null, b: null, t:'নিউজিল্যান্ডে নারীদের ভোটাধিকার — ১৮৯৩', d:'১৯ সেপ্টেম্বর ১৮৯৩ নিউজিল্যান্ড প্রথম দেশ হিসেবে নারীদের ভোটাধিকার দেয়।' },
+{ g:'9-19', h: null, b: null, t:'প্রথম ভূগর্ভস্থ পারমাণবিক পরীক্ষা — ১৯৫৭', d:'১৯ সেপ্টেম্বর ১৯৫৭ নেভাদায় প্রথম সম্পূর্ণ ভূগর্ভস্থ পারমাণবিক পরীক্ষা চালানো হয়।' },
+{ g:'9-20', h: null, b: null, t:'রোম ইতালির রাজধানী — ১৮৭০', d:'২০ সেপ্টেম্বর ১৮৭০ ইতালীয় বাহিনী রোম দখল করে — রোম একীভূত ইতালির রাজধানী হয়।' },
+{ g:'9-20', h: null, b: null, t:'কান চলচ্চিত্র উৎসব শুরু — ১৯৪৬', d:'২০ সেপ্টেম্বর ১৯৪৬ প্রথম কান চলচ্চিত্র উৎসব শুরু হয় — বিশ্বের সবচেয়ে মর্যাদার চলচ্চিত্র উৎসব।' },
+{ g:'9-21', h: null, b: null, t:'ফরাসি রাজতন্ত্র বিলোপ — ১৭৯২', d:'২১ সেপ্টেম্বর ১৭৯২ ফ্রান্সে রাজতন্ত্র বিলোপ করে প্রজাতন্ত্র ঘোষণা করা হয় — রাজা ষোড়শ লুইয়ের শাসনের অবসান।' },
+{ g:'9-21', h: null, b: null, t:'"দ্য হবিট" প্রকাশ — ১৯৩৭', d:'২১ সেপ্টেম্বর ১৯৩৭ টলকিনের "দ্য হবিট" প্রকাশিত হয় — মধ্য-পৃথিবীর জগতের যাত্রা শুরু।' },
+{ g:'9-22', h: null, b: null, t:'বুলগেরিয়া স্বাধীনতা ঘোষণা — ১৯০৮', d:'২২ সেপ্টেম্বর ১৯০৮ বুলগেরিয়া উসমানি সাম্রাজ্য থেকে স্বাধীনতা ঘোষণা করে।' },
+{ g:'9-22', h: null, b: null, t:'ইরান-ইরাক যুদ্ধ শুরু — ১৯৮০', d:'২২ সেপ্টেম্বর ১৯৮০ ইরাক ইরানে হামলা চালায় — আট বছরের রক্তক্ষয়ী যুদ্ধ শুরু হয়।' },
+{ g:'9-23', h: null, b: null, t:'সৌদি আরব রাজ্য ঘোষণা — ১৯৩২', d:'২৩ সেপ্টেম্বর ১৯৩২ সৌদি আরব রাজ্য আনুষ্ঠানিকভাবে ঘোষিত হয় — আবদুল আজিজ ইবনে সৌদ রাজা হন।' },
+{ g:'9-23', h: null, b: null, t:'ট্রুম্যান সোভিয়েত পারমাণবিক পরীক্ষার ঘোষণা — ১৯৪৯', d:'২৩ সেপ্টেম্বর ১৯৪৯ ট্রুম্যান ঘোষণা করেন — সোভিয়েত ইউনিয়ন পারমাণবিক বোমা পরীক্ষা করেছে, পারমাণবিক একচেটিয়া শেষ।' },
+{ g:'9-24', h: null, b: null, t:'ব্ল্যাক ফ্রাইডে — সোনার বাজার ধস — ১৮৬৯', d:'২৪ সেপ্টেম্বর ১৮৬৯ মার্কিন সোনার বাজারে ধস নামে — "ব্ল্যাক ফ্রাইডে" নামে পরিচিত।' },
+{ g:'9-24', h: null, b: null, t:'ক্যাম্প ন্যু উদ্বোধন — ১৯৫৭', d:'২৪ সেপ্টেম্বর ১৯৫৭ বার্সেলোনার ক্যাম্প ন্যু স্টেডিয়াম উদ্বোধন হয় — ইউরোপের সবচেয়ে বড় ফুটবল স্টেডিয়াম।' },
+{ g:'9-25', h: null, b: null, t:'বালবোয়া প্রশান্ত মহাসাগর দেখেন — ১৫১৩', d:'২৫ সেপ্টেম্বর ১৫১৩ বালবোয়া প্রথম ইউরোপীয় হিসেবে প্রশান্ত মহাসাগর দেখেন — "দক্ষিণ সাগর" নাম দেন।' },
+{ g:'9-25', h: null, b: null, t:'লিটল রকে সেনা মোতায়েন — ১৯৫৭', d:'২৫ সেপ্টেম্বর ১৯৫৭ আইজেনহাওয়ার লিটল রকে সেনা পাঠান — কৃষ্ণাঙ্গ ছাত্রদের স্কুলে ভর্তি নিশ্চিত করতে।' },
+{ g:'9-26', h: null, b: null, t:'পেত্রভ পারমাণবিক যুদ্ধ ঠেকান — ১৯৮৩', d:'২৬ সেপ্টেম্বর ১৯৮৩ সোভিয়েত কর্মকর্তা পেত্রভ ভুল সতর্কবার্তাকে ভুল বলে চিহ্নিত করেন — পারমাণবিক যুদ্ধ ঠেকিয়ে দেন।' },
+{ g:'9-26', h: null, b: null, t:'প্রথম টিভি প্রেসিডেন্ট বিতর্ক — ১৯৬০', d:'২৬ সেপ্টেম্বর ১৯৬০ কেনেডি ও নিক্সনের মধ্যে প্রথম টেলিভিশন প্রেসিডেন্ট বিতর্ক হয় — টিভি রাজনীতির যুগ শুরু হয়।' },
+{ g:'9-27', h: null, b: null, t:'ওয়ারেন কমিশন রিপোর্ট — ১৯৬৪', d:'২৭ সেপ্টেম্বর ১৯৬৪ ওয়ারেন কমিশন কেনেডি হত্যার রিপোর্ট প্রকাশ করে — ওসওয়াল্ড একাই হত্যা করেছে বলে সিদ্ধান্ত।' },
+{ g:'9-27', h: null, b: null, t:'গুগল প্রতিষ্ঠা — ১৯৯৮', d:'২৭ সেপ্টেম্বর ১৯৯৮ ল্যারি পেজ ও সের্গেই ব্রিন গুগল প্রতিষ্ঠা করেন — ইন্টারনেটের তথ্য খোঁজার ধারণা বদলে যায়।' },
+{ g:'9-28', h: null, b: null, t:'উইলিয়াম বিজয়ী ইংল্যান্ডে নামেন — ১০৬৬', d:'২৮ সেপ্টেম্বর ১০৬৬ নরম্যান্ডির উইলিয়াম ইংল্যান্ডে অবতরণ করেন — হেস্টিংসের যুদ্ধে ইংল্যান্ড জয় করেন।' },
+{ g:'9-28', h: null, b: null, t:'পোপ জন পল প্রথমের মৃত্যু — ১৯৭৮', d:'২৮ সেপ্টেম্বর ১৯৭৮ মাত্র ৩৩ দিনের পোপ প্রথম জন পলের মৃত্যু হয় — "হাসিমুখের পোপ" নামে পরিচিত ছিলেন।' },
+{ g:'9-29', h: null, b: null, t:'সার্ন প্রতিষ্ঠা — ১৯৫৪', d:'২৯ সেপ্টেম্বর ১৯৫৪ সার্ন প্রতিষ্ঠিত হয় — ইউরোপের কণা পদার্থবিজ্ঞান গবেষণার কেন্দ্র, পরে হিগস বোসন আবিষ্কার করে।' },
+{ g:'9-29', h: null, b: null, t:'মাফালদা কমিক স্ট্রিপ — ১৯৬৪', d:'২৯ সেপ্টেম্বর ১৯৬৪ আর্জেন্টিনায় মাফালদা কমিক স্ট্রিপ প্রথম প্রকাশিত হয় — লাতিন আমেরিকার সবচেয়ে প্রিয় কমিক চরিত্র।' },
+{ g:'9-30', h: null, b: null, t:'জেমস ডিনের মৃত্যু — ১৯৫৫', d:'৩০ সেপ্টেম্বর ১৯৫৫ গাড়ি দুর্ঘটনায় অভিনেতা জেমস ডিন নিহত হন — মাত্র ২৪ বছর বয়সে কিংবদন্তি হয়ে ওঠেন।' },
+{ g:'9-30', h: null, b: null, t:'বতসোয়ানা স্বাধীনতা — ১৯৬৬', d:'৩০ সেপ্টেম্বর ১৯৬৬ বতসোয়ানা ব্রিটেনের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'10-1', h: null, b: null, t:'ফোর্ড মডেল টি দাম ঘোষণা — ১৯০৮', d:'১ অক্টোবর ১৯০৮ ফোর্ড মডেল টির দাম ঘোষণা করে — ৮৫০ ডলার, সাধারণ মানুষের গাড়ির যুগ শুরু।' },
+{ g:'10-1', h: null, b: null, t:'ওয়াল্ট ডিজনি ওয়ার্ল্ড উদ্বোধন — ১৯৭১', d:'১ অক্টোবর ১৯৭১ ফ্লোরিডায় ওয়াল্ট ডিজনি ওয়ার্ল্ড খুলে দেওয়া হয়।' },
+{ g:'10-2', h: null, b: null, t:'"পিনাটস" কমিক স্ট্রিপ — ১৯৫০', d:'২ অক্টোবর ১৯৫০ চার্লস শুলজের "পিনাটস" কমিক স্ট্রিপ প্রথম প্রকাশিত হয় — স্নুপি ও চার্লি ব্রাউনের জন্ম।' },
+{ g:'10-2', h: null, b: null, t:'থার্গুড মার্শাল সুপ্রিম কোর্টে — ১৯৬৭', d:'২ অক্টোবর ১৯৬৭ থার্গুড মার্শাল প্রথম কৃষ্ণাঙ্গ সুপ্রিম কোর্ট বিচারপতি হিসেবে শপথ নেন।' },
+{ g:'10-3', h: null, b: null, t:'লিংকন থ্যাঙ্কসগিভিং ঘোষণা — ১৮৬৩', d:'৩ অক্টোবর ১৮৬৩ লিংকন নভেম্বরের শেষ বৃহস্পতিবারকে থ্যাঙ্কসগিভিং দিবস ঘোষণা করেন।' },
+{ g:'10-3', h: null, b: null, t:'ব্রিটেনের প্রথম পারমাণবিক পরীক্ষা — ১৯৫২', d:'৩ অক্টোবর ১৯৫২ ব্রিটেন প্রথম পারমাণবিক বোমা পরীক্ষা চালায় — তৃতীয় পারমাণবিক শক্তিধর দেশ হয়।' },
+{ g:'10-4', h: null, b: null, t:'পোপ পল ষষ্ঠ জাতিসংঘে — ১৯৬৫', d:'৪ অক্টোবর ১৯৬৫ পোপ পল ষষ্ঠ প্রথম পোপ হিসেবে জাতিসংঘে ভাষণ দেন — "আর কখনো যুদ্ধ নয়"।' },
+{ g:'10-4', h: null, b: null, t:'মস্কোতে ইয়েলৎসিনের ট্যাংক — ১৯৯৩', d:'৪ অক্টোবর ১৯৯৩ ইয়েলৎসিনের নির্দেশে ট্যাংক রুশ সংসদ ভবনে গোলাবর্ষণ করে — সাংবিধানিক সংকটের রক্তক্ষয়ী সমাপ্তি।' },
+{ g:'10-5', h: null, b: null, t:'প্রথম টিভি প্রেসিডেন্ট ভাষণ — ১৯৪৭', d:'৫ অক্টোবর ১৯৪৭ ট্রুম্যান প্রথম মার্কিন প্রেসিডেন্ট হিসেবে টেলিভিশনে জাতির উদ্দেশে ভাষণ দেন।' },
+{ g:'10-5', h: null, b: null, t:'মন্টি পাইথন প্রথম সম্প্রচার — ১৯৬৯', d:'৫ অক্টোবর ১৯৬৯ বিবিসিতে মন্টি পাইথনের প্রথম পর্ব সম্প্রচারিত হয় — কমেডির ধারা বদলে যায়।' },
+{ g:'10-6', h: null, b: null, t:'সাদাত হত্যা — ১৯৮১', d:'৬ অক্টোবর ১৯৮১ মিসরের প্রেসিডেন্ট আনোয়ার সাদাত সামরিক কুচকাওয়াজে হত্যার শিকার হন।' },
+{ g:'10-6', h: null, b: null, t:'চারজনের গ্যাং গ্রেপ্তার — ১৯৭৬', d:'৬ অক্টোবর ১৯৭৬ চীনে "চারজনের গ্যাং" গ্রেপ্তার হয় — সাংস্কৃতিক বিপ্লবের সমাপ্তি।' },
+{ g:'10-7', h: null, b: null, t:'এডগার অ্যালান পোর মৃত্যু — ১৮৪৯', d:'৭ অক্টোবর ১৮৪৯ বাল্টিমোরে রহস্যজনকভাবে মারা যান এডগার অ্যালান পো — গোয়েন্দা গল্পের জনক।' },
+{ g:'10-7', h: null, b: null, t:'লুনা ৩ চাঁদের অন্ধকার পিঠের ছবি — ১৯৫৯', d:'৭ অক্টোবর ১৯৫৯ সোভিয়েত লুনা ৩ চাঁদের অপর পিঠের প্রথম ছবি তোলে — মানুষ প্রথমবার চাঁদের লুকানো দিক দেখে।' },
+{ g:'10-8', h: null, b: null, t:'শিকাগো মহা অগ্নিকাণ্ড — ১৮৭১', d:'৮ অক্টোবর ১৮৭১ শিকাগোতে মহা অগ্নিকাণ্ড শুরু হয় — দুই দিনে শহরের বড় অংশ পুড়ে যায়, ৩০০ জন নিহত হন।' },
+{ g:'10-8', h: null, b: null, t:'চে গেভারা ধরা — ১৯৬৭', d:'৮ অক্টোবর ১৯৬৭ বলিভিয়ায় চে গেভারা ধরা পড়েন — পরদিন তার মৃত্যুদণ্ড কার্যকর হয়।' },
+{ g:'10-9', h: null, b: null, t:'উগান্ডা প্রজাতন্ত্র — ১৯৬৩', d:'৯ অক্টোবর ১৯৬৩ উগান্ডা প্রজাতন্ত্র হয় — রানি এলিজাবেথের বদলে নিজস্ব রাষ্ট্রপ্রধান পায়।' },
+{ g:'10-9', h: null, b: null, t:'লাইপজিগ বিক্ষোভ — ১৯৮৯', d:'৯ অক্টোবর ১৯৮৯ লাইপজিগে ৭০,০০০ মানুষ শান্তিপূর্ণ বিক্ষোভ করে — পূর্ব জার্মানির পতনের সূচনা।' },
+{ g:'10-10', h: null, b: null, t:'চীনে উুচাং বিদ্রোহ — ১৯১১', d:'১০ অক্টোবর ১৯১১ উুচাং বিদ্রোহ শুরু হয় — চীনে দুই হাজার বছরের রাজতন্ত্রের পতনের সূচনা।' },
+{ g:'10-10', h: null, b: null, t:'স্পিরো অ্যাগনিউ পদত্যাগ — ১৯৭৩', d:'১০ অক্টোবর ১৯৭৩ মার্কিন ভাইস প্রেসিডেন্ট স্পিরো অ্যাগনিউ কর ফাঁকির অভিযোগে পদত্যাগ করেন।' },
+{ g:'10-11', h: null, b: null, t:'বোয়ার যুদ্ধ শুরু — ১৮৯৯', d:'১১ অক্টোবর ১৮৯৯ দক্ষিণ আফ্রিকায় বোয়ার যুদ্ধ শুরু হয় — ব্রিটেনের সবচেয়ে কঠিন ঔপনিবেশিক যুদ্ধগুলোর একটি।' },
+{ g:'10-11', h: null, b: null, t:'প্রথম নারী মহাকাশ হাঁটা — ১৯৮৪', d:'১১ অক্টোবর ১৯৮৪ সোভিয়েত নভোচারী স্ভেতলানা সাভিৎস্কায়া প্রথম নারী হিসেবে মহাকাশে হাঁটেন।' },
+{ g:'10-12', h: null, b: null, t:'ক্রুশ্চেভের জুতা-বাংলা ভাষণ — ১৯৬০', d:'১২ অক্টোবর ১৯৬০ জাতিসংঘে ক্রুশ্চেভ রাগে টেবিলে জুতা ঠোকার ঘটনা ঘটে — স্নায়ুযুদ্ধের বিখ্যাত দৃশ্য।' },
+{ g:'10-12', h: null, b: null, t:'ব্রাইটন হোটেল বোমা — ১৯৮৪', d:'১২ অক্টোবর ১৯৮৪ আইআরএ ব্রাইটনে কনজারভেটিভ পার্টির সম্মেলন হোটেলে বোমা ফাটায় — থ্যাচার অল্পের জন্য বেঁচে যান।' },
+{ g:'10-13', h: null, b: null, t:'তুরস্কের রাজধানী আঙ্কারা — ১৯২৩', d:'১৩ অক্টোবর ১৯২৩ আঙ্কারা তুরস্কের রাজধানী হয় — ইস্তাম্বুলের বদলে নতুন প্রজাতন্ত্রের কেন্দ্র।' },
+{ g:'10-13', h: null, b: null, t:'ইতালি জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা — ১৯৪৩', d:'১৩ অক্টোবর ১৯৪৩ ইতালি তার সাবেক মিত্র জার্মানির বিরুদ্ধে যুদ্ধ ঘোষণা করে।' },
+{ g:'10-14', h: null, b: null, t:'শব্দের চেয়ে দ্রুত উড্ডয়ন — ১৯৪৭', d:'১৪ অক্টোবর ১৯৪৭ চাক ইয়েগার প্রথমবার শব্দের চেয়ে দ্রুত গতিতে উড়ে যান — বেল এক্স-১ বিমানে।' },
+{ g:'10-14', h: null, b: null, t:'মার্টিন লুথার কিং নোবেল — ১৯৬৪', d:'১৪ অক্টোবর ১৯৬৪ মার্টিন লুথার কিং জুনিয়র নোবেল শান্তি পুরস্কার পান — তখনকার সবচেয়ে কম বয়সী বিজয়ী।' },
+{ g:'10-15', h: null, b: null, t:'নেপোলিয়ন সেন্ট হেলেনায় পৌঁছান — ১৮১৫', d:'১৫ অক্টোবর ১৮১৫ নেপোলিয়ন নির্বাসনে সেন্ট হেলেনা দ্বীপে পৌঁছান — জীবনের শেষ ছয় বছর সেখানেই কাটে।' },
+{ g:'10-15', h: null, b: null, t:'শব্দের চেয়ে দ্রুত গাড়ি — ১৯৯৭', d:'১৫ অক্টোবর ১৯৯৭ থ্রাস্ট এসএসসি গাড়ি শব্দের চেয়ে দ্রুত গিয়ে স্থলগতির বিশ্বরেকর্ড গড়ে।' },
+{ g:'10-16', h: null, b: null, t:'মেরি অ্যান্টোয়েনেটের মৃত্যুদণ্ড — ১৭৯৩', d:'১৬ অক্টোবর ১৭৯৩ ফরাসি রানি মেরি অ্যান্টোয়েনেটের গিলোটিনে মৃত্যুদণ্ড হয়।' },
+{ g:'10-16', h: null, b: null, t:'কিউবা ক্ষেপণাস্ত্র সংকট শুরু — ১৯৬২', d:'১৬ অক্টোবর ১৯৬২ কেনেডি জানতে পারেন — কিউবায় সোভিয়েত ক্ষেপণাস্ত্র বসানো হচ্ছে, পারমাণবিক সংকটের ১৩ দিন শুরু।' },
+{ g:'10-17', h: null, b: null, t:'আল ক্যাপোন দোষী — ১৯৩১', d:'১৭ অক্টোবর ১৯৩১ কর ফাঁকির দায়ে আল ক্যাপোনকে দোষী সাব্যস্ত করা হয় — মাফিয়া সম্রাটের পতন।' },
+{ g:'10-17', h: null, b: null, t:'মাদার টেরেসা নোবেল — ১৯৭৯', d:'১৭ অক্টোবর ১৯৭৯ মাদার টেরেসা নোবেল শান্তি পুরস্কার পান — কলকাতার দরিদ্রদের সেবার স্বীকৃতি।' },
+{ g:'10-18', h: null, b: null, t:'পুয়ের্তো রিকো মার্কিন দখল — ১৮৯৮', d:'১৮ অক্টোবর ১৮৯৮ স্পেন-আমেরিকা যুদ্ধের পর পুয়ের্তো রিকো মার্কিন দখলে আসে।' },
+{ g:'10-18', h: null, b: null, t:'বিবিসি প্রতিষ্ঠা — ১৯২২', d:'১৮ অক্টোবর ১৯২২ বিবিসি প্রতিষ্ঠিত হয় — বিশ্বের সবচেয়ে বড় সম্প্রচার সংস্থা।' },
+{ g:'10-19', h: null, b: null, t:'চীন কোরিয়ায় প্রবেশ — ১৯৫০', d:'১৯ অক্টোবর ১৯৫০ চীন কোরিয়া যুদ্ধে প্রবেশ করে — জাতিসংঘ বাহিনীর অগ্রযাত্রা থেমে যায়।' },
+{ g:'10-19', h: null, b: null, t:'ব্ল্যাক মানডে শেয়ার ধস — ১৯৮৭', d:'১৯ অক্টোবর ১৯৮৭ বিশ্বের শেয়ারবাজারে একদিনে ভয়াবহ ধস নামে — ডাও জোন্স একদিনে ২২ শতাংশ পড়ে যায়।' },
+{ g:'10-20', h: null, b: null, t:'ম্যাকআর্থার ফিলিপাইনে ফিরে আসেন — ১৯৪৪', d:'২০ অক্টোবর ১৯৪৪ ম্যাকআর্থার "আমি ফিরে এসেছি" বলে ফিলিপাইনে অবতরণ করেন।' },
+{ g:'10-20', h: null, b: null, t:'সিডনি অপেরা হাউস উদ্বোধন — ১৯৭৩', d:'২০ অক্টোবর ১৯৭৩ সিডনি অপেরা হাউস উদ্বোধন হয় — অস্ট্রেলিয়ার প্রতীকী স্থাপত্য।' },
+{ g:'10-21', h: null, b: null, t:'এডিসনের বাল্ব পরীক্ষা — ১৮৭৯', d:'২১ অক্টোবর ১৮৭৯ এডিসনের কার্বন ফিলামেন্ট বাল্ব টানা ১৩ ঘণ্টার বেশি জ্বলে — ব্যবহারিক বৈদ্যুতিক আলোর জন্ম।' },
+{ g:'10-21', h: null, b: null, t:'অ্যাবারফ্যান বিপর্যয় — ১৯৬৬', d:'২১ অক্টোবর ১৯৬৬ ওয়েলসের অ্যাবারফ্যানে কয়লার বর্জ্যের স্তূপ ধসে স্কুল চাপা পড়ে — ১১৬ শিশুসহ ১৪৪ জন নিহত হন।' },
+{ g:'10-22', h: null, b: null, t:'কেনেডির কিউবা অবরোধ ঘোষণা — ১৯৬২', d:'২২ অক্টোবর ১৯৬২ কেনেডি টিভিতে কিউবা অবরোধের ঘোষণা দেন — বিশ্ব পারমাণবিক যুদ্ধের দ্বারপ্রান্তে।' },
+{ g:'10-22', h: null, b: null, t:'চেস্টার কার্লসন জেরক্স আবিষ্কার — ১৯৩৮', d:'২২ অক্টোবর ১৯৩৮ চেস্টার কার্লসন প্রথম জেরক্স কপি তৈরি করেন — অফিসের কাজ বদলে যায়।' },
+{ g:'10-23', h: null, b: null, t:'এল আলামেইনের যুদ্ধ — ১৯৪২', d:'২৩ অক্টোবর ১৯৪২ মিসরে এল আলামেইনের যুদ্ধ শুরু হয় — উত্তর আফ্রিকায় মিত্রবাহিনীর বিজয়ের মোড়।' },
+{ g:'10-23', h: null, b: null, t:'বৈরুত মেরিন ব্যারাক বোমা — ১৯৮৩', d:'২৩ অক্টোবর ১৯৮৩ বৈরুতে মার্কিন মেরিন ব্যারাকে ট্রাক বোমায় ২৪১ জন মার্কিন সেনা নিহত হন।' },
+{ g:'10-24', h: null, b: null, t:'ব্ল্যাক থার্সডে শেয়ার ধস — ১৯২৯', d:'২৪ অক্টোবর ১৯২৯ নিউইয়র্ক শেয়ারবাজারে ভয়াবহ ধস নামে — মহামন্দার সূচনা।' },
+{ g:'10-24', h: null, b: null, t:'কনকর্ড শেষ বাণিজ্যিক উড্ডয়ন — ২০০৩', d:'২৪ অক্টোবর ২০০৩ কনকর্ড শেষ বাণিজ্যিক উড্ডয়ন করে — সুপারসনিক যাত্রীবাহী বিমানের যুগের সমাপ্তি।' },
+{ g:'10-25', h: null, b: null, t:'বালাক্লাভার যুদ্ধ — লাইট ব্রিগেড — ১৮৫৪', d:'২৫ অক্টোবর ১৮৫৪ ক্রিমিয়ার যুদ্ধে লাইট ব্রিগেডের আত্মঘাতী অশ্বারোহী হামলা হয় — টেনিসনের কবিতায় অমর হয়ে আছে।' },
+{ g:'10-25', h: null, b: null, t:'জাতিসংঘে চীনের আসন — ১৯৭১', d:'২৫ অক্টোবর ১৯৭১ জাতিসংঘে তাইওয়ানের বদলে গণপ্রজাতন্ত্রী চীন আসন পায়।' },
+{ g:'10-26', h: null, b: null, t:'ওকে করাল বন্দুকযুদ্ধ — ১৮৮১', d:'২৬ অক্টোবর ১৮৮১ অ্যারিজোনায় ওকে করালে বিখ্যাত বন্দুকযুদ্ধ হয় — ওয়াইয়াট আর্প ও ডক হলিডের কাহিনি।' },
+{ g:'10-26', h: null, b: null, t:'দক্ষিণ কোরিয়ার প্রেসিডেন্ট পার্ক হত্যা — ১৯৭৯', d:'২৬ অক্টোবর ১৯৭৯ দক্ষিণ কোরিয়ার প্রেসিডেন্ট পার্ক চুং-হি নিজের গোয়েন্দা প্রধানের গুলিতে নিহত হন।' },
+{ g:'10-27', h: null, b: null, t:'উজবেকিস্তান প্রতিষ্ঠা — ১৯২৪', d:'২৭ অক্টোবর ১৯২৪ উজবেক সোভিয়েত প্রজাতন্ত্র প্রতিষ্ঠিত হয় — বর্তমান উজবেকিস্তানের ভিত্তি।' },
+{ g:'10-27', h: null, b: null, t:'কিউবা সংকটের কালো শনিবার — ১৯৬২', d:'২৭ অক্টোবর ১৯৬২ কিউবা সংকটের সবচেয়ে বিপজ্জনক দিন — মার্কিন গুপ্তচর বিমান ভূপাতিত হয়, পারমাণবিক যুদ্ধের আশঙ্কা চরমে।' },
+{ g:'10-28', h: null, b: null, t:'ক্রুশ্চেভ ক্ষেপণাস্ত্র সরাতে রাজি — ১৯৬২', d:'২৮ অক্টোবর ১৯৬২ ক্রুশ্চেভ কিউবা থেকে ক্ষেপণাস্ত্র সরাতে রাজি হন — পারমাণবিক সংকটের সমাপ্তি হয়।' },
+{ g:'10-28', h: null, b: null, t:'মার্কিন মদ নিষেধাজ্ঞা আইন — ১৯১৯', d:'২৮ অক্টোবর ১৯১৯ যুক্তরাষ্ট্রে মদ নিষেধাজ্ঞা কার্যকরের আইন (ভলস্টেড অ্যাক্ট) পাস হয়।' },
+{ g:'10-29', h: null, b: null, t:'ব্ল্যাক টিউসডে শেয়ার ধস — ১৯২৯', d:'২৯ অক্টোবর ১৯২৯ শেয়ারবাজারে ইতিহাসের সবচেয়ে ভয়াবহ ধস — মহামন্দা পূর্ণ মাত্রায় শুরু হয়।' },
+{ g:'10-29', h: null, b: null, t:'প্রথম ইন্টারনেট বার্তা — ১৯৬৯', d:'২৯ অক্টোবর ১৯৬৯ আরপানেটে প্রথম বার্তা পাঠানো হয় — "LO" টাইপ হতেই সংযোগ বিচ্ছিন্ন হয়, ইন্টারনেটের জন্ম।' },
+{ g:'10-30', h: null, b: null, t:'"ওয়ার অফ দ্য ওয়ার্ল্ডস" রেডিও নাটক — ১৯৩৮', d:'৩০ অক্টোবর ১৯৩৮ অরসন ওয়েলসের রেডিও নাটক শুনে অনেকে সত্যিকারের মঙ্গলগ্রহী আক্রমণ ভেবে আতঙ্কিত হন।' },
+{ g:'10-30', h: null, b: null, t:'জার বোম্বা বিস্ফোরণ — ১৯৬১', d:'৩০ অক্টোবর ১৯৬১ সোভিয়েত ইউনিয়ন জার বোম্বা বিস্ফোরণ ঘটায় — ইতিহাসের সবচেয়ে শক্তিশালী পারমাণবিক বোমা।' },
+{ g:'10-31', h: null, b: null, t:'হুডিনির মৃত্যু — ১৯২৬', d:'৩১ অক্টোবর ১৯২৬ জাদুকর হ্যারি হুডিনি মারা যান — পালানোর কৌশলের কিংবদন্তি।' },
+{ g:'10-31', h: null, b: null, t:'ইন্দিরা গান্ধী হত্যা — ১৯৮৪', d:'৩১ অক্টোবর ১৯৮৪ নিজের দেহরক্ষীদের গুলিতে ভারতের প্রধানমন্ত্রী ইন্দিরা গান্ধী নিহত হন।' },
+{ g:'11-1', h: null, b: null, t:'সিস্টিন চ্যাপেলের ছাদ উন্মোচন — ১৫১২', d:'১ নভেম্বর ১৫১২ মাইকেলেঞ্জেলোর আঁকা সিস্টিন চ্যাপেলের ছাদ উন্মোচিত হয় — চার বছরের কাজের ফসল।' },
+{ g:'11-1', h: null, b: null, t:'জন অ্যাডামস হোয়াইট হাউসে ওঠেন — ১৮০০', d:'১ নভেম্বর ১৮০০ জন অ্যাডামস প্রথম প্রেসিডেন্ট হিসেবে হোয়াইট হাউসে ওঠেন।' },
+{ g:'11-2', h: null, b: null, t:'উত্তর ও দক্ষিণ ডাকোটা অঙ্গরাজ্য — ১৮৮৯', d:'২ নভেম্বর ১৮৮৯ উত্তর ও দক্ষিণ ডাকোটা একই দিনে যুক্তরাষ্ট্রের অঙ্গরাজ্য হয়।' },
+{ g:'11-2', h: null, b: null, t:'হাওয়ার্ড হিউজের স্প্রুস গুজ উড্ডয়ন — ১৯৪৭', d:'২ নভেম্বর ১৯৪৭ হাওয়ার্ড হিউজের বিশাল কাঠের বিমান স্প্রুস গুজ একমাত্রবার উড়ে — ইতিহাসের সবচেয়ে বড় ডানার বিমান।' },
+{ g:'11-3', h: null, b: null, t:'পানামা কলম্বিয়া থেকে আলাদা — ১৯০৩', d:'৩ নভেম্বর ১৯০৩ পানামা কলম্বিয়া থেকে আলাদা হয়ে স্বাধীন হয় — পানামা খাল নির্মাণের পথ খোলে।' },
+{ g:'11-3', h: null, b: null, t:'ইরান-কন্ট্রা কেলেঙ্কারি ফাঁস — ১৯৮৬', d:'৩ নভেম্বর ১৯৮৬ ইরান-কন্ট্রা কেলেঙ্কারি প্রকাশ পায় — ইরানে অস্ত্র বিক্রির টাকা নিকারাগুয়ার বিদ্রোহীদের দেওয়া হয়েছিল।' },
+{ g:'11-4', h: null, b: null, t:'ইরান জিম্মি সংকট শুরু — ১৯৭৯', d:'৪ নভেম্বর ১৯৭৯ তেহরানে মার্কিন দূতাবাস দখল করে ৫২ জনকে জিম্মি করা হয় — ৪৪৪ দিনের সংকট শুরু হয়।' },
+{ g:'11-4', h: null, b: null, t:'রেগান প্রেসিডেন্ট নির্বাচিত — ১৯৮০', d:'৪ নভেম্বর ১৯৮০ রোনাল্ড রেগান কার্টারকে হারিয়ে মার্কিন প্রেসিডেন্ট নির্বাচিত হন।' },
+{ g:'11-5', h: null, b: null, t:'উড্রো উইলসন প্রেসিডেন্ট নির্বাচিত — ১৯১২', d:'৫ নভেম্বর ১৯১২ উড্রো উইলসন মার্কিন প্রেসিডেন্ট নির্বাচিত হন — প্রথম বিশ্বযুদ্ধে যুক্তরাষ্ট্রকে নেতৃত্ব দেন।' },
+{ g:'11-5', h: null, b: null, t:'রুজভেল্ট তৃতীয়বার প্রেসিডেন্ট — ১৯৪০', d:'৫ নভেম্বর ১৯৪০ রুজভেল্ট তৃতীয়বারের মতো প্রেসিডেন্ট নির্বাচিত হন — মার্কিন ইতিহাসে একমাত্র তিন মেয়াদের প্রেসিডেন্ট।' },
+{ g:'11-6', h: null, b: null, t:'জেফারসন ডেভিস কনফেডারেট প্রেসিডেন্ট — ১৮৬১', d:'৬ নভেম্বর ১৮৬১ জেফারসন ডেভিস কনফেডারেট রাজ্যগুলোর প্রেসিডেন্ট নির্বাচিত হন।' },
+{ g:'11-6', h: null, b: null, t:'অস্ট্রেলিয়ায় প্রজাতন্ত্র গণভোট — ১৯৯৯', d:'৬ নভেম্বর ১৯৯৯ অস্ট্রেলিয়ায় প্রজাতন্ত্র হওয়ার গণভোটে "না" জয়ী হয় — রানি রাষ্ট্রপ্রধান থেকে যান।' },
+{ g:'11-7', h: null, b: null, t:'টাকোমা ন্যারোজ ব্রিজ ধস — ১৯৪০', d:'৭ নভেম্বর ১৯৪০ বাতাসের দোলায় টাকোমা ন্যারোজ সেতু ভেঙে পড়ে — গ্যালপিং গার্টি নামে বিখ্যাত, সেতু নির্মাণে বায়ুগতিবিদ্যার শিক্ষা দেয়।' },
+{ g:'11-7', h: null, b: null, t:'নিক্সন পুনর্নির্বাচিত — ১৯৭২', d:'৭ নভেম্বর ১৯৭২ নিক্সন বিপুল ব্যবধানে পুনর্নির্বাচিত হন — দুই বছর পর ওয়াটারগেটে পদত্যাগ করেন।' },
+{ g:'11-8', h: null, b: null, t:'বিয়ার হল পুচ — ১৯২৩', d:'৮ নভেম্বর ১৯২৩ মিউনিখে হিটলারের বিয়ার হল পুচ ব্যর্থ হয় — হিটলার গ্রেপ্তার হন।' },
+{ g:'11-8', h: null, b: null, t:'হিটলারের উপর হত্যাচেষ্টা — ১৯৩৯', d:'৮ নভেম্বর ১৯৩৯ মিউনিখে বোমা বিস্ফোরণে হিটলার অল্পের জন্য বেঁচে যান — ১৩ মিনিট আগে স্থান ত্যাগ করেছিলেন।' },
+{ g:'11-9', h: null, b: null, t:'ক্রিস্টালনাখট — ১৯৩৮', d:'৯ নভেম্বর ১৯৩৮ জার্মানিতে ইহুদিদের উপর "ভাঙা কাঁচের রাত" হামলা চলে — সিনাগগ ও দোকান ধ্বংস করা হয়।' },
+{ g:'11-9', h: null, b: null, t:'উত্তর-পূর্ব যুক্তরাষ্ট্রে ব্ল্যাকআউট — ১৯৬৫', d:'৯ নভেম্বর ১৯৬৫ যুক্তরাষ্ট্রের উত্তর-পূর্বে ১৩ ঘণ্টার বিদ্যুৎ বিভ্রাটে ৩ কোটি মানুষ অন্ধকারে ডুবে যায়।' },
+{ g:'11-10', h: null, b: null, t:'মার্কিন মেরিন কোর প্রতিষ্ঠা — ১৭৭৫', d:'১০ নভেম্বর ১৭৭৫ মার্কিন মেরিন কোর প্রতিষ্ঠিত হয়।' },
+{ g:'11-10', h: null, b: null, t:'এডমন্ড ফিটজেরাল্ড ডুবে — ১৯৭৫', d:'১০ নভেম্বর ১৯৭৫ সুপিরিয়র হ্রদে ঝড়ে এডমন্ড ফিটজেরাল্ড জাহাজ ডুবে ২৯ জন নাবিক নিহত হন।' },
+{ g:'11-11', h: null, b: null, t:'ন্যাট টার্নার ফাঁসি — ১৮৩১', d:'১১ নভেম্বর ১৮৩১ দাস বিদ্রোহী ন্যাট টার্নারকে ফাঁসি দেওয়া হয় — তার বিদ্রোহ দাসপ্রথা নিয়ে জাতিকে নাড়িয়ে দেয়।' },
+{ g:'11-11', h: null, b: null, t:'অজ্ঞাত সৈনিকের সমাধি — ১৯২১', d:'১১ নভেম্বর ১৯২১ আর্লিংটনে অজ্ঞাত সৈনিকের সমাধিতে প্রথম বিশ্বযুদ্ধের এক অজ্ঞাত সৈনিককে সমাহিত করা হয়।' },
+{ g:'11-12', h: null, b: null, t:'ট্রটস্কি কমিউনিস্ট পার্টি থেকে বহিষ্কার — ১৯২৭', d:'১২ নভেম্বর ১৯২৭ ট্রটস্কিকে সোভিয়েত কমিউনিস্ট পার্টি থেকে বহিষ্কার করা হয় — স্তালিনের একচ্ছত্র ক্ষমতার পথ পরিষ্কার হয়।' },
+{ g:'11-12', h: null, b: null, t:'স্কটের দলের মরদেহ পাওয়া — ১৯১২', d:'১২ নভেম্বর ১৯১২ দক্ষিণ মেরু থেকে ফেরার পথে মারা যাওয়া স্কট ও তার সঙ্গীদের তাঁবু ও মরদেহ পাওয়া যায়।' },
+{ g:'11-13', h: null, b: null, t:'সেন্ট ব্রাইস দিবস হত্যাকাণ্ড — ১০০২', d:'১৩ নভেম্বর ১০০২ ইংল্যান্ডের রাজা এথেলরেডের নির্দেশে ডেনিশ বসতকারীদের হত্যা করা হয় — সেন্ট ব্রাইস দিবস হত্যাকাণ্ড।' },
+{ g:'11-13', h: null, b: null, t:'প্যারিস হামলা — ২০১৫', d:'১৩ নভেম্বর ২০১৫ প্যারিসে সন্ত্রাসী হামলায় ১৩০ জন নিহত হন — ফ্রান্সে জরুরি অবস্থা জারি হয়।' },
+{ g:'11-14', h: null, b: null, t:'"মবি ডিক" প্রকাশ — ১৮৫১', d:'১৪ নভেম্বর ১৮৫১ হারম্যান মেলভিলের "মবি ডিক" প্রকাশিত হয় — সাদা তিমির পেছনে ক্যাপ্টেন আহাবের উন্মাদনা।' },
+{ g:'11-14', h: null, b: null, t:'অ্যাপোলো ১২ উৎক্ষেপণ — ১৯৬৯', d:'১৪ নভেম্বর ১৯৬৯ অ্যাপোলো ১২ চাঁদের উদ্দেশে যাত্রা করে — উৎক্ষেপণের সময় বজ্রপাতে বিদ্যুৎ বিভ্রাট হয়েও মিশন সফল হয়।' },
+{ g:'11-15', h: null, b: null, t:'ব্রাজিলে প্রজাতন্ত্র ঘোষণা — ১৮৮৯', d:'১৫ নভেম্বর ১৮৮৯ ব্রাজিলে সামরিক অভ্যুত্থানে সম্রাটের পতন হয় — প্রজাতন্ত্র ঘোষিত হয়।' },
+{ g:'11-15', h: null, b: null, t:'ভিয়েতনাম যুদ্ধবিরোধী মিছিল — ১৯৬৯', d:'১৫ নভেম্বর ১৯৬৯ ওয়াশিংটনে পাঁচ লাখ মানুষ ভিয়েতনাম যুদ্ধের বিরুদ্ধে মিছিল করে — যুদ্ধবিরোধী আন্দোলনের শিখর।' },
+{ g:'11-16', h: null, b: null, t:'ওকলাহোমা অঙ্গরাজ্য — ১৯০৭', d:'১৬ নভেম্বর ১৯০৭ ওকলাহোমা যুক্তরাষ্ট্রের ৪৬তম অঙ্গরাজ্য হয়।' },
+{ g:'11-16', h: null, b: null, t:'স্কাইল্যাব ৪ উৎক্ষেপণ — ১৯৭৩', d:'১৬ নভেম্বর ১৯৭৩ স্কাইল্যাব ৪ উৎক্ষেপণ হয় — মহাকাশে তখনকার সবচেয়ে দীর্ঘ মিশন, ৮৪ দিন।' },
+{ g:'11-17', h: null, b: null, t:'এথেন্স পলিটেকনিক বিদ্রোহ — ১৯৭৩', d:'১৭ নভেম্বর ১৯৭৩ গ্রিসে সামরিক জান্তার বিরুদ্ধে ছাত্র বিদ্রোহে ট্যাংক পলিটেকনিকের ফটক ভেঙে ঢোকে — জান্তার পতনের সূচনা।' },
+{ g:'11-17', h: null, b: null, t:'চেকোস্লোভাকিয়ায় মখমল বিপ্লব শুরু — ১৯৮৯', d:'১৭ নভেম্বর ১৯৮৯ প্রাগে ছাত্র বিক্ষোভে পুলিশি হামলার পর মখমল বিপ্লব শুরু হয় — কমিউনিস্ট শাসনের শান্তিপূর্ণ পতন।' },
+{ g:'11-18', h: null, b: null, t:'মিকি মাউসের "স্টিমবোট উইলি" — ১৯২৮', d:'১৮ নভেম্বর ১৯২৮ "স্টিমবোট উইলি" মুক্তি পায় — মিকি মাউসের প্রথম শব্দসহ কার্টুন।' },
+{ g:'11-18', h: null, b: null, t:'জোনসটাউন গণহত্যা — ১৯৭৮', d:'১৮ নভেম্বর ১৯৭৮ গায়ানায় জোনসটাউনে ৯০০ জনের বেশি মানুষ আত্মহত্যা ও হত্যার শিকার হন — ইতিহাসের ভয়াবহ ধর্মীয় সম্প্রদায় ট্র্যাজেডি।' },
+{ g:'11-19', h: null, b: null, t:'অ্যাপোলো ১২ চাঁদে অবতরণ — ১৯৬৯', d:'১৯ নভেম্বর ১৯৬৯ অ্যাপোলো ১২ চাঁদে অবতরণ করে — দ্বিতীয়বার মানুষ চাঁদে পা রাখে।' },
+{ g:'11-19', h: null, b: null, t:'স্টালিনগ্রাদে সোভিয়েত পাল্টা আক্রমণ — ১৯৪২', d:'১৯ নভেম্বর ১৯৪২ স্টালিনগ্রাদে সোভিয়েত পাল্টা আক্রমণ (অপারেশন ইউরেনাস) শুরু হয় — জার্মান ৬ষ্ঠ বাহিনী ঘেরাও হয়।' },
+{ g:'11-20', h: null, b: null, t:'কিউবা সংকট সমাপ্তি — ১৯৬২', d:'২০ নভেম্বর ১৯৬২ কেনেডি কিউবার নৌ-অবরোধ তুলে নেন — ১৩ দিনের পারমাণবিক সংকটের সমাপ্তি হয়।' },
+{ g:'11-20', h: null, b: null, t:'মাইক্রোসফট উইন্ডোজ ১.০ — ১৯৮৫', d:'২০ নভেম্বর ১৯৮৫ মাইক্রোসফট উইন্ডোজ ১.০ বাজারে আনে — কম্পিউটারে গ্রাফিক্যাল ইন্টারফেসের যুগ শুরু হয়।' },
+{ g:'11-21', h: null, b: null, t:'প্রথম মনুষ্যবাহী বেলুন উড্ডয়ন — ১৭৮৩', d:'২১ নভেম্বর ১৭৮৩ প্যারিসে প্রথম মনুষ্যবাহী গরম বাতাসের বেলুন উড়ে — মানুষ প্রথমবার আকাশে ভাসে।' },
+{ g:'11-21', h: null, b: null, t:'ভেরাজানো-ন্যারোজ ব্রিজ উদ্বোধন — ১৯৬৪', d:'২১ নভেম্বর ১৯৬৪ নিউইয়র্কে ভেরাজানো-ন্যারোজ ব্রিজ খুলে দেওয়া হয় — তখনকার বিশ্বের দীর্ঘতম ঝুলন্ত সেতু।' },
+{ g:'11-22', h: null, b: null, t:'লেবানন স্বাধীনতা — ১৯৪৩', d:'২২ নভেম্বর ১৯৪৩ লেবানন ফ্রান্সের কাছ থেকে স্বাধীনতা পায়।' },
+{ g:'11-22', h: null, b: null, t:'হুয়ান কার্লোস স্পেনের রাজা — ১৯৭৫', d:'২২ নভেম্বর ১৯৭৫ ফ্রাঙ্কোর মৃত্যুর পর হুয়ান কার্লোস স্পেনের রাজা হন — গণতন্ত্রে উত্তরণের নেতৃত্ব দেন।' },
+{ g:'11-23', h: null, b: null, t:'প্রথম জুকবক্স — ১৮৮৯', d:'২৩ নভেম্বর ১৮৮৯ সান ফ্রান্সিসকোতে প্রথম জুকবক্স বসানো হয় — মুদ্রা ফেললেই গান বাজত।' },
+{ g:'11-23', h: null, b: null, t:'ইথিওপিয়ান এয়ারলাইন্স ফ্লাইট ৯৬১ — ১৯৯৬', d:'২৩ নভেম্বর ১৯৯৬ ছিনতাই হওয়া ইথিওপিয়ান এয়ারলাইন্সের বিমান জ্বালানি শেষে ভারত মহাসাগরে বিধ্বস্ত হয় — ১২৫ জন নিহত হন।' },
+{ g:'11-24', h: null, b: null, t:'ডারউইনের "অরিজিন অফ স্পিসিজ" প্রকাশ — ১৮৫৯', d:'২৪ নভেম্বর ১৮৫৯ ডারউইনের "অন দ্য অরিজিন অফ স্পিসিজ" প্রকাশিত হয় — বিবর্তন তত্ত্ব বিজ্ঞান ও ধর্মে আলোড়ন তোলে।' },
+{ g:'11-24', h: null, b: null, t:'ডি. বি. কুপার বিমান ছিনতাই — ১৯৭১', d:'২৪ নভেম্বর ১৯৭১ ডি. বি. কুপার মুক্তিপণ নিয়ে প্যারাশুটে বিমান থেকে লাফ দেন — মার্কিন ইতিহাসের একমাত্র অমীমাংসিত বিমান ছিনতাই।' },
+{ g:'11-25', h: null, b: null, t:'ব্রিটিশ সেনা নিউইয়র্ক ছাড়ে — ১৭৮৩', d:'২৫ নভেম্বর ১৭৮৩ ব্রিটিশ সেনারা নিউইয়র্ক ছেড়ে যায় — মার্কিন স্বাধীনতার শেষ প্রতীকী মুহূর্ত।' },
+{ g:'11-25', h: null, b: null, t:'নোবেলের ডিনামাইট পেটেন্ট — ১৮৬৭', d:'২৫ নভেম্বর ১৮৬৭ আলফ্রেড নোবেল ডিনামাইটের পেটেন্ট পান — এই সম্পদ থেকেই পরে নোবেল পুরস্কার প্রতিষ্ঠিত হয়।' },
+{ g:'11-26', h: null, b: null, t:'"কাসাব্লাঙ্কা" প্রিমিয়ার — ১৯৪২', d:'২৬ নভেম্বর ১৯৪২ "কাসাব্লাঙ্কা" ছবির প্রিমিয়ার হয় — সর্বকালের সেরা ছবিগুলোর একটি।' },
+{ g:'11-26', h: null, b: null, t:'ফ্রান্স প্রথম উপগ্রহ উৎক্ষেপণ — ১৯৬৫', d:'২৬ নভেম্বর ১৯৬৫ ফ্রান্স নিজস্ব রকেটে প্রথম উপগ্রহ উৎক্ষেপণ করে — তৃতীয় মহাকাশ শক্তি হয়।' },
+{ g:'11-27', h: null, b: null, t:'সোভিয়েত মার্স ২ অবতরণ — ১৯৭১', d:'২৭ নভেম্বর ১৯৭১ সোভিয়েত মার্স ২ মঙ্গলে অবতরণ করে — মঙ্গলে পৌঁছানো প্রথম মানবনির্মিত বস্তু।' },
+{ g:'11-27', h: null, b: null, t:'সান ফ্রান্সিসকো মেয়র মসকোনে হত্যা — ১৯৭৮', d:'২৭ নভেম্বর ১৯৭৮ সান ফ্রান্সিসকোর মেয়র মসকোনে ও সুপারভাইজার হার্ভি মিল্ক হত্যার শিকার হন।' },
+{ g:'11-28', h: null, b: null, t:'গ্র্যান্ড ওল অপরি প্রথম সম্প্রচার — ১৯২৫', d:'২৮ নভেম্বর ১৯২৫ ন্যাশভিলে গ্র্যান্ড ওল অপরি প্রথম সম্প্রচারিত হয় — কান্ট্রি সংগীতের মঞ্চ।' },
+{ g:'11-28', h: null, b: null, t:'মেরিনার ৪ উৎক্ষেপণ — ১৯৬৪', d:'২৮ নভেম্বর ১৯৬৪ মেরিনার ৪ উৎক্ষেপণ হয় — মঙ্গলের প্রথম কাছের ছবি পাঠায়।' },
+{ g:'11-29', h: null, b: null, t:'স্যান্ড ক্রিক গণহত্যা — ১৮৬৪', d:'২৯ নভেম্বর ১৮৬৪ কলোরাডোতে স্যান্ড ক্রিকে মার্কিন সেনারা শেয়েন ও আরাপাহো গ্রামে হামলা চালিয়ে ১৫০ জনের বেশি মানুষকে হত্যা করে।' },
+{ g:'11-29', h: null, b: null, t:'জাতিসংঘে ফিলিস্তিন বিভাজন পরিকল্পনা — ১৯৪৭', d:'২৯ নভেম্বর ১৯৪৭ জাতিসংঘ ফিলিস্তিনকে ইহুদি ও আরব রাষ্ট্রে ভাগ করার পরিকল্পনা অনুমোদন করে — ইসরায়েল রাষ্ট্রের ভিত্তি।' },
+{ g:'11-30', h: null, b: null, t:'প্রথম আন্তর্জাতিক ফুটবল ম্যাচ — ১৮৭২', d:'৩০ নভেম্বর ১৮৭২ স্কটল্যান্ড ও ইংল্যান্ডের মধ্যে প্রথম আন্তর্জাতিক ফুটবল ম্যাচ হয় — গোলশূন্য ড্র।' },
+{ g:'11-30', h: null, b: null, t:'মাইকেল জ্যাকসনের "থ্রিলার" প্রকাশ — ১৯৮২', d:'৩০ নভেম্বর ১৯৮২ মাইকেল জ্যাকসনের "থ্রিলার" অ্যালবাম প্রকাশিত হয় — ইতিহাসের সবচেয়ে বেশি বিক্রি হওয়া অ্যালবাম।' }];
 var CAL_TIMELINE = [
 { t:'আসমান ও জমিন সৃষ্টি' , d:'আল্লাহ ছয় দিনে আসমান ও জমিন সৃষ্টি করেন। রেফারেন্স: সূরা আল-আরাফ ৭:৫৪।' },
 { t:'আদম (আ.)-এর সৃষ্টি' , d:'আল্লাহ মাটি থেকে আদম (আ.)-কে সৃষ্টি করেন এবং ফেরেশতাদের সিজদা করতে বলেন। রেফারেন্স: সূরা আল-বাকারা ২:৩০-৩৪।' },
@@ -3101,7 +3830,7 @@ var evHtml = evs.length ? evs.map(function(e, i){ return'<div class="card p-3.5 
 var tlHtml = CAL_TIMELINE.map(function(e, i){ return'<div class="flex gap-2 mb-2"><div class="font-extrabold text-[13px]" style="color:#0B4D2E;min-width:28px">' + bnNum(i + 1) +'</div><div class="flex-1"><div class="font-extrabold text-[13px]">' + e.t +'</div><div class="text-[12px]" style="color:#444">' + e.d +'</div></div></div>' ; }).join('');
 var prHtml = CAL_PROPHECIES.map(function(e, i){ return'<div class="card p-3.5 mb-2"><div class="flex justify-between gap-2"><div class="font-extrabold text-[14px]">' + bnNum(i + 1) +'. ' + e.t +'</div><span class="text-[11px] font-extrabold px-2 py-1 rounded-full" style="background:#E4F3E9;color:#0B4D2E;white-space:nowrap">' + e.st +'</span></div><div class="text-[12px] font-extrabold mt-1" style="color:#9A6B00">📖 ' + e.ref +'</div><div class="text-[13px] mt-1" style="color:#444">' + e.d +'</div></div>' ; }).join('');
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-2">📅 ' + (L ?'Date Details' :'তারিখের বিস্তারিত' ) + (dt.getTime() === today.getTime() ?' <span class="text-[11px] px-2 py-1 rounded-full" style="background:#0B4D2E;color:#fff">' + (L ?'TODAY' :'আজ' ) +'</span>' :'' ) +'</h2>' +
 '<div class="card p-3.5 mb-3">' +
 '<div class="font-extrabold text-[15px] mb-1" style="color:#0B4D2E">🗓️ ' + bengaliLabel(dt) +'</div>' +
@@ -3199,7 +3928,7 @@ var cal ='<div class="card p-3.5 mb-3 cursor-pointer" onclick="isl_openIftar()">
 '<div class="text-[12px] text-[#8B7355]">' + (L ?'Full Ramadan Sehri & Iftar times for your location' :'আপনার অবস্থান অনুযায়ী পুরো রমজানের সেহরি-ইফতার সময়' ) +'</div></div>' +
 '<div class="font-extrabold text-[20px] text-[#8B7355]">›</div></div></div>';
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (L ?'Roza / Sawm' :'রোজা/সাওম' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-3">' + (L ?'Everything about fasting and Iftar — intention, Iftar duas, Sunnah, and the Sehri-Iftar calendar.' :'রোজা আর ইফতার নিয়ে সবকিছু — নিয়ত, ইফতারের দোয়া, সুন্নত আর সেহরি-ইফতার ক্যালেন্ডার।' ) +'</div>' +
 niyyat + iftarBefore + iftarAfter + fazilat + sunnah + breaks + cal +'</div>' ;
@@ -3255,7 +3984,7 @@ rows +='<div class="folder-row p-2.5 mb-1" style="' + (isT ?'background:#0B4D2E;
 '<div style="flex:0 0 62px;text-align:right;font-weight:800;font-size:12px;color:' + (isT ?'#FFE082' :'#0B4D2E' ) +'">' + fmtTime(pt.maghrib) +'</div></div>' ;
 }
 document.getElementById('islApp').innerHTML ='<div class="px-4 pt-4">' +
-'<button onclick="isl_goBackStep()" style="background:#E8F5E9;color:#1B5E20;border:1px solid #C8E6C9;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;margin-bottom:12px">' + (lang ==='en' ?'← Go Back' :'← ফিরে যান') +'</button>' +
+
 '<h2 class="font-extrabold text-[18px] mb-1">🌙 ' + (L ?'Iftar Calendar' :'ইফতার ক্যালেন্ডার' ) +'</h2>' +
 '<div class="text-[13px] text-[#8B7355] mb-1">' + (L ?'Ramadan ' :'রমজান ' ) + bnNum(ramYear) + (L ?' AH' :' হিজরি' ) +' • ' + locNote +'</div>' +
 '<div class="text-[12px] text-[#8B7355] mb-3">' + (L ?'Sehri ends at Fajr time. Iftar at Maghrib time.' :'সেহরি শেষ = ফজরের ওয়াক্ত। ইফতার = মাগরিবের ওয়াক্ত।' ) +'</div>' +
