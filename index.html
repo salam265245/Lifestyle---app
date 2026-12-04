@@ -105,7 +105,7 @@
 </div>
 </div>
 <div id="bazarFormOverlay" class="overlay hidden" onclick="closeBazarForm()"></div>
-<div id="bazarFormSheet" class="sheet hidden">
+<style>#bazarFormSheet.bz-full{top:0;left:0;right:0;bottom:0;max-height:none;height:100dvh;border-radius:0;}</style><div id="bazarFormSheet" class="sheet hidden">
 <div class="p-5">
 <div class="flex justify-between items-center mb-4"><h2 id="bzFormTitle" class="text-[17px] font-extrabold">Bought</h2><button onclick="closeBazarForm()" class="text-xl px-2">✕</button></div>
 <div id="bzSelCatBox" class="hidden mb-3 p-3 rounded-xl bg-[#FFFBF7] border border-[#F3E8D3] flex justify-between items-center"><div><div class="text-[11px] text-[#8B7355]" data-t="selectedCat">Selected Category</div><div id="bzSelCatLabel" class="font-bold text-[14px]"></div></div><button onclick="clearBzCat()" class="px-2 text-[#8B7355]">✕</button></div>
@@ -4480,9 +4480,9 @@ if(sumBox) sumBox.innerHTML ='<div class="grid grid-cols-3 gap-2 text-center">' 
 '<div><div class="text-[12px] text-[#8B7355]">' + t('bzRemaining') +'</div><div class="font-extrabold text-[16px] text-red-600">' + fmt(st.pending.sum) +'</div></div>' +
 '</div>';
 const fcBox = document.getElementById('bzFilterCards');
-if(fcBox) fcBox.innerHTML ='<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='all' ?'#F5DE8E' :'#FFF8E1' ) + (bazarFilter==='all' ?';border:2px solid #B8860B' :'' ) +'" onclick="setBazarFilter(\'all\')"><div class="text-[14px] font-extrabold text-[#8B7355]">' + (bazarFilter==='all' ?'✓ ' :'' ) + (lang==='en' ?'Bazar' :'বাজার' ) +'</div><div class="text-[11px]">' + st.all.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px]">' + fmt(st.all.sum) +'</div></div>' +
-'<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='bought' ?'#B9E3BC' :'#EAF7EA' ) + (bazarFilter==='bought' ?';border:2px solid #2E7D32' :'' ) +'" onclick="setBazarFilter(\'bought\')"><div class="text-[14px] font-extrabold text-[#8B7355]">' + (bazarFilter==='bought' ?'✓ ' :'' ) + t('bought') +'</div><div class="text-[11px] text-green-700">' + st.bought.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-green-700">' + fmt(st.bought.sum) +'</div></div>' +
-'<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='pending' ?'#FFC9CE' :'#FDECEC' ) + (bazarFilter==='pending' ?';border:2px solid #C62828' :'' ) +'" onclick="setBazarFilter(\'pending\')"><div class="text-[14px] font-extrabold text-[#8B7355]">' + (bazarFilter==='pending' ?'✓ ' :'' ) + t('notBought') +'</div><div class="text-[11px] text-red-600">' + st.pending.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-red-600">' + fmt(st.pending.sum) +'</div></div>' ;
+if(fcBox) fcBox.innerHTML ='<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='all' ?'#F5DE8E' :'#FFF8E1' ) + (bazarFilter==='all' ?';border:2px solid #B8860B' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'all\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='all' ?'✓' :'' ) + '</span>' + (lang==='en' ?'Bazar' :'বাজার' ) +'</div><div class="text-[11px]">' + st.all.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px]">' + fmt(st.all.sum) +'</div></div>' +
+'<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='bought' ?'#B9E3BC' :'#EAF7EA' ) + (bazarFilter==='bought' ?';border:2px solid #2E7D32' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'bought\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='bought' ?'✓' :'' ) + '</span>' + t('bought') +'</div><div class="text-[11px] text-green-700">' + st.bought.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-green-700">' + fmt(st.bought.sum) +'</div></div>' +
+'<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='pending' ?'#FFC9CE' :'#FDECEC' ) + (bazarFilter==='pending' ?';border:2px solid #C62828' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'pending\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='pending' ?'✓' :'' ) + '</span>' + t('notBought') +'</div><div class="text-[11px] text-red-600">' + st.pending.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-red-600">' + fmt(st.pending.sum) +'</div></div>' ;
 renderBzQuickCats();
 const box = document.getElementById('bazarList');
 if(!box) return;
@@ -4493,9 +4493,9 @@ box.innerHTML = list.map(it => {
 const bought = it.status ==='bought' ;
 const priceTxt = it.price ? fmt(it.price) : fmt(0) +' (' + t('bzPricePending') +')' ;
 const meta = priceTxt +' • ' + (fmtDMY(it.date) ||'' );
-const btns ='<button onclick="bazarEdit(\'' + it.id +'\')" class="px-3 py-2 rounded-full bg-white text-[13px] font-bold whitespace-nowrap">' + t('editBtn') +'</button>' +
-'<button onclick="bazarNo(\'' + it.id +'\')" class="px-3 py-2 rounded-full text-[13px] font-bold whitespace-nowrap ' +'" style="background:#D32F2F;color:#fff' +'">' + t('noBtn') +'</button>' +
-'<button onclick="bazarYes(\'' + it.id +'\')" class="px-3 py-2 rounded-full text-[13px] font-bold whitespace-nowrap ' +'" style="background:#2E7D32;color:#fff' +'">' + t('yesBtn') +'</button>' +
+const btns ='<button onclick="bazarEdit(\'' + it.id +'\')" class="px-3 py-2 rounded-full bg-white text-[13px] font-bold whitespace-nowrap" style="border:1px solid #E8DDC8">' + t('editBtn') +'</button>' +
+'<button onclick="bazarNo(\'' + it.id +'\')" class="px-3 py-2 rounded-full text-[13px] font-bold whitespace-nowrap ' +'" style="background:' + (bought ?'#fff' :'#D32F2F') + ';color:' + (bought ?'#5A4A2A' :'#fff') + ';border:1px solid ' + (bought ?'#E8DDC8' :'#D32F2F') + '">' + t('noBtn') +'</button>' +
+'<button onclick="bazarYes(\'' + it.id +'\')" class="px-3 py-2 rounded-full text-[13px] font-bold whitespace-nowrap ' +'" style="background:' + (bought ?'#2E7D32' :'#fff') + ';color:' + (bought ?'#fff' :'#5A4A2A') + ';border:1px solid ' + (bought ?'#2E7D32' :'#E8DDC8') + '">' + t('yesBtn') +'</button>' +
 '<button onclick="bazarDelete(\'' + it.id +'\')" class="w-9 h-9 rounded-full bg-white text-[15px] font-bold shrink-0">🗑️</button>' ;
 return'<div class="p-3 mb-2 rounded-[16px] bg-[#FDECEC]"><div class="flex gap-2 items-center"><div class="flex-1" style="min-width:0"><div class="font-bold text-[15px]">' + escA(it.text ||'' ) +'</div><div class="text-[12px] text-[#8B7355]">' + meta +'</div></div><div class="flex gap-1 shrink-0 flex-nowrap items-center">' + btns +'</div></div></div>' ;
 }).join('');
@@ -4599,7 +4599,7 @@ document.getElementById('bzText').value = it.text ||'' ;
 document.getElementById('bzPrice').value = (it.price ||'' );
 syncBzCatUI(it.catIdx);
 document.getElementById('bzDate').value = it.date || today();
-document.getElementById('bazarFormSheet').classList.remove('hidden');
+document.getElementById('bazarFormSheet').classList.remove('hidden'); document.getElementById('bazarFormSheet').classList.add('bz-full');
 document.getElementById('bazarFormOverlay').classList.remove('hidden');
 }
 function bazarEdit(id){
@@ -4612,11 +4612,11 @@ document.getElementById('bzText').value = it.text ||'' ;
 document.getElementById('bzPrice').value = (it.price ||'' );
 syncBzCatUI(it.catIdx);
 document.getElementById('bzDate').value = it.date || today();
-document.getElementById('bazarFormSheet').classList.remove('hidden');
+document.getElementById('bazarFormSheet').classList.remove('hidden'); document.getElementById('bazarFormSheet').classList.remove('bz-full');
 document.getElementById('bazarFormOverlay').classList.remove('hidden');
 }
 function closeBazarForm(){
-document.getElementById('bazarFormSheet').classList.add('hidden');
+document.getElementById('bazarFormSheet').classList.add('hidden'); document.getElementById('bazarFormSheet').classList.remove('bz-full');
 document.getElementById('bazarFormOverlay').classList.add('hidden');
 }
 function saveBazarForm(){
