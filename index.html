@@ -4398,6 +4398,9 @@ persist();
 render();
 renderBazarList();
 }
+const BZ_SHEET_KEY ='lifestyle_bazar_sheet' ;
+function saveBazarSheetState(open){ try{ var sh = document.getElementById('bazarSheet'); var sc = sh ? (sh.scrollTop || 0) : 0; localStorage.setItem(BZ_SHEET_KEY, JSON.stringify({ open: !!open, f: bazarFilter, s: sc })); }catch(e){} }
+function restoreBazarSheet(){ try{ if(!document.getElementById('bazarSheet')) return; if(typeof authEmail ==='function' && !authEmail()) return; var s = JSON.parse(localStorage.getItem(BZ_SHEET_KEY) ||'null'); if(!s || !s.open) return; openBazar(s.f ||'pending'); var sh = document.getElementById('bazarSheet'); var sc = +s.s || 0; if(sh && sc > 0){ setTimeout(function(){ try{ sh.scrollTop = sc; }catch(e){} }, 80); } }catch(e){} }
 function openBazar(filter){
 bazarFilter = filter ||'all' ;
 const inp = document.getElementById('bzNoteInput');
@@ -4413,12 +4416,15 @@ updateBazarTabs();
 document.getElementById('bazarSheet').classList.remove('hidden');
 document.getElementById('bazarOverlay').classList.remove('hidden');
 renderBazarList();
+saveBazarSheetState(true);
+if(!window.__bzSheetScrollBound){ window.__bzSheetScrollBound = true; var __bzSh = document.getElementById('bazarSheet'); if(__bzSh) __bzSh.addEventListener('scroll', function(){ try{ var __now = Date.now(); if(window.__bzLastSave && __now - window.__bzLastSave < 400) return; window.__bzLastSave = __now; saveBazarSheetState(true); }catch(e){} }, {passive:true}); }
 }
 function closeBazar(){
 document.getElementById('bazarSheet').classList.add('hidden');
 document.getElementById('bazarOverlay').classList.add('hidden');
+saveBazarSheetState(false);
 }
-function setBazarFilter(f){ bazarFilter = f; updateBazarTabs(); renderBazarList(); }
+function setBazarFilter(f){ bazarFilter = f; updateBazarTabs(); renderBazarList(); saveBazarSheetState(true); }
 function updateBazarTabs(){
 const tabs = { all:'bzTabAll' , bought:'bzTabBought' , pending:'bzTabPending' };
 Object.keys(tabs).forEach(k => {
@@ -4482,14 +4488,14 @@ if(sumBox) sumBox.innerHTML ='<div class="grid grid-cols-3 gap-2 text-center">' 
 '<div><div class="text-[12px] text-[#8B7355]">' + t('bzRemaining') +'</div><div class="font-extrabold text-[16px] text-red-600">' + fmt(st.pending.sum) +'</div></div>' +
 '</div>';
 const fcBox = document.getElementById('bzFilterCards');
-if(fcBox) fcBox.innerHTML ='<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='all' ?'#F5DE8E' :'#FFF8E1' ) + (bazarFilter==='all' ?';border:2px solid #B8860B' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'all\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='all' ?'✓' :'' ) + '</span>' + (lang==='en' ?'Bazar' :'বাজার' ) +'</div><div class="text-[11px]">' + st.all.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px]">' + fmt(st.all.sum) +'</div></div>' +
+if(fcBox) fcBox.innerHTML ='<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='all' ?'#F5DE8E' :'#FFF8E1' ) + (bazarFilter==='all' ?';border:2px solid #B8860B' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'all\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='all' ?'✓' :'' ) + '</span>' + (lang==='en' ?'Bazar' :'বাজার' ) +'</div><div class="text-[11px]">' + st.pending.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px]">' + fmt(st.pending.sum) +'</div></div>' +
 '<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='bought' ?'#B9E3BC' :'#EAF7EA' ) + (bazarFilter==='bought' ?';border:2px solid #2E7D32' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'bought\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='bought' ?'✓' :'' ) + '</span>' + t('bought') +'</div><div class="text-[11px] text-green-700">' + st.bought.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-green-700">' + fmt(st.bought.sum) +'</div></div>' +
 '<div class="card p-3 cursor-pointer" style="background:' + (bazarFilter==='pending' ?'#FFC9CE' :'#FDECEC' ) + (bazarFilter==='pending' ?';border:2px solid #C62828' :';border:2px solid transparent' ) +'" onclick="setBazarFilter(\'pending\')"><div class="text-[14px] font-extrabold text-[#8B7355]" style="min-height:42px;line-height:21px">' + '<span style="display:inline-block;width:16px">' + (bazarFilter==='pending' ?'✓' :'' ) + '</span>' + t('notBought') +'</div><div class="text-[11px] text-red-600">' + st.pending.n +' ' + t('itemsLbl') +'</div><div class="font-extrabold text-[15px] text-red-600">' + fmt(st.pending.sum) +'</div></div>' ;
 renderBzQuickCats();
 const box = document.getElementById('bazarList');
 if(!box) return;
 const list = bazarFilter ==='bought' ? bazar.filter(x => x.status ==='bought' )
-: bazarFilter ==='pending' ? bazar.filter(x => x.status !=='bought' ) : bazar;
+: bazar.filter(x => x.status !=='bought' );
 if(!list.length){ box.innerHTML ='<div class="text-center text-[13px] text-[#8B7355] py-4">' + t('emptyBazar') +'</div>' ; return; }
 box.innerHTML = list.map(it => {
 const bought = it.status ==='bought' ;
@@ -7662,6 +7668,7 @@ restoreViewState();
 render();
 enterOfflineIfLoggedIn();
 __restoreScrollPos(true);
+restoreBazarSheet();
 window.addEventListener('load', function(){ if(!__userScrolled) __restoreScrollPos(true); });
 (function(){
 var isReload = false;
