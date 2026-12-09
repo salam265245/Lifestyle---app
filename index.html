@@ -260,7 +260,7 @@
 <div class="p-5">
 <div class="flex justify-between items-center mb-4"><h2 id="psTitle" class="text-[17px] font-extrabold">Add Person</h2><button onclick="closeAddPerson()" class="text-xl px-2">✕</button></div>
 <label class="text-[12px] font-bold text-[#8B7355]" data-t="personName">Person name</label>
-<input id="psName" type="text" maxlength="80" class="w-full bg-white border border-[#F3E8D3] rounded-[14px] px-4 py-3 text-[14px] mt-1 mb-3">
+<div class="flex gap-2 items-center mt-1 mb-3"><input id="psName" type="text" maxlength="80" class="flex-1 min-w-0 bg-white border border-[#F3E8D3] rounded-[14px] px-4 py-3 text-[14px]"> <button type="button" onclick="pickFromPhoneContactsForEdit()" class="w-[46px] h-[46px] rounded-[14px] bg-white border border-[#F3E8D3] flex items-center justify-center text-[20px] shrink-0" title="Phonebook">📞</button></div>
 <label class="text-[12px] font-bold text-[#8B7355]" data-t="mobileNo">Mobile number</label>
 <input id="psMobile" type="tel" maxlength="20" class="w-full bg-white border border-[#F3E8D3] rounded-[14px] px-4 py-3 text-[14px] mt-1 mb-3">
 <div class="flex gap-2">
@@ -695,7 +695,7 @@ render();
 }
 const DEFAULT_FIREBASE_CONFIG = { apiKey:'AIzaSyDn4xc_Z2etlIEVzuNtHcR-2-3B81D2kaU', authDomain:'lifestyle-app-d4bc0.firebaseapp.com', projectId:'lifestyle-app-d4bc0', storageBucket:'lifestyle-app-d4bc0.firebasestorage.app', messagingSenderId:'494296989508', appId:'1:494296989508:web:aa6b3aa501e3f65fcd2111' };
 function cloudCfg(){ try{ const saved = JSON.parse(localStorage.getItem('lifestyle_cloud_config') ||'null' ); if(saved && saved.apiKey && saved.projectId) return saved; }catch(e){} return DEFAULT_FIREBASE_CONFIG; }
-let cloudBusy = false, firebaseReady = null, cloudRetryScheduled = false;
+let cloudBusy = false, firebaseReady = null, cloudRetryScheduled = false, lastCloudPullAt = 0;
 function loadFirebaseSDK(){
 if(firebaseReady) return firebaseReady;
 firebaseReady = new Promise((resolve, reject) => {
@@ -739,6 +739,7 @@ if(!quiet) showToast(t('cloudSyncing'));
 const ref = await cloudConnect();
 if(mode ==='upload'){ const _usnap = await ref.get(); const _ucd = (_usnap && _usnap.exists) ? _usnap.data() : null; const _umerged = mergeCloudState(cloudDocData(), _ucd); try{ commitExtraSync(_umerged.extra || {}); }catch(e){} await ref.set(Object.assign({}, _umerged, { updatedAt: new Date().toISOString() })); localStorage.setItem('lifestyle_cloud_lastSync', new Date().toISOString()); try{localStorage.removeItem('lifestyle_pending_sync');}catch(e){} try{updateOfflineUI();}catch(e){} if(!quiet) showToast(t('cloudUploadDone')); cloudBusy = false; return; }
 const snap = await ref.get();
+lastCloudPullAt = Date.now();
 const cloudData = (snap && snap.exists) ? snap.data() : null;
 const hadRestore = (typeof getRestoreIds ==='function' ? getRestoreIds().length : 0) > 0;
 const merged = mergeCloudState(cloudDocData(), cloudData);
@@ -780,6 +781,7 @@ if(!remote) return;
 const merged = mergeCloudState(cloudDocData(), remote);
 applyingCloud = true;
 try{ applyMerged(merged); }finally{ applyingCloud = false; }
+lastCloudPullAt = Date.now();
 localStorage.setItem('lifestyle_cloud_lastSync', new Date().toISOString());
 }
 async function startCloudListener(){
@@ -4632,8 +4634,7 @@ const existingTx = (it.status ==='bought' && it.expenseId) ? state.transactions.
 if(existingTx){
 existingTx.amount = price; existingTx.category = cat.en; existingTx.categoryBn = cat.bn; existingTx.icon = cat.icon;
 existingTx.date = date; existingTx.note = text; existingTx.updatedAt = new Date().toISOString();
-it.text = text; it.price = price; it.catIdx = bzCatIdx; it.date = date;
-it.updatedAt = new Date().toISOString();
+markDeleted(it.id); bazar = bazar.filter(x => x.id !== it.id);
 saveBazar();
 flashSaved(document.querySelector('button[onclick="saveBazarForm()"]'), () => { closeBazarForm(); showToast(t('saved')); showSaveTick(); });
 return;
@@ -4643,10 +4644,7 @@ id: uid(), type:'expense' , amount: price, category: cat.en, categoryBn: cat.bn,
 date: date, note: text, medium:'Cash' , channel:'Cash' , fromChannel:'Cash' , toChannel:'Cash' , fromMedium:'Cash' , toMedium:'Cash'
 };
 saveTransaction(tx);
-it.status ='bought' ;
-it.expenseId = tx.id;
-it.text = text; it.price = price; it.catIdx = bzCatIdx; it.date = date;
-it.updatedAt = new Date().toISOString();
+markDeleted(it.id); bazar = bazar.filter(x => x.id !== it.id);
 saveBazar();
 flashSaved(document.querySelector('button[onclick="saveBazarForm()"]'), () => { closeBazarForm(); showToast(t('addedToExpense')); });
 } else {
@@ -4949,6 +4947,7 @@ document.getElementById('pickerOverlay').classList.remove('hidden');
 }
 let pendingContactNumbers = [];
 let pendingContactName ='' ;
+let contactNumberTarget ='le' ;
 function closeContactNumberSheet(){
 document.getElementById('contactNumberSheet').classList.add('hidden');
 document.getElementById('contactNumberOverlay').classList.add('hidden');
@@ -4957,9 +4956,10 @@ pendingContactName ='' ;
 }
 function chooseContactNumber(i){
 const num = pendingContactNumbers[i] ||'' ;
-if(num) document.getElementById('lePersonMobile').value = num.replace(/[\s\-\(\)\.]/g,'' );
+if(num) document.getElementById(contactNumberTarget ==='ps' ?'psMobile' :'lePersonMobile').value = num.replace(/[\s\-\(\)\.]/g,'' );
 closeContactNumberSheet();
-updatePersonSaveBtn();
+if(contactNumberTarget !=='ps') updatePersonSaveBtn();
+contactNumberTarget ='le' ;
 }
 function showContactNumberSheet(name, numbers){
 pendingContactNumbers = numbers.slice();
@@ -5002,6 +5002,20 @@ return;
 }
 }
 openLoanPersonPicker();
+}
+async function pickFromPhoneContactsForEdit(){
+const nav = (typeof navigator !=='undefined' ) ? navigator : {};
+if(nav.contacts && typeof nav.contacts.select ==='function' ){
+try{ const contacts = await nav.contacts.select(['name','tel' ], {multiple: false});
+if(!contacts || !contacts.length) return;
+const c = contacts[0]; const name = (c.name && c.name[0]) ||'' ;
+if(name) document.getElementById('psName').value = name;
+const seen = new Set(); const numbers = [];
+(c.tel || []).forEach(raw => { const digits = String(raw ||'' ).replace(/\D/g,'' ); const key = digits.slice(-10); if(key && !seen.has(key)){ seen.add(key); numbers.push(String(raw).trim()); } });
+if(numbers.length === 1){ document.getElementById('psMobile').value = numbers[0].replace(/[\s\-\(\)\.]/g,'' ); }
+else if(numbers.length > 1){ contactNumberTarget ='ps' ; showContactNumberSheet(name, numbers); }
+return; }catch(e){ } }
+showToast(t('contactUnsupported'));
 }
 function openLoanEntryForm(mode, kind, pi){
 editingLoanKey ='add:' + mode +':' + kind +':' + (pi ==='' || pi == null ?'' : pi);
@@ -14237,6 +14251,7 @@ try{
 if(typeof cloudUser!=='undefined' && cloudUser && !cloudListener && typeof startCloudListener==='function'){ try{ startCloudListener(); }catch(e){} }
 if(typeof cloudUser!=='undefined' && cloudUser && typeof cloudSync==='function'){ cloudSync('sync', true); }
 else if(typeof initCloud==='function'){ initCloud(); }
+setTimeout(function(){ try{ if(Date.now() - lastCloudPullAt > 10000 && typeof cloudUser !=='undefined' && cloudUser && typeof cloudSync ==='function'){ cloudSync('download', true); } }catch(e){} }, 4000);
 }catch(e){}
 }
 window.addEventListener('online', function(){ try{updateOfflineUI();}catch(e){} try{ var s=el('syncBadge'); if(s) s.classList.add('show'); }catch(e){} setTimeout(tryAutoSync, 300); });
